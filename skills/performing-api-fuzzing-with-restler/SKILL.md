@@ -140,7 +140,7 @@ class AuthenticationProvider:
     def __init__(self):
         self.token = None
         self.token_expiry = 0
-        self.auth_url = "https://target-api.example.com/api/v1/auth/login"
+        self.auth_url = "https://$TARGET_API/api/v1/auth/login"
         self.credentials = {
             "email": "fuzzer@test.com",
             "password": "FuzzerPass123!"
@@ -184,7 +184,7 @@ print(auth.get_auth_header())
     "max_request_execution_time": 30,
     "global_producer_timing_delay": 2,
     "no_ssl": false,
-    "host": "target-api.example.com",
+    "host": "$TARGET_API",
     "target_port": 443,
     "garbage_collection_interval": 300,
     "max_sequence_length": 10
@@ -200,7 +200,7 @@ print(auth.get_auth_header())
     --dictionary_file Compile/dict.json \
     --settings Compile/engine_settings.json \
     --no_ssl \
-    --target_ip target-api.example.com \
+    --target_ip $TARGET_API \
     --target_port 443
 
 # Review test results
@@ -238,7 +238,7 @@ if uncovered:
     --grammar_file Compile/grammar.py \
     --dictionary_file Compile/dict.json \
     --settings Compile/engine_settings.json \
-    --target_ip target-api.example.com \
+    --target_ip $TARGET_API \
     --target_port 443 \
     --time_budget 1  # 1 hour max
 
@@ -258,7 +258,7 @@ if uncovered:
     --grammar_file Compile/grammar.py \
     --dictionary_file Compile/dict.json \
     --settings Compile/engine_settings.json \
-    --target_ip target-api.example.com \
+    --target_ip $TARGET_API \
     --target_port 443 \
     --time_budget 4 \
     --enable_checkers UseAfterFree NamespaceRule ResourceHierarchy LeakageRule InvalidDynamicObject PayloadBody

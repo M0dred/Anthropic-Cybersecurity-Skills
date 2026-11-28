@@ -62,7 +62,7 @@ mitre_attack:
 import requests
 import json
 
-BASE_URL = "https://target-api.example.com/api/v1"
+BASE_URL = "https://$TARGET_API/api/v1"
 
 # Probe the API to identify authentication mechanisms
 auth_indicators = {

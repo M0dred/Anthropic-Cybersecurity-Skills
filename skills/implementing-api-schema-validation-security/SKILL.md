@@ -64,7 +64,7 @@ info:
   title: Secure E-Commerce API
   version: 2.0.0
 servers:
-  - url: https://api.example.com/v2
+  - url: https://$API_BASE/v2
     description: Production (HTTPS enforced)
 security:
   - OAuth2:

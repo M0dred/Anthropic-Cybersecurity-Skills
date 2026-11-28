@@ -188,7 +188,7 @@ subfinder -d example.com -silent | httpx -silent | gowitness file -f - -P screen
 ### Discovered Subdomains
 | Subdomain | IP Address | Status Code | Technology |
 |-----------|-----------|-------------|------------|
-| api.example.com | 10.0.1.5 | 200 | Nginx, Node.js |
+| api.internal.corp | 10.0.1.5 | 200 | Nginx, Node.js |
 | staging.example.com | 10.0.2.10 | 403 | Apache |
 | dev.example.com | 10.0.3.15 | 200 | Express |
 

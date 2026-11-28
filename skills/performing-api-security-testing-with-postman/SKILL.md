@@ -61,7 +61,7 @@ Create Postman environments for multi-role testing:
 // Environment: API Security Test - Regular User
 {
     "values": [
-        {"key": "base_url", "value": "https://target-api.example.com/api/v1"},
+        {"key": "base_url", "value": "https://$TARGET_API/api/v1"},
         {"key": "auth_token", "value": ""},
         {"key": "user_email", "value": "regular@test.com"},
         {"key": "user_password", "value": "TestPass123!"},

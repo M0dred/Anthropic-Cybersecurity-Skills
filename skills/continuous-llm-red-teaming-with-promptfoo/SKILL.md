@@ -84,7 +84,7 @@ Edit `promptfooconfig.yaml`. The `purpose` grounds attack generation; `plugins` 
 ```yaml
 # promptfooconfig.yaml
 targets:
-  - id: https://api.example.com/chat        # your app endpoint
+  - id: https://$API_BASE/chat        # your app endpoint
     label: support-bot
 
 redteam:

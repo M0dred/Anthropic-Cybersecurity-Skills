@@ -43,14 +43,14 @@ def run(platform, query, dry):
         return {"query": query, "dry_run": True}
     if platform == "splunk":
         cmd = ["curl", "-sS", "-k", "-H", "Authorization: Bearer " + __import__("os").environ.get("SPLUNK_TOKEN", ""),
-               "https://splunk.example.com:8089/services/search/jobs/export",
+               "https://$SPLUNK_URL:8089/services/search/jobs/export",
                "-d", "search=" + query, "-d", "output_mode=json"]
     elif platform == "sentinel":
         cmd = ["az", "monitor", "log-analytics", "query", "--workspace",
                __import__("os").environ.get("LOG_ANALYTICS_WORKSPACE", ""), "--analytics-query", query]
     elif platform == "qradar":
         cmd = ["curl", "-sS", "-H", "SEC: " + __import__("os").environ.get("QRADAR_TOKEN", ""),
-               "-H", "Version: 12.0", "https://qradar.example.com/api/ariel/searches",
+               "-H", "Version: 12.0", "https://$QRADAR_URL/api/ariel/searches",
                "-d", "query_expression=" + query]
     else:
         return {"query": query, "error": "no runner configured for this platform"}

@@ -254,7 +254,7 @@ class JWTNoneAttack:
 def main():
     if len(sys.argv) < 3:
         print("Usage: python jwt_none_attack.py <target_url> <original_token>")
-        print("Example: python jwt_none_attack.py https://api.example.com eyJhbG...")
+        print("Example: python jwt_none_attack.py https://$API_BASE eyJhbG...")
         sys.exit(1)
 
     target_url = sys.argv[1]

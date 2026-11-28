@@ -63,7 +63,7 @@ Identify how rate limiting is implemented:
 import requests
 import time
 
-BASE_URL = "https://target-api.example.com/api/v1"
+BASE_URL = "https://$TARGET_API/api/v1"
 headers = {"Authorization": "Bearer <token>", "Content-Type": "application/json"}
 
 # Send requests and track rate limit headers

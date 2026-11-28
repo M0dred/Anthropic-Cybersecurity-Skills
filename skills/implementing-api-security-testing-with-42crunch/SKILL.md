@@ -82,7 +82,7 @@ info:
   title: Secure User API
   version: 1.0.0
 servers:
-  - url: https://api.example.com/v1
+  - url: https://$API_BASE/v1
     description: Production server (HTTPS only)
 security:
   - BearerAuth: []
@@ -169,7 +169,7 @@ The conformance scan dynamically tests a running API against its OpenAPI contrac
 version: "2.0"
 scan:
   target:
-    url: https://api.example.com/v1
+    url: https://$API_BASE/v1
   authentication:
     - type: bearer
       token: "${API_TOKEN}"
@@ -198,7 +198,7 @@ npm install -g @42crunch/cicd-cli
 # Run conformance scan
 42crunch-cli scan \
   --api-definition ./openapi.yaml \
-  --target-url https://api.example.com/v1 \
+  --target-url https://$API_BASE/v1 \
   --token $CRUNCH_TOKEN \
   --min-score 70 \
   --report-format sarif \

@@ -61,7 +61,7 @@ mitre_attack:
 import requests
 import json
 
-TARGET = "https://target-api.example.com"
+TARGET = "https://$TARGET_API"
 headers = {"Content-Type": "application/json"}
 
 # Common GraphQL endpoint paths

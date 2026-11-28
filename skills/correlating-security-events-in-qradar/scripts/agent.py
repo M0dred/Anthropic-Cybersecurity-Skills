@@ -148,7 +148,7 @@ def generate_report(client):
 
 if __name__ == "__main__":
     import os
-    host = os.environ.get("QRADAR_HOST", "qradar.example.com")
+    host = os.environ.get("QRADAR_HOST", "$QRADAR_URL")
     token = os.environ.get("QRADAR_TOKEN", "")
     if not token:
         print("Set QRADAR_HOST and QRADAR_TOKEN environment variables")

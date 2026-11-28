@@ -63,10 +63,10 @@ Enumerate all API endpoints and identify parameters that reference objects:
 **From OpenAPI/Swagger Specification:**
 ```bash
 # Download and parse the OpenAPI spec
-curl -s https://target-api.example.com/api/docs/swagger.json | python3 -m json.tool
+curl -s https://$TARGET_API/api/docs/swagger.json | python3 -m json.tool
 
 # Extract all endpoints with path parameters
-curl -s https://target-api.example.com/api/docs/swagger.json | \
+curl -s https://$TARGET_API/api/docs/swagger.json | \
   python3 -c "
 import json, sys
 spec = json.load(sys.stdin)
@@ -102,7 +102,7 @@ Capture legitimate requests for User A and User B:
 ```python
 import requests
 
-BASE_URL = "https://target-api.example.com/api/v1"
+BASE_URL = "https://$TARGET_API/api/v1"
 
 # User A credentials
 user_a_token = "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -326,7 +326,7 @@ query {
 - **OWASP ZAP**: Open-source alternative with Access Control Testing add-on for authorization boundary testing
 - **Autorize**: Burp extension that automatically detects authorization enforcement by replaying requests with different user contexts
 - **Postman**: API testing platform for crafting and replaying requests with different authentication tokens across collections
-- **ffuf**: Web fuzzer that can enumerate object IDs at scale: `ffuf -u https://api.example.com/orders/FUZZ -w ids.txt -H "Authorization: Bearer token"`
+- **ffuf**: Web fuzzer that can enumerate object IDs at scale: `ffuf -u https://$API_BASE/orders/FUZZ -w ids.txt -H "Authorization: Bearer token"`
 
 ## Common Scenarios
 
