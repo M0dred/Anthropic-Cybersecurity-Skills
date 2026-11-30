@@ -14,3 +14,5 @@ Thumbs.db
 launch/
 extract_attack.py
 AUDIT_REPORT.md
+ztna_assessment_*.json
+*.pyc
