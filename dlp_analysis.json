@@ -1,0 +1,18 @@
+{
+  "report_generated": "2026-11-30T22:17:27.666761Z",
+  "total": 23,
+  "by_policy": {
+    "": 23
+  },
+  "by_user": {
+    "": 23
+  },
+  "by_activity": {
+    "": 23
+  },
+  "by_sit": {
+    "": 23
+  },
+  "override_rate": 0.0,
+  "blocked": 0
+}

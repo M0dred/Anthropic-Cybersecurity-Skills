@@ -114,6 +114,13 @@ def score(kind, data):
 
 
 def main(config=None):
+    if "--self-test" in sys.argv:
+        missing = [k for k in ("skill",) if not CONFIG.get(k)]
+        print(json.dumps({"skill": CONFIG.get("skill", ""),
+                          "self_test": "fail" if missing else "pass",
+                          "missing_config": missing,
+                          "config_keys": sorted(CONFIG)}, indent=1))
+        sys.exit(1 if missing else 0)
     cfg = config or CONFIG
     ap = argparse.ArgumentParser(description=cfg.get("description", "enrichment"))
     ap.add_argument("--type", default=cfg.get("type", "ip"),

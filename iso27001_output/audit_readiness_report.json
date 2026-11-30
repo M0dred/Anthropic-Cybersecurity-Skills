@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-30T22:17:32.281012",
+  "readiness_percentage": 12.5,
+  "passed": 3,
+  "total": 24,
+  "checks": {
+    "mandatory_documents": {
+      "Information Security Policy (A.5.1)": false,
+      "ISMS Scope Document (Clause 4.3)": false,
+      "Risk Assessment Methodology (Clause 6.1.2)": false,
+      "Risk Assessment Report (Clause 8.2)": true,
+      "Risk Treatment Plan (Clause 6.1.3)": false,
+      "Statement of Applicability (Clause 6.1.3)": true,
+      "Information Security Objectives (Clause 6.2)": false,
+      "Competence Evidence (Clause 7.2)": false,
+      "Operational Planning Documents (Clause 8.1)": false,
+      "Internal Audit Programme and Reports (Clause 9.2)": false,
+      "Management Review Minutes (Clause 9.3)": false,
+      "Corrective Action Records (Clause 10.1)": false
+    },
+    "process_checks": {
+      "Risk assessment completed within last 12 months": true,
+      "Internal audit covers all clauses and applicable controls": false,
+      "Management review conducted": false,
+      "All major nonconformities closed": false,
+      "Security awareness training delivered": false,
+      "Incident response process tested": false,
+      "Business continuity plans tested": false,
+      "Supplier security reviews conducted": false
+    },
+    "control_implementation": {
+      "All applicable Annex A controls implemented": false,
+      "Evidence of control operation available": false,
+      "Control effectiveness measured": false,
+      "New 2022 controls addressed": false
+    }
+  }
+}

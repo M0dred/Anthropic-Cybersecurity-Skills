@@ -1,0 +1,268 @@
+{
+  "report_generated": "2026-11-30T22:18:47.067228Z",
+  "summary": {
+    "total_vulnerabilities": 23,
+    "by_priority": {
+      "P4": 23
+    },
+    "unique_hosts": {
+      "P4": 1
+    }
+  },
+  "kev_vulnerabilities": [],
+  "remediation_queue": [
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    },
+    {
+      "priority": "P4",
+      "sla_deadline": "2027-02-28",
+      "host": "",
+      "plugin_name": "",
+      "cvss": 0.0,
+      "epss": 0,
+      "cisa_kev": false,
+      "cves": [],
+      "solution": ""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "report_date": "2026-11-30T22:21:03.490556",
+  "manifests_scanned": 1,
+  "scans": [
+    {
+      "file": "--help",
+      "scan_date": "2026-11-30T22:21:03.489598",
+      "findings": [
+        {
+          "object": "Unknown",
+          "score": 0,
+          "message": "error while parsing: missing 'kind' key",
+          "passed": [],
+          "advise": [],
+          "critical": []
+        }
+      ]
+    }
+  ],
+  "quality_gate": {
+    "gate": "PASSED",
+    "failures": []
+  }
+}

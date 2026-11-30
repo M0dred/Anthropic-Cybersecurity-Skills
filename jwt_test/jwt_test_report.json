@@ -1,0 +1,10 @@
+{
+  "report_date": "2026-11-30T22:21:18.682105",
+  "base_url": null,
+  "jwt_analysis": {
+    "error": "Invalid JWT"
+  },
+  "secret_found": null,
+  "findings": [],
+  "total_findings": 0
+}

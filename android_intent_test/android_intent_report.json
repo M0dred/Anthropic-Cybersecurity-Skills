@@ -1,0 +1,13 @@
+{
+  "report_date": "2026-11-30T22:21:13.335474",
+  "package": "--help",
+  "attack_surface": {
+    "activities": 0,
+    "services": 0,
+    "receivers": 0,
+    "providers": 0
+  },
+  "exported_activities": [],
+  "findings": [],
+  "total_findings": 0
+}

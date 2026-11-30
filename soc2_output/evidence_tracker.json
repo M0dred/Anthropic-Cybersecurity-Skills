@@ -1,0 +1,50 @@
+[
+  {
+    "evidence_id": "EVD-001",
+    "control_id": "CTRL-001",
+    "tsc_criterion": "CC6.1",
+    "description": "MFA configuration screenshots for production systems",
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "collection_date": "2024-12-15",
+    "status": "Collected",
+    "file_reference": "evidence/CC6.1/mfa_config_2024.pdf",
+    "notes": ""
+  },
+  {
+    "evidence_id": "EVD-002",
+    "control_id": "CTRL-002",
+    "tsc_criterion": "CC6.3",
+    "description": "Q1 2024 User Access Review - All Systems",
+    "period_start": "2024-01-01",
+    "period_end": "2024-03-31",
+    "collection_date": "2024-04-05",
+    "status": "Collected",
+    "file_reference": "evidence/CC6.3/q1_access_review.pdf",
+    "notes": ""
+  },
+  {
+    "evidence_id": "EVD-003",
+    "control_id": "CTRL-005",
+    "tsc_criterion": "CC7.1",
+    "description": "Annual penetration test report",
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "collection_date": "2024-10-30",
+    "status": "Collected",
+    "file_reference": "evidence/CC7.1/pentest_report_2024.pdf",
+    "notes": ""
+  },
+  {
+    "evidence_id": "EVD-004",
+    "control_id": "CTRL-002",
+    "tsc_criterion": "CC6.3",
+    "description": "Q4 2024 User Access Review - All Systems",
+    "period_start": "2024-10-01",
+    "period_end": "2024-12-31",
+    "collection_date": "",
+    "status": "Pending",
+    "file_reference": "",
+    "notes": ""
+  }
+]

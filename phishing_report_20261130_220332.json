@@ -1,0 +1,22 @@
+{
+  "headers": {
+    "from": null,
+    "return_path": "",
+    "reply_to": "",
+    "subject": null,
+    "message_id": null,
+    "date": null,
+    "x_originating_ip": "",
+    "spf": "not found",
+    "dkim": "not found",
+    "dmarc": "not found",
+    "received_chain": []
+  },
+  "urls": [],
+  "iocs": {
+    "domains": [],
+    "ips": [],
+    "urls": [],
+    "hashes": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "records": {
+    "A": [],
+    "AAAA": [],
+    "MX": [],
+    "NS": [],
+    "TXT": [],
+    "SOA": [],
+    "CNAME": [],
+    "SRV": [],
+    "CAA": []
+  },
+  "nameservers": [
+    {
+      "error": "The DNS query name does not exist: --help."
+    }
+  ],
+  "zone_transfer": {
+    "vulnerable": false,
+    "records": [],
+    "tested_servers": []
+  },
+  "email_security": {
+    "spf": null,
+    "dmarc": null,
+    "dkim_selectors": []
+  },
+  "subdomains": []
+}

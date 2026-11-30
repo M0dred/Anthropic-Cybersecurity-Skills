@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-30T22:17:29.345968",
+  "compliance_percentage": 38.70967741935484,
+  "checks": {
+    "Article 5 - Principles": {
+      "All processing has documented lawful basis": true,
+      "Purpose limitation documented for each activity": false,
+      "Data minimization assessed": false,
+      "Accuracy procedures in place": false,
+      "Retention periods defined": true,
+      "Security measures documented": true
+    },
+    "Article 25 - Privacy by Design": {
+      "Development processes include privacy reviews": false,
+      "Default privacy settings implemented": false,
+      "Data minimization built into systems": false
+    },
+    "Article 30 - ROPA": {
+      "Records of processing maintained": true,
+      "Controller details documented": true,
+      "All processing activities captured": true
+    },
+    "Article 32 - Security Measures": {
+      "Encryption implemented for personal data": false,
+      "Pseudonymization implemented where appropriate": false,
+      "Access controls for personal data systems": false,
+      "Regular security testing performed": false
+    },
+    "Articles 33-34 - Breach Notification": {
+      "Breach detection capabilities in place": false,
+      "72-hour notification process documented": false,
+      "Breach register maintained": true,
+      "Breach response tested": false
+    },
+    "Article 35 - DPIA": {
+      "DPIA criteria documented": false,
+      "DPIAs conducted for high-risk processing": true,
+      "DPO consulted on DPIAs": true
+    },
+    "Articles 12-22 - Data Subject Rights": {
+      "DSR handling process documented": false,
+      "30-day response capability": true,
+      "Identity verification process": true,
+      "Erasure capability across systems": false,
+      "Portability export capability": false
+    },
+    "Articles 44-49 - International Transfers": {
+      "Cross-border transfers mapped": true,
+      "Transfer mechanisms in place (SCCs/BCRs)": false,
+      "Transfer impact assessments conducted": false
+    }
+  },
+  "ropa_count": 3,
+  "dsr_count": 2,
+  "breach_count": 1,
+  "dpia_count": 1
+}

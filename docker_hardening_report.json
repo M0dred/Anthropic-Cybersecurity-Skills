@@ -1,0 +1,77 @@
+{
+  "tool": "Docker Hardening Assessment",
+  "framework": "CIS Docker Benchmark v1.8.0",
+  "summary": {
+    "total_checks": 8,
+    "passed": 0,
+    "failed": 4,
+    "warnings": 3,
+    "score_percent": 0.0
+  },
+  "findings": [
+    {
+      "check_id": "2.2",
+      "title": "Network traffic restricted between containers",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": "icc is set to True",
+      "remediation": "Set \"icc\": false in daemon.json to restrict inter-container communication"
+    },
+    {
+      "check_id": "2.7",
+      "title": "TLS authentication for Docker daemon",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "details": "tlsverify is False",
+      "remediation": "Enable TLS: set \"tls\": true, \"tlsverify\": true with cert paths in daemon.json"
+    },
+    {
+      "check_id": "2.13",
+      "title": "Live restore is enabled",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "details": "live-restore is False",
+      "remediation": "Set \"live-restore\": true in daemon.json"
+    },
+    {
+      "check_id": "2.14",
+      "title": "Userland Proxy is disabled",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "details": "userland-proxy is True",
+      "remediation": "Set \"userland-proxy\": false in daemon.json"
+    },
+    {
+      "check_id": "2.17",
+      "title": "Containers restricted from acquiring new privileges",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": "no-new-privileges is False",
+      "remediation": "Set \"no-new-privileges\": true in daemon.json"
+    },
+    {
+      "check_id": "2.12",
+      "title": "Logging is properly configured with rotation",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "details": "log-driver=json-file, max-size=not set, max-file=not set",
+      "remediation": "Configure log-opts with max-size and max-file in daemon.json"
+    },
+    {
+      "check_id": "4.5",
+      "title": "Docker Content Trust is enabled",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": "DOCKER_CONTENT_TRUST=0",
+      "remediation": "Set DOCKER_CONTENT_TRUST=1 environment variable"
+    },
+    {
+      "check_id": "5.0",
+      "title": "Running containers found",
+      "severity": "INFO",
+      "status": "INFO",
+      "details": "No running containers found to audit",
+      "remediation": "N/A"
+    }
+  ]
+}

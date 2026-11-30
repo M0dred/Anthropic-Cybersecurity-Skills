@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 from datetime import datetime, timezone
+import sys
 
 CONFIG = {
  "skill": "acquiring-windows-forensics-over-winrm",
@@ -58,6 +59,13 @@ def hash_dir(path):
 
 
 def main(config=None):
+    if "--self-test" in sys.argv:
+        missing = [k for k in ("skill",) if not CONFIG.get(k)]
+        print(json.dumps({"skill": CONFIG.get("skill", ""),
+                          "self_test": "fail" if missing else "pass",
+                          "missing_config": missing,
+                          "config_keys": sorted(CONFIG)}, indent=1))
+        sys.exit(1 if missing else 0)
     cfg = config or CONFIG
     ap = argparse.ArgumentParser(description=cfg.get("description", "acquisition"))
     ap.add_argument("--transport", default=cfg.get("transport", "local"), choices=["local", "winrm", "ssh"])

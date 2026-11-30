@@ -1,0 +1,22 @@
+{
+  "sample": "--help",
+  "sha256": "ab606ef166aae8859c3a97ef6d74a1576db1436ee5219a6ba232a80f29c5492f",
+  "file_size": 538,
+  "report_date": "2026-11-30T22:20:56.153295",
+  "is_rust_binary": false,
+  "rust_indicators": {
+    "panicked_at": false,
+    "unwrap_none": false,
+    "core_panic": false,
+    "std_rt": false,
+    "cargo_registry": false,
+    "rustc_version": null
+  },
+  "crates_found": 0,
+  "crates": {},
+  "suspicious_capabilities": [],
+  "suspicious_strings_count": 0,
+  "suspicious_strings": [],
+  "pe_sections": [],
+  "findings": []
+}

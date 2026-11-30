@@ -1,0 +1,10 @@
+{
+  "report_generated": "2026-11-30T22:16:35.908140Z",
+  "total_detections": 0,
+  "summary": {
+    "by_severity": {},
+    "by_technique": {},
+    "by_host": {}
+  },
+  "detections": []
+}

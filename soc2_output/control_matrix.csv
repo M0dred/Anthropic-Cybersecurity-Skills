@@ -1,0 +1,9 @@
+Control ID,Description,TSC Criteria,Control Type,Frequency,Owner,Evidence Type,Automated,Test Result,Exceptions
+CTRL-001,Multi-factor authentication is required for all access to production systems and sensitive data,CC6.1; CC6.6,Preventive,Continuous,IT Security Manager,System configuration screenshot,Yes,Not Tested,
+CTRL-002,Quarterly user access reviews are performed for all in-scope systems with formal approval,CC6.2; CC6.3,Detective,Quarterly,IT Manager,Access review completion report with approvals,No,Not Tested,
+CTRL-003,Security events are monitored 24/7 through SIEM with automated alerting for critical events,CC7.1; CC7.2; CC7.3,Detective,Continuous,SOC Team Lead,SIEM dashboard and alert configuration,Yes,Not Tested,
+CTRL-004,All changes to production systems follow change management process with peer review and management approval,CC8.1,Preventive,As Needed,Engineering Manager,Change tickets with approval chain,No,Not Tested,
+CTRL-005,Annual penetration testing is conducted by qualified third party with findings remediated,CC7.1; CC7.5,Detective,Annual,CISO,Penetration test report and remediation tracker,No,Not Tested,
+CTRL-006,Data at rest is encrypted using AES-256 and data in transit uses TLS 1.2 or higher,CC6.1; CC6.7; C1.1,Preventive,Continuous,Cloud Architect,Encryption configuration verification,Yes,Not Tested,
+CTRL-007,"Incident response process is documented, tested annually, and incidents are tracked to resolution",CC7.3; CC7.4,Corrective,As Needed,Security Incident Manager,"IR plan, tabletop exercise report, incident tickets",No,Not Tested,
+CTRL-008,Vendor security assessments are performed prior to engagement and annually thereafter,CC9.2,Preventive,Annual,Vendor Management,Vendor assessment questionnaires and SOC reports,No,Not Tested,

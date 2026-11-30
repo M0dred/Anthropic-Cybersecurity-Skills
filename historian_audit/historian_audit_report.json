@@ -1,0 +1,77 @@
+{
+  "report_date": "2026-11-30T22:21:12.072922",
+  "historian_ip": "--help",
+  "historian_type": "PI",
+  "exposed_services": [],
+  "severity_summary": {
+    "critical": 3,
+    "high": 4,
+    "medium": 2
+  },
+  "total_findings": 9,
+  "findings": [
+    {
+      "severity": "critical",
+      "category": "Authentication",
+      "title": "Review: PI Trust Authentication",
+      "detail": "IP-based auth without credentials",
+      "remediation": "Migrate to Windows Integrated Security"
+    },
+    {
+      "severity": "critical",
+      "category": "Authentication",
+      "title": "Review: Default piadmin account",
+      "detail": "Default admin may have weak password",
+      "remediation": "Disable piadmin, use named Windows accounts"
+    },
+    {
+      "severity": "high",
+      "category": "Authentication",
+      "title": "Review: Anonymous SDK access",
+      "detail": "Unauthenticated PI SDK connections",
+      "remediation": "Require authentication for all connections"
+    },
+    {
+      "severity": "medium",
+      "category": "Authentication",
+      "title": "Review: Shared service accounts",
+      "detail": "Non-attributable access to historian data",
+      "remediation": "Use individual named accounts with PI Mappings"
+    },
+    {
+      "severity": "high",
+      "category": "Data Integrity",
+      "title": "Audit trail for data modifications",
+      "detail": "Historical data edits must be logged with before/after values",
+      "remediation": "Enable PI audit trail for all modifications"
+    },
+    {
+      "severity": "medium",
+      "category": "Data Integrity",
+      "title": "Backup integrity verification",
+      "detail": "Backups should be tested regularly for recovery",
+      "remediation": "Implement automated backup verification quarterly"
+    },
+    {
+      "severity": "high",
+      "category": "Data Integrity",
+      "title": "Tag security enforcement",
+      "detail": "Per-tag access control must restrict write access",
+      "remediation": "Configure tag-level security for critical process points"
+    },
+    {
+      "severity": "high",
+      "category": "DMZ Architecture",
+      "title": "Data diode or unidirectional gateway",
+      "detail": "OT-to-IT replication should use hardware-enforced unidirectional flow",
+      "remediation": "Deploy Waterfall or equivalent data diode between OT and DMZ"
+    },
+    {
+      "severity": "critical",
+      "category": "DMZ Architecture",
+      "title": "Enterprise direct access to OT historian",
+      "detail": "Enterprise users must never connect directly to OT historian",
+      "remediation": "Route all access through DMZ historian replica"
+    }
+  ]
+}

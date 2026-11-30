@@ -1,0 +1,17 @@
+{
+  "aws_verified_access": {
+    "instances": [],
+    "groups": [],
+    "endpoints": [],
+    "issues": []
+  },
+  "aws_segmentation": {
+    "total_sgs": 0,
+    "overly_permissive": [],
+    "issues": []
+  },
+  "gcp_iap": {
+    "iap_enabled_backends": [],
+    "issues": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "report_date": "2026-11-30T22:17:38.872759",
+  "okta_domain": "--help",
+  "saml_apps": [],
+  "metadata_validation": {},
+  "certificate_status": {
+    "error": "[Errno -2] Name or service not known"
+  },
+  "mfa_status": {
+    "error": "Cannot retrieve policies"
+  },
+  "findings": [],
+  "total_findings": 0
+}

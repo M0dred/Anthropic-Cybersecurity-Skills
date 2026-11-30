@@ -1,0 +1,15 @@
+{
+  "report_generated": "2026-11-30T22:17:16.958701Z",
+  "summary": {
+    "total_events": 23,
+    "blocked": 0,
+    "audit_blocked": 0,
+    "allowed": 0,
+    "unique_blocked_files": 0
+  },
+  "top_blocked_files": {},
+  "blocked_by_user": {},
+  "signed_publishers_blocked": [],
+  "user_writable_path_blocks": 0,
+  "rule_recommendations": []
+}

@@ -1,0 +1,11 @@
+{
+  "report_date": "2026-11-30T22:21:18.215815",
+  "target": "--help",
+  "reflection_tests": [],
+  "password_reset_tests": [],
+  "cache_poisoning_test": {
+    "poisoned": false
+  },
+  "findings": [],
+  "total_findings": 0
+}

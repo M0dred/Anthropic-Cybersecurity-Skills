@@ -1,0 +1,20 @@
+{
+  "report_date": "2026-11-30T22:21:25.789041",
+  "target": "--help",
+  "no_auth": {
+    "connected": false
+  },
+  "cswsh": {
+    "vulnerable": false
+  },
+  "injection": [],
+  "authz_bypass": [],
+  "flood": {
+    "error": "connection failed"
+  },
+  "upgrade_headers": {
+    "error": "connection failed"
+  },
+  "findings": [],
+  "total_findings": 0
+}

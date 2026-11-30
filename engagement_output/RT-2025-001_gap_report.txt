@@ -1,0 +1,53 @@
+======================================================================
+DETECTION GAP ANALYSIS REPORT
+Engagement: RT-2025-001
+Client: Example Corp
+Period: 2025-01-15 to 2025-02-15
+======================================================================
+
+Overall Detection Rate: 37.5%
+TTP Coverage: 37.5%
+Mean Time to Detect: 0.7 hours
+
+----------------------------------------------------------------------
+TACTIC-LEVEL DETECTION RATES
+----------------------------------------------------------------------
+  Reconnaissance            [--------------------] 0% (0/1)
+  Initial Access            [####################] 100% (1/1)
+  Execution                 [--------------------] 0% (0/1)
+  Credential Access         [#############-------] 67% (2/3)
+  Lateral Movement          [--------------------] 0% (0/1)
+  Exfiltration              [--------------------] 0% (0/1)
+
+----------------------------------------------------------------------
+UNDETECTED TECHNIQUES (GAPS)
+----------------------------------------------------------------------
+  [!] T1021.002 - SMB/Windows Admin Shares
+      Tool: Impacket PsExec | Target: FS01.example.com
+  [!] T1558.003 - Kerberoasting
+      Tool: Rubeus | Target: DC01.example.com
+  [!] T1593 - Unknown
+      Tool: Amass | Target: example.com
+  [!] T1041 - Exfiltration Over C2 Channel
+      Tool: Havoc C2 | Target: FS01.example.com
+  [!] T1059.001 - PowerShell
+      Tool: Havoc C2 | Target: WS-042.example.com
+
+----------------------------------------------------------------------
+RECOMMENDATIONS
+----------------------------------------------------------------------
+  [T1021.002] SMB/Windows Admin Shares
+    -> Restrict lateral movement with Windows Firewall
+    -> Monitor for EventID 5140/5145 (network share access)
+  [T1558.003] Kerberoasting
+    -> Use Group Managed Service Accounts (gMSA)
+    -> Monitor EventID 4769 for RC4 ticket requests
+  [T1593] Unknown
+    -> Review MITRE ATT&CK mitigations for this technique
+    -> Create detection rule in SIEM for related events
+  [T1041] Exfiltration Over C2 Channel
+    -> Review MITRE ATT&CK mitigations for this technique
+    -> Create detection rule in SIEM for related events
+  [T1059.001] PowerShell
+    -> Review MITRE ATT&CK mitigations for this technique
+    -> Create detection rule in SIEM for related events

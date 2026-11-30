@@ -1,0 +1,791 @@
+{
+  "date": "2026-11-30T22:17:32.163954",
+  "total_controls": 93,
+  "categories": {
+    "Organizational": {
+      "total": 37,
+      "implemented": 0,
+      "partial": 0,
+      "not_implemented": 37,
+      "not_applicable": 0
+    },
+    "People": {
+      "total": 8,
+      "implemented": 0,
+      "partial": 0,
+      "not_implemented": 8,
+      "not_applicable": 0
+    },
+    "Physical": {
+      "total": 14,
+      "implemented": 0,
+      "partial": 0,
+      "not_implemented": 14,
+      "not_applicable": 0
+    },
+    "Technological": {
+      "total": 34,
+      "implemented": 0,
+      "partial": 0,
+      "not_implemented": 34,
+      "not_applicable": 0
+    }
+  },
+  "controls": {
+    "A.5.1": {
+      "title": "Policies for information security",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.2": {
+      "title": "Information security roles and responsibilities",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.3": {
+      "title": "Segregation of duties",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.4": {
+      "title": "Management responsibilities",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.5": {
+      "title": "Contact with authorities",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.6": {
+      "title": "Contact with special interest groups",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.7": {
+      "title": "Threat intelligence",
+      "category": "Organizational",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.5.8": {
+      "title": "Information security in project management",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.9": {
+      "title": "Inventory of information and other associated assets",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.10": {
+      "title": "Acceptable use of information and other associated assets",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.11": {
+      "title": "Return of assets",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.12": {
+      "title": "Classification of information",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.13": {
+      "title": "Labelling of information",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.14": {
+      "title": "Information transfer",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.15": {
+      "title": "Access control",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.16": {
+      "title": "Identity management",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.17": {
+      "title": "Authentication information",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.18": {
+      "title": "Access rights",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.19": {
+      "title": "Information security in supplier relationships",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.20": {
+      "title": "Addressing information security within supplier agreements",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.21": {
+      "title": "Managing information security in the ICT supply chain",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.22": {
+      "title": "Monitoring, review and change management of supplier services",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.23": {
+      "title": "Information security for use of cloud services",
+      "category": "Organizational",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.5.24": {
+      "title": "Information security incident management planning and preparation",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.25": {
+      "title": "Assessment and decision on information security events",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.26": {
+      "title": "Response to information security incidents",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.27": {
+      "title": "Learning from information security incidents",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.28": {
+      "title": "Collection of evidence",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.29": {
+      "title": "Information security during disruption",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.30": {
+      "title": "ICT readiness for business continuity",
+      "category": "Organizational",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.5.31": {
+      "title": "Legal, statutory, regulatory and contractual requirements",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.32": {
+      "title": "Intellectual property rights",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.33": {
+      "title": "Protection of records",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.34": {
+      "title": "Privacy and protection of PII",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.35": {
+      "title": "Independent review of information security",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.36": {
+      "title": "Compliance with policies, rules and standards",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.5.37": {
+      "title": "Documented operating procedures",
+      "category": "Organizational",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.6.1": {
+      "title": "Screening",
+      "category": "People",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.6.2": {
+      "title": "Terms and conditions of employment",
+      "category": "People",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.6.3": {
+      "title": "Information security awareness, education and training",
+      "category": "People",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.6.4": {
+      "title": "Disciplinary process",
+      "category": "People",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.6.5": {
+      "title": "Responsibilities after termination or change of employment",
+      "category": "People",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.6.6": {
+      "title": "Confidentiality or non-disclosure agreements",
+      "category": "People",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.6.7": {
+      "title": "Remote working",
+      "category": "People",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.6.8": {
+      "title": "Information security event reporting",
+      "category": "People",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.1": {
+      "title": "Physical security perimeters",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.2": {
+      "title": "Physical entry",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.3": {
+      "title": "Securing offices, rooms and facilities",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.4": {
+      "title": "Physical security monitoring",
+      "category": "Physical",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.7.5": {
+      "title": "Protecting against physical and environmental threats",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.6": {
+      "title": "Working in secure areas",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.7": {
+      "title": "Clear desk and clear screen",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.8": {
+      "title": "Equipment siting and protection",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.9": {
+      "title": "Security of assets off-premises",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.10": {
+      "title": "Storage media",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.11": {
+      "title": "Supporting utilities",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.12": {
+      "title": "Cabling security",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.13": {
+      "title": "Equipment maintenance",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.7.14": {
+      "title": "Secure disposal or re-use of equipment",
+      "category": "Physical",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.1": {
+      "title": "User endpoint devices",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.2": {
+      "title": "Privileged access rights",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.3": {
+      "title": "Information access restriction",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.4": {
+      "title": "Access to source code",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.5": {
+      "title": "Secure authentication",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.6": {
+      "title": "Capacity management",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.7": {
+      "title": "Protection against malware",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.8": {
+      "title": "Management of technical vulnerabilities",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.9": {
+      "title": "Configuration management",
+      "category": "Technological",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.8.10": {
+      "title": "Information deletion",
+      "category": "Technological",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.8.11": {
+      "title": "Data masking",
+      "category": "Technological",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.8.12": {
+      "title": "Data leakage prevention",
+      "category": "Technological",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.8.13": {
+      "title": "Information backup",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.14": {
+      "title": "Redundancy of information processing facilities",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.15": {
+      "title": "Logging",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.16": {
+      "title": "Monitoring activities",
+      "category": "Technological",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.8.17": {
+      "title": "Clock synchronization",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.18": {
+      "title": "Use of privileged utility programs",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.19": {
+      "title": "Installation of software on operational systems",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.20": {
+      "title": "Networks security",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.21": {
+      "title": "Security of network services",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.22": {
+      "title": "Segregation of networks",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.23": {
+      "title": "Web filtering",
+      "category": "Technological",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.8.24": {
+      "title": "Use of cryptography",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.25": {
+      "title": "Secure development life cycle",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.26": {
+      "title": "Application security requirements",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.27": {
+      "title": "Secure system architecture and engineering principles",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.28": {
+      "title": "Secure coding",
+      "category": "Technological",
+      "is_new_2022": true,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "High"
+    },
+    "A.8.29": {
+      "title": "Security testing in development and acceptance",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.30": {
+      "title": "Outsourced development",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.31": {
+      "title": "Separation of development, test and production environments",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.32": {
+      "title": "Change management",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.33": {
+      "title": "Test information",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    },
+    "A.8.34": {
+      "title": "Protection of information systems during audit testing",
+      "category": "Technological",
+      "is_new_2022": false,
+      "status": "Not Implemented",
+      "gap_notes": "",
+      "priority": "Medium"
+    }
+  },
+  "summary": {
+    "compliance_percentage": 0.0,
+    "controls_needing_implementation": 93,
+    "new_2022_controls": 11,
+    "status_breakdown": {
+      "Not Implemented": 93,
+      "Partially Implemented": 0,
+      "Fully Implemented": 0,
+      "Not Applicable": 0
+    }
+  }
+}

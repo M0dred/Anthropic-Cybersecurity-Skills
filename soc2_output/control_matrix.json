@@ -1,0 +1,122 @@
+[
+  {
+    "control_id": "CTRL-001",
+    "description": "Multi-factor authentication is required for all access to production systems and sensitive data",
+    "tsc_criteria": [
+      "CC6.1",
+      "CC6.6"
+    ],
+    "control_type": "Preventive",
+    "frequency": "Continuous",
+    "owner": "IT Security Manager",
+    "evidence_type": "System configuration screenshot",
+    "automated": true,
+    "test_result": "Not Tested",
+    "exceptions": []
+  },
+  {
+    "control_id": "CTRL-002",
+    "description": "Quarterly user access reviews are performed for all in-scope systems with formal approval",
+    "tsc_criteria": [
+      "CC6.2",
+      "CC6.3"
+    ],
+    "control_type": "Detective",
+    "frequency": "Quarterly",
+    "owner": "IT Manager",
+    "evidence_type": "Access review completion report with approvals",
+    "automated": false,
+    "test_result": "Not Tested",
+    "exceptions": []
+  },
+  {
+    "control_id": "CTRL-003",
+    "description": "Security events are monitored 24/7 through SIEM with automated alerting for critical events",
+    "tsc_criteria": [
+      "CC7.1",
+      "CC7.2",
+      "CC7.3"
+    ],
+    "control_type": "Detective",
+    "frequency": "Continuous",
+    "owner": "SOC Team Lead",
+    "evidence_type": "SIEM dashboard and alert configuration",
+    "automated": true,
+    "test_result": "Not Tested",
+    "exceptions": []
+  },
+  {
+    "control_id": "CTRL-004",
+    "description": "All changes to production systems follow change management process with peer review and management approval",
+    "tsc_criteria": [
+      "CC8.1"
+    ],
+    "control_type": "Preventive",
+    "frequency": "As Needed",
+    "owner": "Engineering Manager",
+    "evidence_type": "Change tickets with approval chain",
+    "automated": false,
+    "test_result": "Not Tested",
+    "exceptions": []
+  },
+  {
+    "control_id": "CTRL-005",
+    "description": "Annual penetration testing is conducted by qualified third party with findings remediated",
+    "tsc_criteria": [
+      "CC7.1",
+      "CC7.5"
+    ],
+    "control_type": "Detective",
+    "frequency": "Annual",
+    "owner": "CISO",
+    "evidence_type": "Penetration test report and remediation tracker",
+    "automated": false,
+    "test_result": "Not Tested",
+    "exceptions": []
+  },
+  {
+    "control_id": "CTRL-006",
+    "description": "Data at rest is encrypted using AES-256 and data in transit uses TLS 1.2 or higher",
+    "tsc_criteria": [
+      "CC6.1",
+      "CC6.7",
+      "C1.1"
+    ],
+    "control_type": "Preventive",
+    "frequency": "Continuous",
+    "owner": "Cloud Architect",
+    "evidence_type": "Encryption configuration verification",
+    "automated": true,
+    "test_result": "Not Tested",
+    "exceptions": []
+  },
+  {
+    "control_id": "CTRL-007",
+    "description": "Incident response process is documented, tested annually, and incidents are tracked to resolution",
+    "tsc_criteria": [
+      "CC7.3",
+      "CC7.4"
+    ],
+    "control_type": "Corrective",
+    "frequency": "As Needed",
+    "owner": "Security Incident Manager",
+    "evidence_type": "IR plan, tabletop exercise report, incident tickets",
+    "automated": false,
+    "test_result": "Not Tested",
+    "exceptions": []
+  },
+  {
+    "control_id": "CTRL-008",
+    "description": "Vendor security assessments are performed prior to engagement and annually thereafter",
+    "tsc_criteria": [
+      "CC9.2"
+    ],
+    "control_type": "Preventive",
+    "frequency": "Annual",
+    "owner": "Vendor Management",
+    "evidence_type": "Vendor assessment questionnaires and SOC reports",
+    "automated": false,
+    "test_result": "Not Tested",
+    "exceptions": []
+  }
+]

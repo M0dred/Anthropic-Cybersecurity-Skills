@@ -1,0 +1,19 @@
+============================================================
+Sliver C2 Infrastructure Health Report
+Generated: 2026-11-30T22:16:04.130395
+============================================================
+
+[Team Server]
+  Host: 127.0.0.1
+  Port 443: CLOSED
+  Port 8888: CLOSED
+  Port 53: CLOSED
+  Port 51820: CLOSED
+
+[Redirectors]
+
+[DNS Listeners]
+
+[SSL Certificates]
+
+============================================================

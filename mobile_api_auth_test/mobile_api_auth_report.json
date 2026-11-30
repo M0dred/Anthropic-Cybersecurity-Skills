@@ -1,0 +1,10 @@
+{
+  "report_date": "2026-11-30T22:21:23.167865",
+  "target": "--help",
+  "auth_endpoints": [],
+  "unauthenticated_access": [],
+  "token_analysis": null,
+  "weak_secret": null,
+  "findings": [],
+  "total_findings": 0
+}

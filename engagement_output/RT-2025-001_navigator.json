@@ -1,0 +1,77 @@
+{
+  "name": "Red Team - RT-2025-001",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Red team engagement for Example Corp",
+  "techniques": [
+    {
+      "techniqueID": "T1593",
+      "score": 1,
+      "color": "#66ff66",
+      "comment": "UNDETECTED: Subdomain enumeration using Amass; ",
+      "metadata": []
+    },
+    {
+      "techniqueID": "T1566.001",
+      "score": 1,
+      "color": "#ff6666",
+      "comment": "DETECTED by Proofpoint Email Gateway; ",
+      "metadata": []
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "color": "#66ff66",
+      "comment": "UNDETECTED: Executed PowerShell stager on workstation WS-042; ",
+      "metadata": []
+    },
+    {
+      "techniqueID": "T1003.001",
+      "score": 1,
+      "color": "#ff6666",
+      "comment": "DETECTED by CrowdStrike Falcon; ",
+      "metadata": []
+    },
+    {
+      "techniqueID": "T1558.003",
+      "score": 1,
+      "color": "#66ff66",
+      "comment": "UNDETECTED: Kerberoasted 15 service accounts using Rubeus; ",
+      "metadata": []
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 1,
+      "color": "#66ff66",
+      "comment": "UNDETECTED: Lateral movement to file server via PsExec; ",
+      "metadata": []
+    },
+    {
+      "techniqueID": "T1003.006",
+      "score": 1,
+      "color": "#ff6666",
+      "comment": "DETECTED by Microsoft Defender for Identity; ",
+      "metadata": []
+    },
+    {
+      "techniqueID": "T1041",
+      "score": 1,
+      "color": "#66ff66",
+      "comment": "UNDETECTED: Exfiltrated 50MB of staged PII data over C2 HTTPS; ",
+      "metadata": []
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#66ff66",
+      "#ffff66",
+      "#ff6666"
+    ],
+    "minValue": 0,
+    "maxValue": 5
+  }
+}

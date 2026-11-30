@@ -1,0 +1,163 @@
+{
+  "incident_id": "INC-2026-0042",
+  "organization": "Acme Manufacturing",
+  "recovery_start": "2026-11-30T22:20:46.225061",
+  "compromise_date": "2026-02-20T03:00:00",
+  "systems": [
+    {
+      "name": "DC01",
+      "tier": 1,
+      "system_type": "dc",
+      "dependencies": [],
+      "rto_hours": 4,
+      "status": "online",
+      "backup_source": "Immutable Veeam Hardened Repo",
+      "backup_timestamp": null,
+      "restore_start": "2026-11-30T22:20:46.225097",
+      "restore_end": "2026-11-30T22:20:46.225100",
+      "validation_checks": {
+        "dcdiag": true,
+        "repadmin": true,
+        "dns_resolution": true,
+        "krbtgt_reset": true,
+        "persistence_scan": true
+      },
+      "notes": ""
+    },
+    {
+      "name": "DC02",
+      "tier": 1,
+      "system_type": "dc",
+      "dependencies": [],
+      "rto_hours": 4,
+      "status": "online",
+      "backup_source": "Immutable Veeam Hardened Repo",
+      "backup_timestamp": null,
+      "restore_start": "2026-11-30T22:20:46.225104",
+      "restore_end": "2026-11-30T22:20:46.225106",
+      "validation_checks": {
+        "dcdiag": true,
+        "repadmin": true,
+        "replication": true
+      },
+      "notes": ""
+    },
+    {
+      "name": "DNS01",
+      "tier": 1,
+      "system_type": "dns",
+      "dependencies": [
+        "DC01"
+      ],
+      "rto_hours": 4,
+      "status": "restoring",
+      "backup_source": "Immutable Veeam Hardened Repo",
+      "backup_timestamp": null,
+      "restore_start": "2026-11-30T22:20:46.225112",
+      "restore_end": null,
+      "validation_checks": {},
+      "notes": ""
+    },
+    {
+      "name": "SQL-ERP",
+      "tier": 1,
+      "system_type": "database",
+      "dependencies": [
+        "DC01",
+        "DNS01"
+      ],
+      "rto_hours": 8,
+      "status": "pending",
+      "backup_source": "",
+      "backup_timestamp": null,
+      "restore_start": null,
+      "restore_end": null,
+      "validation_checks": {},
+      "notes": ""
+    },
+    {
+      "name": "ERP-APP",
+      "tier": 1,
+      "system_type": "application",
+      "dependencies": [
+        "SQL-ERP",
+        "DC01"
+      ],
+      "rto_hours": 12,
+      "status": "pending",
+      "backup_source": "",
+      "backup_timestamp": null,
+      "restore_start": null,
+      "restore_end": null,
+      "validation_checks": {},
+      "notes": ""
+    },
+    {
+      "name": "Exchange",
+      "tier": 2,
+      "system_type": "email",
+      "dependencies": [
+        "DC01",
+        "DC02"
+      ],
+      "rto_hours": 12,
+      "status": "pending",
+      "backup_source": "",
+      "backup_timestamp": null,
+      "restore_start": null,
+      "restore_end": null,
+      "validation_checks": {},
+      "notes": ""
+    },
+    {
+      "name": "FileServer01",
+      "tier": 2,
+      "system_type": "fileserver",
+      "dependencies": [
+        "DC01"
+      ],
+      "rto_hours": 24,
+      "status": "pending",
+      "backup_source": "",
+      "backup_timestamp": null,
+      "restore_start": null,
+      "restore_end": null,
+      "validation_checks": {},
+      "notes": ""
+    },
+    {
+      "name": "WebApp01",
+      "tier": 2,
+      "system_type": "web",
+      "dependencies": [
+        "SQL-ERP"
+      ],
+      "rto_hours": 24,
+      "status": "pending",
+      "backup_source": "",
+      "backup_timestamp": null,
+      "restore_start": null,
+      "restore_end": null,
+      "validation_checks": {},
+      "notes": ""
+    },
+    {
+      "name": "DevServer",
+      "tier": 3,
+      "system_type": "other",
+      "dependencies": [
+        "DC01"
+      ],
+      "rto_hours": 48,
+      "status": "pending",
+      "backup_source": "",
+      "backup_timestamp": null,
+      "restore_start": null,
+      "restore_end": null,
+      "validation_checks": {},
+      "notes": ""
+    }
+  ],
+  "phases": {},
+  "overall_status": "in_progress"
+}

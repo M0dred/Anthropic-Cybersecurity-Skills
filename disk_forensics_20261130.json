@@ -1,0 +1,19 @@
+{
+  "integrity": {
+    "image_path": "--help",
+    "size_bytes": 538,
+    "size_gb": 0.0,
+    "md5": "febfb48a775b6525450ae11b64d45838",
+    "sha256": "9a421e7d5d13726b3a9ed4f8bee26df795a68036e8dcaf72bab0e2ecb791dd87",
+    "verified_at": "2026-11-30T22:18:13.944996+00:00"
+  },
+  "fs_info": {
+    "error": "pytsk3 not installed. Install with: pip install pytsk3"
+  },
+  "deleted_files": [
+    {
+      "error": "pytsk3 not installed"
+    }
+  ],
+  "timeline": []
+}

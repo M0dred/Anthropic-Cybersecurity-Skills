@@ -1,0 +1,20 @@
+{
+  "report_date": "2026-11-30T22:21:26.391195",
+  "indicators_analyzed": 1,
+  "pivot_results": {
+    "--help": {
+      "ip": "--help",
+      "shodan": {
+        "error": "No Shodan API key"
+      },
+      "vt": {
+        "error": "No VT API key"
+      },
+      "ssl": null,
+      "http": null
+    }
+  },
+  "infrastructure_map": {},
+  "findings": [],
+  "total_findings": 0
+}

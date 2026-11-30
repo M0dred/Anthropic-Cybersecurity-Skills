@@ -1,0 +1,23 @@
+{
+  "generated": "2026-11-30T22:19:14.115090",
+  "audit_period": "2024-01-01 to 2024-12-31",
+  "tsc_categories": [
+    "Security",
+    "Availability",
+    "Confidentiality"
+  ],
+  "controls": {
+    "total": 8,
+    "preventive": 4,
+    "detective": 3,
+    "corrective": 1,
+    "automated": 3,
+    "manual": 5
+  },
+  "evidence": {
+    "total": 4,
+    "collected": 3,
+    "pending": 1,
+    "missing": 0
+  }
+}

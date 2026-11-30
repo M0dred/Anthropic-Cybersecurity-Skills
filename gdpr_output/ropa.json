@@ -1,0 +1,113 @@
+[
+  {
+    "activity_id": "PROC-001",
+    "name": "Customer Account Management",
+    "purpose": "Managing customer accounts and providing services",
+    "lawful_basis": "Contract (Art. 6(1)(b))",
+    "data_subjects": [
+      "Customers"
+    ],
+    "personal_data_categories": [
+      "Name",
+      "Email",
+      "Phone",
+      "Address",
+      "Payment details"
+    ],
+    "special_categories": false,
+    "recipients": [
+      "Payment processor",
+      "CRM provider"
+    ],
+    "international_transfers": [
+      "US (Payment processor - SCCs)"
+    ],
+    "retention_period": "Duration of contract + 6 years",
+    "systems": [
+      "CRM",
+      "Payment gateway",
+      "Database"
+    ],
+    "security_measures": [
+      "Encryption at rest",
+      "TLS in transit",
+      "RBAC",
+      "MFA"
+    ],
+    "dpia_required": false,
+    "controller_name": "Example Corp Ltd",
+    "processor_name": ""
+  },
+  {
+    "activity_id": "PROC-002",
+    "name": "Employee HR Processing",
+    "purpose": "Employment administration, payroll, benefits",
+    "lawful_basis": "Contract (Art. 6(1)(b))",
+    "data_subjects": [
+      "Employees",
+      "Job applicants"
+    ],
+    "personal_data_categories": [
+      "Name",
+      "Address",
+      "DOB",
+      "NI number",
+      "Bank details",
+      "Health data"
+    ],
+    "special_categories": true,
+    "recipients": [
+      "Payroll provider",
+      "Pension provider",
+      "HMRC"
+    ],
+    "international_transfers": [],
+    "retention_period": "Employment + 7 years",
+    "systems": [
+      "HRIS",
+      "Payroll system"
+    ],
+    "security_measures": [
+      "Encryption",
+      "Access controls",
+      "Audit logging"
+    ],
+    "dpia_required": true,
+    "controller_name": "Example Corp Ltd",
+    "processor_name": ""
+  },
+  {
+    "activity_id": "PROC-003",
+    "name": "Website Analytics",
+    "purpose": "Analyzing website usage to improve user experience",
+    "lawful_basis": "Consent (Art. 6(1)(a))",
+    "data_subjects": [
+      "Website visitors"
+    ],
+    "personal_data_categories": [
+      "IP address",
+      "Cookie identifiers",
+      "Browsing behavior"
+    ],
+    "special_categories": false,
+    "recipients": [
+      "Analytics provider"
+    ],
+    "international_transfers": [
+      "US (Analytics provider - EU-US DPF)"
+    ],
+    "retention_period": "26 months",
+    "systems": [
+      "Website",
+      "Analytics platform"
+    ],
+    "security_measures": [
+      "IP anonymization",
+      "Cookie consent",
+      "Data pseudonymization"
+    ],
+    "dpia_required": false,
+    "controller_name": "Example Corp Ltd",
+    "processor_name": ""
+  }
+]

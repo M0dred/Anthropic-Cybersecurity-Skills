@@ -1,0 +1,25 @@
+{
+  "report_date": "2026-11-30T22:21:26.945845",
+  "total_triaged": 1,
+  "by_severity": {
+    "medium": 1
+  },
+  "triage_decisions": [
+    {
+      "timestamp": "2026-11-30T22:21:26.945818",
+      "alert_summary": "--help",
+      "classification": {
+        "type": "unknown",
+        "confidence": 0
+      },
+      "severity": "medium",
+      "playbook": "generic-incident-playbook",
+      "escalation_to": "SOC Tier 1",
+      "immediate_actions": [
+        "Acknowledge and investigate",
+        "Escalate to Tier 2"
+      ],
+      "containment_needed": false
+    }
+  ]
+}
