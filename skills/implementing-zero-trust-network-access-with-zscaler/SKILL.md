@@ -1,6 +1,8 @@
 ---
 name: implementing-zero-trust-network-access-with-zscaler
-description: Configures Zero Trust Network Access using Zscaler Private Access (ZPA) to broker identity-based, context-aware connections between authenticated users and internal applications through the Zscaler Zero Trust Exchange, without placing users on the corporate network. Use when replacing traditional VPN architectures with ZTNA, or when brokering secure per-application access for remote and hybrid users via Zscaler.
+description: >-
+  Configures Zero Trust Network Access using Zscaler Private Access (ZPA) to broker identity-based, context-aware connections between authenticated users and internal applications through the Zscaler Zero Trust Exchange, without placing users on the corporate network. Use when replacing traditional VPN architectures with ZTNA, or when brokering secure per-application access for remote and hybrid users via Zscaler. Do not use for unrelated zero trust architecture tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: zero-trust-architecture
 tags:

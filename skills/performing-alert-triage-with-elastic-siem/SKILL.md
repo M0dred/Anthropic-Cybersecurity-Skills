@@ -1,10 +1,8 @@
 ---
 name: performing-alert-triage-with-elastic-siem
-description: Perform systematic alert triage in Elastic Security SIEM—classifying,
-  prioritizing, and investigating alerts using Kibana, ES|QL queries, and ECS-normalized
-  data—to drive SOC analyst workflows. Use when triaging incoming Elastic Security
-  detections, prioritizing an analyst's alert queue, or investigating alerts during
-  SOC operations.
+description: >-
+  Perform systematic alert triage in Elastic Security SIEM—classifying, prioritizing, and investigating alerts using Kibana, ES|QL queries, and ECS-normalized data—to drive SOC analyst workflows. Use when triaging incoming Elastic Security detections, prioritizing an analyst's alert queue, or investigating alerts during SOC operations. Do not use for unrelated soc operations tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: soc-operations
 tags:

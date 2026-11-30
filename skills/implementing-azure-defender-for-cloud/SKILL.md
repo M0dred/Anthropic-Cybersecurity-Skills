@@ -1,13 +1,8 @@
 ---
 name: implementing-azure-defender-for-cloud
-description: 'Enable Microsoft Defender for Cloud (CSPM + CWPP) across VMs, containers,
-  SQL, storage, and Key Vault, using Azure Policy for evaluation, Log Analytics for
-  telemetry, Azure Arc for hybrid coverage, and Logic Apps for automated response.
-  Use for Azure security monitoring, adaptive remediation, or regulatory compliance
-  assessment; not for non-Azure-only protection or identity defense (Defender for
-  Identity).
+description: >-
+  Enable Microsoft Defender for Cloud (CSPM + CWPP) across VMs, containers, SQL, storage, and Key Vault, using Azure Policy for evaluation, Log Analytics for telemetry, Azure Arc for hybrid coverage, and Logic Apps for automated response. Use for Azure security monitoring, adaptive remediation, or regulatory compliance assessment; not for non-Azure-only protection or identity defense (Defender for Identity). Use when a task requires implementing azure defender for cloud, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

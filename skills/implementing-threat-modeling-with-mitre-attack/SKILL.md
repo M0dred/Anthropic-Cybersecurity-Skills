@@ -1,12 +1,8 @@
 ---
 name: implementing-threat-modeling-with-mitre-attack
-description: 'Implements threat modeling using the MITRE ATT&CK framework to map adversary
-  TTPs against organizational assets, assess detection coverage gaps, and prioritize
-  defensive investments. Use when SOC teams need to align detection engineering with
-  threat landscape, conduct threat assessments for new environments, or justify security
-  tool procurement.
+description: >-
+  Implements threat modeling using the MITRE ATT&CK framework to map adversary TTPs against organizational assets, assess detection coverage gaps, and prioritize defensive investments. Use when SOC teams need to align detection engineering with threat landscape, conduct threat assessments for new environments, or justify security tool procurement. Do not use for unrelated soc operations tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: soc-operations
 tags:

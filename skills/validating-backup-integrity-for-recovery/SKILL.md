@@ -1,11 +1,8 @@
 ---
 name: validating-backup-integrity-for-recovery
-description: Validates backup integrity through cryptographic hash verification,
-  automated restore testing, corruption detection, and recoverability checks to
-  confirm backups are reliable for disaster recovery and ransomware response. Use
-  before relying on backups for recovery, when building post-backup validation
-  pipelines, auditing backup infrastructure for compliance, or checking immutable/air-gapped
-  backups for silent corruption or tampering.
+description: >-
+  Validates backup integrity through cryptographic hash verification, automated restore testing, corruption detection, and recoverability checks to confirm backups are reliable for disaster recovery and ransomware response. Use before relying on backups for recovery, when building post-backup validation pipelines, auditing backup infrastructure for compliance, or checking immutable/air-gapped backups for silent corruption or tampering. Use when a task requires validating backup integrity for recovery, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated incident response tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: incident-response
 tags:

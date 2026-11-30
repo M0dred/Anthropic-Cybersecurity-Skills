@@ -1,6 +1,8 @@
 ---
 name: deploying-honeytokens-and-canarytokens
-description: Plants Canarytokens-based decoy artifacts (honey credentials, DNS tokens, web-bug URLs, AWS keys, documents, kubeconfigs) using Thinkst's open-source Canarytokens project and alerts via email or webhook when a token is touched. Use for high-fidelity intrusion detection in low-telemetry areas like file shares or credential stores, or to catch credential dumping and data-theft staging.
+description: >-
+  Plants Canarytokens-based decoy artifacts (honey credentials, DNS tokens, web-bug URLs, AWS keys, documents, kubeconfigs) using Thinkst's open-source Canarytokens project and alerts via email or webhook when a token is touched. Use for high-fidelity intrusion detection in low-telemetry areas like file shares or credential stores, or to catch credential dumping and data-theft staging. Use when a task requires deploying honeytokens and canarytokens, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated deception technology tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: deception-technology
 tags:

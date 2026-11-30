@@ -1,6 +1,8 @@
 ---
 name: mapping-attack-paths-with-bloodhound-ce
-description: Collect Active Directory data with SharpHound and Entra ID data with AzureHound, ingest into BloodHound Community Edition, and analyze on-prem, cloud, and hybrid attack paths using built-in queries and custom Cypher. Use during authorized red-team or penetration-test engagements to map privilege-escalation chains toward domain/tenant compromise.
+description: >-
+  Collect Active Directory data with SharpHound and Entra ID data with AzureHound, ingest into BloodHound Community Edition, and analyze on-prem, cloud, and hybrid attack paths using built-in queries and custom Cypher. Use during authorized red-team or penetration-test engagements to map privilege-escalation chains toward domain/tenant compromise. Use when a task requires mapping attack paths with bloodhound ce, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated red teaming tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: red-teaming
 tags:

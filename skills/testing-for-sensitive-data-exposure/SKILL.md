@@ -1,8 +1,8 @@
 ---
 name: testing-for-sensitive-data-exposure
-description: Identifying sensitive data exposure vulnerabilities including API key
-  leakage, PII in responses, insecure storage, and unprotected data transmission during
-  security assessments.
+description: >-
+  Identifying sensitive data exposure vulnerabilities including API key leakage, PII in responses, insecure storage, and unprotected data transmission during security assessments. Covers the web application security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires testing for sensitive data exposure, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated web application security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: web-application-security
 tags:

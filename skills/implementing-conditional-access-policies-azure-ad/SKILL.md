@@ -1,11 +1,8 @@
 ---
 name: implementing-conditional-access-policies-azure-ad
-description: Configures Microsoft Entra ID (Azure AD) Conditional Access policies for
-  zero trust access control, covering signal-based policy design, device compliance
-  requirements, risk-based authentication, named locations, and session controls aligned
-  to NIST SP 1800-35. Use when deploying or hardening conditional access policies,
-  building zero trust security architecture in Entra ID, or preparing for a security
-  assessment of Azure AD access controls.
+description: >-
+  Configures Microsoft Entra ID (Azure AD) Conditional Access policies for zero trust access control, covering signal-based policy design, device compliance requirements, risk-based authentication, named locations, and session controls aligned to NIST SP 1800-35. Use when deploying or hardening conditional access policies, building zero trust security architecture in Entra ID, or preparing for a security assessment of Azure AD access controls. Do not use for unrelated identity access management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: identity-access-management
 tags:

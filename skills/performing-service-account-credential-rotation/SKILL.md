@@ -1,9 +1,8 @@
 ---
 name: performing-service-account-credential-rotation
-description: Automates credential rotation for service accounts across Active Directory,
-  cloud platforms, and application databases to eliminate stale secrets and reduce
-  compromise risk. Use when rotating or automating rotation of service account passwords,
-  API keys, or secrets stored in a vault.
+description: >-
+  Automates credential rotation for service accounts across Active Directory, cloud platforms, and application databases to eliminate stale secrets and reduce compromise risk. Use when rotating or automating rotation of service account passwords, API keys, or secrets stored in a vault. Do not use for unrelated identity access management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: identity-access-management
 tags:

@@ -1,8 +1,8 @@
 ---
 name: performing-graphql-security-assessment
-description: Assessing GraphQL API endpoints for introspection leaks, injection attacks,
-  authorization flaws, and denial-of-service vulnerabilities during authorized security
-  tests.
+description: >-
+  Assessing GraphQL API endpoints for introspection leaks, injection attacks, authorization flaws, and denial-of-service vulnerabilities during authorized security tests. Covers the web application security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing graphql security assessment, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated web application security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: web-application-security
 tags:

@@ -1,7 +1,8 @@
 ---
 name: performing-subdomain-enumeration-with-subfinder
-description: Enumerate subdomains of target domains using ProjectDiscovery's Subfinder
-  passive reconnaissance tool to map the attack surface during security assessments.
+description: >-
+  Enumerate subdomains of target domains using ProjectDiscovery's Subfinder passive reconnaissance tool to map the attack surface during security assessments. Covers the web application security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing subdomain enumeration with subfinder, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated web application security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: web-application-security
 tags:

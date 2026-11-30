@@ -1,8 +1,8 @@
 ---
 name: performing-memory-forensics-with-volatility3-plugins
-description: Analyze memory dumps using Volatility3 plugins to detect injected code,
-  rootkits, credential theft, and malware artifacts in Windows, Linux, and macOS memory
-  images.
+description: >-
+  Analyze memory dumps using Volatility3 plugins to detect injected code, rootkits, credential theft, and malware artifacts in Windows, Linux, and macOS memory images. Covers the malware analysis procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing memory forensics with volatility3 plugins, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated malware analysis tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: malware-analysis
 tags:

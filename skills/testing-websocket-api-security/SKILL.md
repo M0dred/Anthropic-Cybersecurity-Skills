@@ -1,10 +1,8 @@
 ---
 name: testing-websocket-api-security
-description: Tests WebSocket API implementations for missing upgrade-handshake authentication,
-  Cross-Site WebSocket Hijacking (CSWSH), message injection, insufficient input validation,
-  message-flooding DoS, and information leakage, using Burp Suite's WebSocket interception
-  and the wscat CLI to craft malicious payloads. Use for real-time API penetration testing
-  or CSWSH/authorization-bypass assessments on WebSocket channels.
+description: >-
+  Tests WebSocket API implementations for missing upgrade-handshake authentication, Cross-Site WebSocket Hijacking (CSWSH), message injection, insufficient input validation, message-flooding DoS, and information leakage, using Burp Suite's WebSocket interception and the wscat CLI to craft malicious payloads. Use for real-time API penetration testing or CSWSH/authorization-bypass assessments on WebSocket channels. Use when a task requires testing websocket api security, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated api security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: api-security
 tags:

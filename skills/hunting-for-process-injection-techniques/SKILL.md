@@ -1,10 +1,8 @@
 ---
 name: hunting-for-process-injection-techniques
-description: Detects process injection techniques (MITRE T1055) — including
-  CreateRemoteThread injection, process hollowing, and DLL injection — by analyzing
-  Sysmon Event IDs 8 (CreateRemoteThread) and 10 (ProcessAccess) alongside EDR process
-  telemetry. Use when hunting for in-memory code injection or defense evasion via
-  legitimate process abuse on Windows endpoints.
+description: >-
+  Detects process injection techniques (MITRE T1055) — including CreateRemoteThread injection, process hollowing, and DLL injection — by analyzing Sysmon Event IDs 8 (CreateRemoteThread) and 10 (ProcessAccess) alongside EDR process telemetry. Use when hunting for in-memory code injection or defense evasion via legitimate process abuse on Windows endpoints. Do not use for unrelated threat hunting tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-hunting
 tags:

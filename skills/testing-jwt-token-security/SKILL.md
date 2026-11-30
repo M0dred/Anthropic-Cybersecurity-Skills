@@ -1,8 +1,8 @@
 ---
 name: testing-jwt-token-security
-description: Assessing JSON Web Token implementations for cryptographic weaknesses,
-  algorithm confusion attacks, and authorization bypass vulnerabilities during security
-  engagements.
+description: >-
+  Assessing JSON Web Token implementations for cryptographic weaknesses, algorithm confusion attacks, and authorization bypass vulnerabilities during security engagements. Covers the web application security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires testing jwt token security, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated web application security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: web-application-security
 tags:

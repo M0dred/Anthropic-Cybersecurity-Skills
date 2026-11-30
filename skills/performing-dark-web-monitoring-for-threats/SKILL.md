@@ -1,8 +1,8 @@
 ---
 name: performing-dark-web-monitoring-for-threats
-description: Dark web monitoring involves systematically scanning Tor hidden services,
-  underground forums, paste sites, and dark web marketplaces to identify threats targeting
-  an organization, including leaked cre
+description: >-
+  Dark web monitoring involves systematically scanning Tor hidden services, underground forums, paste sites, and dark web marketplaces to identify threats targeting an organization, including leaked cre. Use when a task requires performing dark web monitoring for threats, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

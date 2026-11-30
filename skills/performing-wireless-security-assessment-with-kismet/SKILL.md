@@ -1,8 +1,8 @@
 ---
 name: performing-wireless-security-assessment-with-kismet
-description: Conduct wireless network security assessments using Kismet to detect
-  rogue access points, hidden SSIDs, weak encryption, and unauthorized clients through
-  passive RF monitoring.
+description: >-
+  Conduct wireless network security assessments using Kismet to detect rogue access points, hidden SSIDs, weak encryption, and unauthorized clients through passive RF monitoring. Covers the network security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing wireless security assessment with kismet, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated network security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: network-security
 tags:

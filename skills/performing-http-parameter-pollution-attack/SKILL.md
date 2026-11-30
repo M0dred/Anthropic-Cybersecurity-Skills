@@ -1,10 +1,8 @@
 ---
 name: performing-http-parameter-pollution-attack
-description: Executes HTTP Parameter Pollution attacks that inject duplicate request
-  parameters to bypass input validation, WAF rules, and other security controls when
-  front-end and back-end systems parse duplicate parameters differently. Use during
-  web application penetration testing to test for parameter parsing inconsistencies
-  or WAF/validation bypass.
+description: >-
+  Executes HTTP Parameter Pollution attacks that inject duplicate request parameters to bypass input validation, WAF rules, and other security controls when front-end and back-end systems parse duplicate parameters differently. Use during web application penetration testing to test for parameter parsing inconsistencies or WAF/validation bypass. Use when a task requires performing http parameter pollution attack, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated web application security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: web-application-security
 tags:

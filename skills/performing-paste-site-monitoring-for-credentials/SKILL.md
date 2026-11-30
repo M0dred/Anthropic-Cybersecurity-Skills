@@ -1,8 +1,8 @@
 ---
 name: performing-paste-site-monitoring-for-credentials
-description: Monitor paste sites like Pastebin and GitHub Gists for leaked credentials,
-  API keys, and sensitive data dumps using automated scraping and keyword matching
-  to detect breaches early.
+description: >-
+  Monitor paste sites like Pastebin and GitHub Gists for leaked credentials, API keys, and sensitive data dumps using automated scraping and keyword matching to detect breaches early. Covers the threat intelligence procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing paste site monitoring for credentials, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

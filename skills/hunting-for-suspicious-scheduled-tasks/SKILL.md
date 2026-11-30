@@ -1,6 +1,8 @@
 ---
 name: hunting-for-suspicious-scheduled-tasks
-description: Hunts for adversary persistence and execution via Windows scheduled tasks (T1053.005) by analyzing Security Event ID 4698 task-creation events, suspicious task properties, and unusual execution patterns from schtasks.exe/at.exe. Use after detecting schtasks or at.exe in process creation logs, during incident response to enumerate persistence on compromised hosts, or when Event ID 4698 fires for an unusual task.
+description: >-
+  Hunts for adversary persistence and execution via Windows scheduled tasks (T1053.005) by analyzing Security Event ID 4698 task-creation events, suspicious task properties, and unusual execution patterns from schtasks.exe/at.exe. Use after detecting schtasks or at.exe in process creation logs, during incident response to enumerate persistence on compromised hosts, or when Event ID 4698 fires for an unusual task. Use when a task requires hunting for suspicious scheduled tasks, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated threat hunting tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-hunting
 tags:

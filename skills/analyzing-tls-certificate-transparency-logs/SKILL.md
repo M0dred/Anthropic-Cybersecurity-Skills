@@ -1,11 +1,8 @@
 ---
 name: analyzing-tls-certificate-transparency-logs
-description: 'Queries Certificate Transparency logs via crt.sh and pycrtsh to detect
-  phishing domains, unauthorized certificate issuance, and shadow IT. Monitors newly
-  issued certificates for typosquatting and brand impersonation using Levenshtein
-  distance. Use for proactive phishing domain detection and certificate monitoring.
+description: >-
+  Queries Certificate Transparency logs via crt.sh and pycrtsh to detect phishing domains, unauthorized certificate issuance, and shadow IT. Monitors newly issued certificates for typosquatting and brand impersonation using Levenshtein distance. Use for proactive phishing domain detection and certificate monitoring. Use when a task requires analyzing tls certificate transparency logs, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated security operations tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: security-operations
 tags:

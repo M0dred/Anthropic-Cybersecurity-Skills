@@ -1,6 +1,8 @@
 ---
 name: performing-physical-intrusion-assessment
-description: Conduct authorized physical penetration testing against facilities, server rooms, and restricted areas using tailgating, RFID badge cloning, lock bypassing, rogue network device deployment, and security-guard procedure testing. Use as part of a full-scope red team engagement to evaluate physical security controls and their path to network access, always under signed client authorization.
+description: >-
+  Conduct authorized physical penetration testing against facilities, server rooms, and restricted areas using tailgating, RFID badge cloning, lock bypassing, rogue network device deployment, and security-guard procedure testing. Use as part of a full-scope red team engagement to evaluate physical security controls and their path to network access, always under signed client authorization. Use when a task requires performing physical intrusion assessment, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated red teaming tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: red-teaming
 tags:

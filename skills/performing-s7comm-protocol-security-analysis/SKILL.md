@@ -1,11 +1,8 @@
 ---
 name: performing-s7comm-protocol-security-analysis
-description: 'Perform security analysis of Siemens S7comm and S7CommPlus protocols
-  used by SIMATIC S7 PLCs to identify vulnerabilities including replay attacks, integrity
-  bypass, unauthorized CPU stop commands, and program download manipulation exploiting
-  weaknesses in S7-300, S7-400, S7-1200, and S7-1500 controllers.
+description: >-
+  Perform security analysis of Siemens S7comm and S7CommPlus protocols used by SIMATIC S7 PLCs to identify vulnerabilities including replay attacks, integrity bypass, unauthorized CPU stop commands, and program download manipulation exploiting weaknesses in S7-300, S7-400, S7-1200, and S7-1500 controllers. Use when a task requires performing s7comm protocol security analysis, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated ot ics security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: ot-ics-security
 tags:

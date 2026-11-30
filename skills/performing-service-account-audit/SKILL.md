@@ -1,8 +1,8 @@
 ---
 name: performing-service-account-audit
-description: Audit service accounts across enterprise infrastructure to identify orphaned,
-  over-privileged, and non-compliant accounts. This skill covers discovery of service
-  accounts in Active Directory, cloud pl
+description: >-
+  Audit service accounts across enterprise infrastructure to identify orphaned, over-privileged, and non-compliant accounts. This skill covers discovery of service accounts in Active Directory, cloud pl. Use when a task requires performing service account audit, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated identity access management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: identity-access-management
 tags:

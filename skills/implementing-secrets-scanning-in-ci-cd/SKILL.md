@@ -1,7 +1,8 @@
 ---
 name: implementing-secrets-scanning-in-ci-cd
-description: Integrate gitleaks and trufflehog into CI/CD pipelines to detect leaked
-  secrets before deployment
+description: >-
+  Integrate gitleaks and trufflehog into CI/CD pipelines to detect leaked secrets before deployment. Covers the devsecops procedure end to end, including prerequisites, tooling, and verification. Use when a task requires implementing secrets scanning in ci cd, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated devsecops tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: devsecops
 tags:

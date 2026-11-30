@@ -1,7 +1,8 @@
 ---
 name: implementing-mitre-attack-coverage-mapping
-description: Implement MITRE ATT&CK coverage mapping to identify detection gaps, prioritize
-  rule development, and measure SOC detection maturity against adversary techniques.
+description: >-
+  Implement MITRE ATT&CK coverage mapping to identify detection gaps, prioritize rule development, and measure SOC detection maturity against adversary techniques. Covers the soc operations procedure end to end, including prerequisites, tooling, and verification. Use when a task requires implementing mitre attack coverage mapping, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated soc operations tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: soc-operations
 tags:

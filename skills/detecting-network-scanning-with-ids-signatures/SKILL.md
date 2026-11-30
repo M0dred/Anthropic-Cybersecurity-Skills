@@ -1,8 +1,8 @@
 ---
 name: detecting-network-scanning-with-ids-signatures
-description: Detect network reconnaissance and port scanning using Suricata and Snort
-  IDS signatures, threshold-based detection rules, and traffic anomaly analysis to
-  identify Nmap, Masscan, and custom scanning activity.
+description: >-
+  Detect network reconnaissance and port scanning using Suricata and Snort IDS signatures, threshold-based detection rules, and traffic anomaly analysis to identify Nmap, Masscan, and custom scanning activity. Use when a task requires detecting network scanning with ids signatures, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated network security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: network-security
 tags:

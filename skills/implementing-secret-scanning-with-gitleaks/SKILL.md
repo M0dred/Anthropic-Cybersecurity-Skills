@@ -1,12 +1,8 @@
 ---
 name: implementing-secret-scanning-with-gitleaks
-description: 'This skill covers implementing Gitleaks for detecting and preventing
-  hardcoded secrets in git repositories. It addresses configuring pre-commit hooks,
-  CI/CD pipeline integration, custom rule authoring for organization-specific secrets,
-  baseline management for existing repositories, and remediation workflows for exposed
-  credentials.
+description: >-
+  This skill covers implementing Gitleaks for detecting and preventing hardcoded secrets in git repositories. It addresses configuring pre-commit hooks, CI/CD pipeline integration, custom rule authoring for organization-specific secrets, baseline management for existing repositories, and remediation workflows for exposed credentials. Use when a task requires implementing secret scanning with gitleaks, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated devsecops tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: devsecops
 tags:

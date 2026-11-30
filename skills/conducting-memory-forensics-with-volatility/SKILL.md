@@ -1,13 +1,8 @@
 ---
 name: conducting-memory-forensics-with-volatility
-description: 'Performs memory forensics analysis using Volatility 3 to extract evidence
-  of malware execution, process injection, network connections, and credential theft
-  from RAM dumps captured during incident response. Covers memory acquisition, process
-  analysis, DLL inspection, and malware detection. Activates for requests involving
-  memory forensics, RAM analysis, Volatility framework, memory dump investigation,
-  volatile evidence analysis, or live memory acquisition.
+description: >-
+  Performs memory forensics analysis using Volatility 3 to extract evidence of malware execution, process injection, network connections, and credential theft from RAM dumps captured during incident response. Covers memory acquisition, process analysis, DLL inspection, and malware detection. Activates for requests involving memory forensics, RAM analysis, Volatility framework, memory dump investigation, volatile evidence analysis, or live memory acquisition. Use when a task requires conducting memory forensics with volatility, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated incident response tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: incident-response
 tags:

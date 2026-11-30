@@ -1,7 +1,8 @@
 ---
 name: hunting-for-spearphishing-indicators
-description: Hunt for spearphishing campaign indicators across email logs, endpoint
-  telemetry, and network data to detect targeted email attacks.
+description: >-
+  Hunt for spearphishing campaign indicators across email logs, endpoint telemetry, and network data to detect targeted email attacks. Covers the threat hunting procedure end to end, including prerequisites, tooling, and verification. Use when a task requires hunting for spearphishing indicators, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated threat hunting tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-hunting
 tags:

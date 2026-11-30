@@ -1,6 +1,8 @@
 ---
 name: conducting-pass-the-ticket-attack
-description: Perform Pass-the-Ticket (PtT) lateral movement by extracting Kerberos TGT/TGS tickets from LSASS memory on a compromised host and injecting them into another session to impersonate the ticket owner without knowing their password. Use during authorized post-exploitation to move laterally or escalate access via stolen Kerberos tickets, or to validate detections for Kerberos ticket theft and reuse.
+description: >-
+  Perform Pass-the-Ticket (PtT) lateral movement by extracting Kerberos TGT/TGS tickets from LSASS memory on a compromised host and injecting them into another session to impersonate the ticket owner without knowing their password. Use during authorized post-exploitation to move laterally or escalate access via stolen Kerberos tickets, or to validate detections for Kerberos ticket theft and reuse. Use when a task requires conducting pass the ticket attack, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated red teaming tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: red-teaming
 tags:

@@ -1,9 +1,8 @@
 ---
 name: performing-hash-cracking-with-hashcat
-description: Cracks password hashes with Hashcat, covering hash-type identification,
-  dictionary/brute-force/rule-based attack modes, custom rule creation, GPU benchmarking,
-  and password-strength/compliance reporting. Use for authorized penetration testing
-  or security audits that need to evaluate password strength or crack captured hashes.
+description: >-
+  Cracks password hashes with Hashcat, covering hash-type identification, dictionary/brute-force/rule-based attack modes, custom rule creation, GPU benchmarking, and password-strength/compliance reporting. Use for authorized penetration testing or security audits that need to evaluate password strength or crack captured hashes. Use when a task requires performing hash cracking with hashcat, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cryptography tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: cryptography
 tags:

@@ -1,11 +1,8 @@
 ---
 name: verifying-build-provenance-with-slsa-sigstore
-description: Verifies artifact signatures and SLSA provenance using Sigstore's
-  cosign (verify, verify-attestation, verify-blob-attestation) and slsa-verifier
-  (verify-artifact), enforcing keyless OIDC builder identity and source repo against
-  SLSA Build levels. Use in CI/CD before deploying artifacts, when consuming third-party
-  attestations, establishing a SLSA Build L3 pipeline, or confirming provenance
-  during incident response or admission control.
+description: >-
+  Verifies artifact signatures and SLSA provenance using Sigstore's cosign (verify, verify-attestation, verify-blob-attestation) and slsa-verifier (verify-artifact), enforcing keyless OIDC builder identity and source repo against SLSA Build levels. Use in CI/CD before deploying artifacts, when consuming third-party attestations, establishing a SLSA Build L3 pipeline, or confirming provenance during incident response or admission control. Use when a task requires verifying build provenance with slsa sigstore, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated supply chain security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: supply-chain-security
 tags:

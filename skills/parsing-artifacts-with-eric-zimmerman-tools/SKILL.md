@@ -1,6 +1,8 @@
 ---
 name: parsing-artifacts-with-eric-zimmerman-tools
-description: Parse Windows forensic artifacts—$MFT/$J (MFTECmd), Prefetch (PECmd), registry hives (RECmd), shellbags, and Amcache—into normalized CSV/JSON with Eric Zimmerman's EZ Tools, then load results into Timeline Explorer for analysis. Use during DFIR/incident-response investigations, after triage collection (e.g. with KAPE), to establish program execution, file/folder access, and persistence evidence from acquired forensic images.
+description: >-
+  Parse Windows forensic artifacts—$MFT/$J (MFTECmd), Prefetch (PECmd), registry hives (RECmd), shellbags, and Amcache—into normalized CSV/JSON with Eric Zimmerman's EZ Tools, then load results into Timeline Explorer for analysis. Use during DFIR/incident-response investigations, after triage collection (e.g. with KAPE), to establish program execution, file/folder access, and persistence evidence from acquired forensic images. Use when a task requires parsing artifacts with eric zimmerman tools, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated digital forensics tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: digital-forensics
 tags:

@@ -1,6 +1,8 @@
 ---
 name: detecting-oauth-token-theft
-description: Detect and respond to OAuth token theft and replay in Microsoft Entra ID (Azure AD), covering access token theft, refresh token replay, Primary Refresh Token (PRT) abuse, pass-the-cookie attacks, and Token Protection conditional access policies. Use for impossible-travel or anomalous token-usage alerts, suspected session hijacking, sign-in log analysis, or configuring token-binding defenses in Azure/M365.
+description: >-
+  Detect and respond to OAuth token theft and replay in Microsoft Entra ID (Azure AD), covering access token theft, refresh token replay, Primary Refresh Token (PRT) abuse, pass-the-cookie attacks, and Token Protection conditional access policies. Use for impossible-travel or anomalous token-usage alerts, suspected session hijacking, sign-in log analysis, or configuring token-binding defenses in Azure/M365. Use when a task requires detecting oauth token theft, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: cloud-security
 tags:

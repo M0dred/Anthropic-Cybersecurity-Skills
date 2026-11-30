@@ -1,11 +1,8 @@
 ---
 name: performing-serverless-function-security-review
-description: 'Performing security reviews of serverless functions across AWS Lambda,
-  Azure Functions, and GCP Cloud Functions to identify overly permissive execution
-  roles, insecure environment variables, injection vulnerabilities, and missing runtime
-  protections.
+description: >-
+  Performing security reviews of serverless functions across AWS Lambda, Azure Functions, and GCP Cloud Functions to identify overly permissive execution roles, insecure environment variables, injection vulnerabilities, and missing runtime protections. Use when a task requires performing serverless function security review, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

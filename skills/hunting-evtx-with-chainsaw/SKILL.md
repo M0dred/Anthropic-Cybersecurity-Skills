@@ -1,6 +1,8 @@
 ---
 name: hunting-evtx-with-chainsaw
-description: Run Chainsaw against collected Windows EVTX files to hunt with the SigmaHQ rule corpus, built-in detection rules, and high-speed keyword/regex search, plus analyze shimcache, SRUM, and event-log gaps, outputting colorized tables, CSV, or JSON. Use during first-response triage for offline, SIEM-free detection over Windows event logs, or to quickly confirm a hunt hypothesis and produce reporting output.
+description: >-
+  Run Chainsaw against collected Windows EVTX files to hunt with the SigmaHQ rule corpus, built-in detection rules, and high-speed keyword/regex search, plus analyze shimcache, SRUM, and event-log gaps, outputting colorized tables, CSV, or JSON. Use during first-response triage for offline, SIEM-free detection over Windows event logs, or to quickly confirm a hunt hypothesis and produce reporting output. Use when a task requires hunting evtx with chainsaw, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated threat hunting tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-hunting
 tags:

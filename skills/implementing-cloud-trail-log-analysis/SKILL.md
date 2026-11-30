@@ -1,11 +1,8 @@
 ---
 name: implementing-cloud-trail-log-analysis
-description: 'Implementing AWS CloudTrail log analysis for security monitoring, threat
-  detection, and forensic investigation using Athena, CloudWatch Logs Insights, and
-  SIEM integration to identify unauthorized access, privilege escalation, and suspicious
-  API activity.
+description: >-
+  Implementing AWS CloudTrail log analysis for security monitoring, threat detection, and forensic investigation using Athena, CloudWatch Logs Insights, and SIEM integration to identify unauthorized access, privilege escalation, and suspicious API activity. Use when a task requires implementing cloud trail log analysis, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

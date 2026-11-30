@@ -1,11 +1,8 @@
 ---
 name: performing-web-cache-deception-attack
-description: Executes web cache deception attacks by exploiting path normalization
-  discrepancies between CDN/reverse-proxy caching layers (Cloudflare, Akamai, Varnish,
-  Nginx) and origin servers to cache and retrieve sensitive authenticated content.
-  Use when testing applications behind CDNs for cache-key misconfigurations, during
-  bug bounty hunting on aggressively cached sites, or when assessing sensitive data
-  exposure through cache layer misconfiguration.
+description: >-
+  Executes web cache deception attacks by exploiting path normalization discrepancies between CDN/reverse-proxy caching layers (Cloudflare, Akamai, Varnish, Nginx) and origin servers to cache and retrieve sensitive authenticated content. Use when testing applications behind CDNs for cache-key misconfigurations, during bug bounty hunting on aggressively cached sites, or when assessing sensitive data exposure through cache layer misconfiguration. Do not use for unrelated web application security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: web-application-security
 tags:

@@ -1,10 +1,8 @@
 ---
 name: implementing-azure-ad-privileged-identity-management
-description: Configure Microsoft Entra Privileged Identity Management (PIM) to convert
-  standing privileged assignments into eligible, time-bound roles requiring justification,
-  MFA, and approval, covering Entra roles, Azure resource roles, and PIM for Groups,
-  plus access reviews. Use for role-assignment audits, just-in-time admin activation,
-  or Zero Trust identity governance in Entra/Azure AD.
+description: >-
+  Configure Microsoft Entra Privileged Identity Management (PIM) to convert standing privileged assignments into eligible, time-bound roles requiring justification, MFA, and approval, covering Entra roles, Azure resource roles, and PIM for Groups, plus access reviews. Use for role-assignment audits, just-in-time admin activation, or Zero Trust identity governance in Entra/Azure AD. Use when a task requires implementing azure ad privileged identity management, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated identity access management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: identity-access-management
 tags:

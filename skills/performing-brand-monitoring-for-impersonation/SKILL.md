@@ -1,8 +1,8 @@
 ---
 name: performing-brand-monitoring-for-impersonation
-description: Monitor for brand impersonation attacks across domains, social media,
-  mobile apps, and dark web channels to detect phishing campaigns, fake sites, and
-  unauthorized brand usage targeting your organization.
+description: >-
+  Monitor for brand impersonation attacks across domains, social media, mobile apps, and dark web channels to detect phishing campaigns, fake sites, and unauthorized brand usage targeting your organization. Use when a task requires performing brand monitoring for impersonation, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

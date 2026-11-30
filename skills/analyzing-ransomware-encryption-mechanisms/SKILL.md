@@ -1,12 +1,8 @@
 ---
 name: analyzing-ransomware-encryption-mechanisms
-description: 'Analyzes encryption algorithms, key management, and file encryption
-  routines used by ransomware families to assess decryption feasibility, identify
-  implementation weaknesses, and support recovery efforts. Covers AES, RSA, ChaCha20,
-  and hybrid encryption schemes. Activates for requests involving ransomware cryptanalysis,
-  encryption analysis, key recovery assessment, or ransomware decryption feasibility.
+description: >-
+  Analyzes encryption algorithms, key management, and file encryption routines used by ransomware families to assess decryption feasibility, identify implementation weaknesses, and support recovery efforts. Covers AES, RSA, ChaCha20, and hybrid encryption schemes. Activates for requests involving ransomware cryptanalysis, encryption analysis, key recovery assessment, or ransomware decryption feasibility. Use when a task requires analyzing ransomware encryption mechanisms, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated malware analysis tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: malware-analysis
 tags:

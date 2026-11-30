@@ -1,8 +1,8 @@
 ---
 name: performing-wireless-network-penetration-test
-description: Execute a wireless network penetration test to assess WiFi security by
-  capturing handshakes, cracking WPA2/WPA3 keys, detecting rogue access points, and
-  testing wireless segmentation using Aircrack-ng and related tools.
+description: >-
+  Execute a wireless network penetration test to assess WiFi security by capturing handshakes, cracking WPA2/WPA3 keys, detecting rogue access points, and testing wireless segmentation using Aircrack-ng and related tools. Use when a task requires performing wireless network penetration test, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated penetration testing tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: penetration-testing
 tags:

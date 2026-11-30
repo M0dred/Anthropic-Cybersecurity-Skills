@@ -1,8 +1,8 @@
 ---
 name: implementing-email-sandboxing-with-proofpoint
-description: Email sandboxing detonates suspicious attachments and URLs in isolated
-  environments to detect zero-day malware and evasive phishing payloads. Proofpoint
-  Targeted Attack Protection (TAP) is an industry
+description: >-
+  Email sandboxing detonates suspicious attachments and URLs in isolated environments to detect zero-day malware and evasive phishing payloads. Proofpoint Targeted Attack Protection (TAP) is an industry. Use when a task requires implementing email sandboxing with proofpoint, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated phishing defense tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: phishing-defense
 tags:

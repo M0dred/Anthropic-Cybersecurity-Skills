@@ -1,8 +1,8 @@
 ---
 name: performing-initial-access-with-evilginx3
-description: Perform authorized initial access using EvilGinx3 adversary-in-the-middle
-  phishing framework to capture session tokens and bypass multi-factor authentication
-  during red team engagements.
+description: >-
+  Perform authorized initial access using EvilGinx3 adversary-in-the-middle phishing framework to capture session tokens and bypass multi-factor authentication during red team engagements. Covers the red teaming procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing initial access with evilginx3, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated red teaming tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: red-teaming
 tags:

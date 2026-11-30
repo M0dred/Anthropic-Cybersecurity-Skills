@@ -1,10 +1,8 @@
 ---
 name: testing-for-business-logic-vulnerabilities
-description: Manually identifies flaws in application business logic - price manipulation,
-  multi-step workflow bypass, and privilege escalation - by intercepting and modifying
-  requests with Burp Suite, going beyond what automated vulnerability scanners detect.
-  Use for e-commerce checkout/cart flows, voucher and rewards systems, or any assessment
-  where scanners find little but business rules need scrutiny.
+description: >-
+  Manually identifies flaws in application business logic - price manipulation, multi-step workflow bypass, and privilege escalation - by intercepting and modifying requests with Burp Suite, going beyond what automated vulnerability scanners detect. Use for e-commerce checkout/cart flows, voucher and rewards systems, or any assessment where scanners find little but business rules need scrutiny. Use when a task requires testing for business logic vulnerabilities, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated web application security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: web-application-security
 tags:

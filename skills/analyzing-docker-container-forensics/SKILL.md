@@ -1,7 +1,8 @@
 ---
 name: analyzing-docker-container-forensics
-description: Investigate compromised Docker containers by analyzing images, layers,
-  volumes, logs, and runtime artifacts to identify malicious activity and evidence.
+description: >-
+  Investigate compromised Docker containers by analyzing images, layers, volumes, logs, and runtime artifacts to identify malicious activity and evidence. Covers the digital forensics procedure end to end, including prerequisites, tooling, and verification. Use when a task requires analyzing docker container forensics, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated digital forensics tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: digital-forensics
 tags:

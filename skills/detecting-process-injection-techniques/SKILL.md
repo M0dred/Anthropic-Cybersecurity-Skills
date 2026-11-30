@@ -1,12 +1,8 @@
 ---
 name: detecting-process-injection-techniques
-description: 'Detects and analyzes process injection techniques used by malware including
-  classic DLL injection, process hollowing, APC injection, thread hijacking, and reflective
-  loading. Uses memory forensics, API monitoring, and behavioral analysis to identify
-  injection artifacts. Activates for requests involving process injection detection,
-  code injection analysis, hollowed process investigation, or in-memory threat detection.
+description: >-
+  Detects and analyzes process injection techniques used by malware including classic DLL injection, process hollowing, APC injection, thread hijacking, and reflective loading. Uses memory forensics, API monitoring, and behavioral analysis to identify injection artifacts. Activates for requests involving process injection detection, code injection analysis, hollowed process investigation, or in-memory threat detection. Use when a task requires detecting process injection techniques, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated malware analysis tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: malware-analysis
 tags:

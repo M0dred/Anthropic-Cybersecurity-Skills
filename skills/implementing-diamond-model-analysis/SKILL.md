@@ -1,10 +1,8 @@
 ---
 name: implementing-diamond-model-analysis
-description: The Diamond Model of Intrusion Analysis provides a structured framework
-  for analyzing cyber intrusions by examining four core features - Adversary, Capability,
-  Infrastructure, and Victim. This skill covers implementing the Diamond Model programmatically
-  to classify and correlate intrusion events, build activity threads, and generate
-  pivot-ready intelligence.
+description: >-
+  The Diamond Model of Intrusion Analysis provides a structured framework for analyzing cyber intrusions by examining four core features - Adversary, Capability, Infrastructure, and Victim. This skill covers implementing the Diamond Model programmatically to classify and correlate intrusion events, build activity threads, and generate pivot-ready intelligence. Use when a task requires implementing diamond model analysis, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

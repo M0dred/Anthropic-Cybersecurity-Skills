@@ -1,12 +1,8 @@
 ---
 name: performing-ssl-stripping-attack
 description: >-
-  Simulates SSL stripping / HTTPS downgrade attacks using sslstrip, Bettercap,
-  and mitmproxy in authorized lab environments to test HSTS enforcement,
-  certificate validation, and HTTPS upgrade mechanisms. Use when performing an
-  authorized penetration test to validate HSTS preloading and TLS certificate
-  handling, demonstrate downgrade-attack risk to stakeholders, or train SOC
-  teams to detect SSL stripping indicators in network traffic.
+  Simulates SSL stripping / HTTPS downgrade attacks using sslstrip, Bettercap, and mitmproxy in authorized lab environments to test HSTS enforcement, certificate validation, and HTTPS upgrade mechanisms. Use when performing an authorized penetration test to validate HSTS preloading and TLS certificate handling, demonstrate downgrade-attack risk to stakeholders, or train SOC teams to detect SSL stripping indicators in network traffic. Do not use for unrelated network security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: network-security
 tags:

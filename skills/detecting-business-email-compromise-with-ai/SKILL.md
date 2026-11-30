@@ -1,8 +1,8 @@
 ---
 name: detecting-business-email-compromise-with-ai
-description: Deploy AI and NLP-powered detection systems to identify business email
-  compromise attacks by analyzing writing style, behavioral patterns, and contextual
-  anomalies that evade traditional rule-based filters.
+description: >-
+  Deploy AI and NLP-powered detection systems to identify business email compromise attacks by analyzing writing style, behavioral patterns, and contextual anomalies that evade traditional rule-based filters. Use when a task requires detecting business email compromise with ai, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated phishing defense tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: phishing-defense
 tags:

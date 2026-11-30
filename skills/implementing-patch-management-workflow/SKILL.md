@@ -1,8 +1,8 @@
 ---
 name: implementing-patch-management-workflow
-description: Patch management is the systematic process of identifying, testing, deploying,
-  and verifying software updates to remediate vulnerabilities across an organization's
-  IT infrastructure. An effective patc
+description: >-
+  Patch management is the systematic process of identifying, testing, deploying, and verifying software updates to remediate vulnerabilities across an organization's IT infrastructure. An effective patc. Use when a task requires implementing patch management workflow, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated vulnerability management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: vulnerability-management
 tags:

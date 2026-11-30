@@ -1,7 +1,8 @@
 ---
 name: analyzing-active-directory-acl-abuse
-description: Detect dangerous ACL misconfigurations in Active Directory using ldap3
-  to identify GenericAll, WriteDACL, and WriteOwner abuse paths
+description: >-
+  Detect dangerous ACL misconfigurations in Active Directory using ldap3 to identify GenericAll, WriteDACL, and WriteOwner abuse paths. Covers the identity security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires analyzing active directory acl abuse, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated identity security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: identity-security
 tags:

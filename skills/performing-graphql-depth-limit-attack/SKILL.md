@@ -1,7 +1,8 @@
 ---
 name: performing-graphql-depth-limit-attack
-description: Execute and test GraphQL depth limit attacks using deeply nested recursive
-  queries to identify denial-of-service vulnerabilities in GraphQL APIs.
+description: >-
+  Execute and test GraphQL depth limit attacks using deeply nested recursive queries to identify denial-of-service vulnerabilities in GraphQL APIs. Covers the api security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing graphql depth limit attack, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated api security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: api-security
 tags:

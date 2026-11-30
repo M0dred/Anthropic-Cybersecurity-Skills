@@ -1,7 +1,8 @@
 ---
 name: performing-log-analysis-for-forensic-investigation
-description: Collect, parse, and correlate system, application, and security logs
-  to reconstruct events and establish timelines during forensic investigations.
+description: >-
+  Collect, parse, and correlate system, application, and security logs to reconstruct events and establish timelines during forensic investigations. Covers the digital forensics procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing log analysis for forensic investigation, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated digital forensics tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: digital-forensics
 tags:

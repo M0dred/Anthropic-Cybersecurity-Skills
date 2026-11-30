@@ -1,9 +1,8 @@
 ---
 name: assessing-vector-and-embedding-weaknesses
-description: Test RAG vector stores (Pinecone, Qdrant, Weaviate, Chroma, pgvector,
-  FAISS) for embedding inversion, cross-tenant data leakage, and data poisoning per
-  OWASP LLM08:2025. Use when performing an authorized security assessment of a RAG
-  pipeline's retrieval layer or auditing multi-tenant vector-store isolation.
+description: >-
+  Test RAG vector stores (Pinecone, Qdrant, Weaviate, Chroma, pgvector, FAISS) for embedding inversion, cross-tenant data leakage, and data poisoning per OWASP LLM08:2025. Use when performing an authorized security assessment of a RAG pipeline's retrieval layer or auditing multi-tenant vector-store isolation. Do not use for unrelated ai security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: ai-security
 tags:

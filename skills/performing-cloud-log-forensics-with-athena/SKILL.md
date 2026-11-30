@@ -1,12 +1,8 @@
 ---
 name: performing-cloud-log-forensics-with-athena
-description: 'Uses AWS Athena to query CloudTrail, VPC Flow Logs, S3 access logs,
-  and ALB logs for forensic investigation. Covers CREATE TABLE DDL with partition
-  projection, forensic SQL queries for detecting unauthorized access, data exfiltration,
-  lateral movement, and privilege escalation. Use when investigating AWS security
-  incidents or building cloud-native forensic workflows at scale.
+description: >-
+  Uses AWS Athena to query CloudTrail, VPC Flow Logs, S3 access logs, and ALB logs for forensic investigation. Covers CREATE TABLE DDL with partition projection, forensic SQL queries for detecting unauthorized access, data exfiltration, lateral movement, and privilege escalation. Use when investigating AWS security incidents or building cloud-native forensic workflows at scale. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

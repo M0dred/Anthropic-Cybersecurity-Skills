@@ -1,10 +1,8 @@
 ---
 name: performing-ai-driven-osint-correlation
-description: Use AI/LLM-based reasoning with Sherlock, theHarvester, and SpiderFoot
-  to correlate OSINT findings—usernames, emails, social profiles, domain records,
-  breach databases, and dark-web mentions—into unified, confidence-scored intelligence
-  profiles with link analysis. Use when raw OSINT data from multiple sources needs
-  merging into one target profile or resolving identity linkage across platforms.
+description: >-
+  Use AI/LLM-based reasoning with Sherlock, theHarvester, and SpiderFoot to correlate OSINT findings—usernames, emails, social profiles, domain records, breach databases, and dark-web mentions—into unified, confidence-scored intelligence profiles with link analysis. Use when raw OSINT data from multiple sources needs merging into one target profile or resolving identity linkage across platforms. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

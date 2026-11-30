@@ -1,8 +1,8 @@
 ---
 name: performing-cryptographic-audit-of-application
-description: A cryptographic audit systematically reviews an application's use of
-  cryptographic primitives, protocols, and key management to identify vulnerabilities
-  such as weak algorithms, insecure modes, hardco
+description: >-
+  A cryptographic audit systematically reviews an application's use of cryptographic primitives, protocols, and key management to identify vulnerabilities such as weak algorithms, insecure modes, hardco. Use when a task requires performing cryptographic audit of application, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cryptography tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: cryptography
 tags:

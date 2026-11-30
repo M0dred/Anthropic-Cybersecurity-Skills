@@ -1,13 +1,8 @@
 ---
 name: implementing-beyondcorp-zero-trust-access-model
-description: 'Implement Google''s BeyondCorp zero trust access model using Cloud
-  IAP, Access Context Manager, Endpoint Verification, Chrome Enterprise Premium, and
-  BeyondCorp Enterprise Connectors to enforce identity- and device-aware access for
-  VPN-less application access. Use for replacing VPN, enforcing device posture checks,
-  or securing remote/hybrid access to GCP-hosted or on-prem apps; not for raw network-level
-  protocols.
+description: >-
+  Implement Google's BeyondCorp zero trust access model using Cloud IAP, Access Context Manager, Endpoint Verification, Chrome Enterprise Premium, and BeyondCorp Enterprise Connectors to enforce identity- and device-aware access for VPN-less application access. Use for replacing VPN, enforcing device posture checks, or securing remote/hybrid access to GCP-hosted or on-prem apps; not for raw network-level protocols. Use when a task requires implementing beyondcorp zero trust access model, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated zero trust architecture tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: zero-trust-architecture
 tags:

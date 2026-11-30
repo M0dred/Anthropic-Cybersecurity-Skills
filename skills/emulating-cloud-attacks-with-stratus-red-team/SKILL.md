@@ -1,10 +1,8 @@
 ---
 name: emulating-cloud-attacks-with-stratus-red-team
-description: Install and run Stratus Red Team to detonate granular, MITRE ATT&CK-mapped
-  AWS, Azure, GCP, and Kubernetes attack techniques through their warmup-detonate-revert-cleanup
-  lifecycle, then verify the telemetry they generate. Use to validate that cloud detections
-  (CloudTrail, GuardDuty, Microsoft Sentinel, GCP SCC, Falco) actually fire, or to run a
-  repeatable purple-team exercise generating realistic attacker telemetry.
+description: >-
+  Install and run Stratus Red Team to detonate granular, MITRE ATT&CK-mapped AWS, Azure, GCP, and Kubernetes attack techniques through their warmup-detonate-revert-cleanup lifecycle, then verify the telemetry they generate. Use to validate that cloud detections (CloudTrail, GuardDuty, Microsoft Sentinel, GCP SCC, Falco) actually fire, or to run a repeatable purple-team exercise generating realistic attacker telemetry. Use when a task requires emulating cloud attacks with stratus red team, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: cloud-security
 tags:

@@ -1,7 +1,8 @@
 ---
 name: building-detection-rule-with-splunk-spl
-description: Build effective detection rules using Splunk Search Processing Language
-  (SPL) correlation searches to identify security threats in SOC environments.
+description: >-
+  Build effective detection rules using Splunk Search Processing Language (SPL) correlation searches to identify security threats in SOC environments. Covers the soc operations procedure end to end, including prerequisites, tooling, and verification. Use when a task requires building detection rule with splunk spl, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated soc operations tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: soc-operations
 tags:

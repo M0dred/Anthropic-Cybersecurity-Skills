@@ -1,11 +1,8 @@
 ---
 name: auditing-terraform-infrastructure-for-security
-description: 'Auditing Terraform infrastructure-as-code for security misconfigurations
-  using Checkov, tfsec, Terrascan, and OPA/Rego policies to detect overly permissive
-  IAM policies, public resource exposure, missing encryption, and insecure defaults
-  before cloud deployment.
+description: >-
+  Auditing Terraform infrastructure-as-code for security misconfigurations using Checkov, tfsec, Terrascan, and OPA/Rego policies to detect overly permissive IAM policies, public resource exposure, missing encryption, and insecure defaults before cloud deployment. Use when a task requires auditing terraform infrastructure for security, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

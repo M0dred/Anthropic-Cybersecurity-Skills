@@ -1,8 +1,8 @@
 ---
 name: analyzing-malicious-url-with-urlscan
-description: URLScan.io is a free service for scanning and analyzing suspicious URLs.
-  It captures screenshots, DOM content, HTTP transactions, JavaScript behavior, and
-  network connections of web pages in an isolat
+description: >-
+  URLScan.io is a free service for scanning and analyzing suspicious URLs. It captures screenshots, DOM content, HTTP transactions, JavaScript behavior, and network connections of web pages in an isolat. Use when a task requires analyzing malicious url with urlscan, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated phishing defense tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: phishing-defense
 tags:

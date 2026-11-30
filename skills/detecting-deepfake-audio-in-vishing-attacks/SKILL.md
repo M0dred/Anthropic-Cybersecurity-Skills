@@ -1,6 +1,8 @@
 ---
 name: detecting-deepfake-audio-in-vishing-attacks
-description: Detect AI-generated deepfake audio used in voice phishing (vishing) by extracting spectral features (MFCC, spectral centroid, spectral contrast, zero-crossing rate) and classifying samples with machine learning models, supporting batch audio analysis, confidence scoring, and forensic reporting. Use for deepfake voice detection, vishing investigations, AI-generated speech analysis, voice cloning detection, or audio authenticity verification.
+description: >-
+  Detect AI-generated deepfake audio used in voice phishing (vishing) by extracting spectral features (MFCC, spectral centroid, spectral contrast, zero-crossing rate) and classifying samples with machine learning models, supporting batch audio analysis, confidence scoring, and forensic reporting. Use for deepfake voice detection, vishing investigations, AI-generated speech analysis, voice cloning detection, or audio authenticity verification. Use when a task requires detecting deepfake audio in vishing attacks, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated social engineering defense tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: social-engineering-defense
 tags:

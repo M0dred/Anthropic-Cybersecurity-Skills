@@ -1,10 +1,8 @@
 ---
 name: detecting-port-scanning-with-fail2ban
-description: 'Configures Fail2ban with custom filters and actions to detect port scanning
-  activity, SSH brute force attempts, and network reconnaissance, automatically banning
-  offending IP addresses and alerting security teams to suspicious network probing.
+description: >-
+  Configures Fail2ban with custom filters and actions to detect port scanning activity, SSH brute force attempts, and network reconnaissance, automatically banning offending IP addresses and alerting security teams to suspicious network probing. Use when a task requires detecting port scanning with fail2ban, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated network security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: network-security
 tags:

@@ -1,11 +1,8 @@
 ---
 name: performing-cloud-storage-forensic-acquisition
-description: Perform forensic acquisition of cloud storage services including Google
-  Drive, OneDrive, Dropbox, and Box by pulling API-based remote data such as revision
-  history and audit logs, and collecting local sync-client artifacts including KAPE
-  targets and OneDrive databases from endpoints. Use during incident response or e-discovery
-  when evidence resides in cloud-synced storage and both cloud-side and endpoint-side
-  artifacts must be preserved.
+description: >-
+  Perform forensic acquisition of cloud storage services including Google Drive, OneDrive, Dropbox, and Box by pulling API-based remote data such as revision history and audit logs, and collecting local sync-client artifacts including KAPE targets and OneDrive databases from endpoints. Use during incident response or e-discovery when evidence resides in cloud-synced storage and both cloud-side and endpoint-side artifacts must be preserved. Use when a task requires performing cloud storage forensic acquisition, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated digital forensics tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: digital-forensics
 tags:

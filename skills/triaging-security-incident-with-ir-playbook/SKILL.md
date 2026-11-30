@@ -1,10 +1,8 @@
 ---
 name: triaging-security-incident-with-ir-playbook
-description: Classifies and prioritizes security incidents using structured IR
-  playbooks and SIEM/case-management queries (Splunk, TheHive) to determine severity,
-  assign response teams, and initiate the appropriate response procedures. Use when
-  a new SOC alert needs triage, multiple concurrent incidents require prioritization,
-  or automated triage rules need validation or tuning.
+description: >-
+  Classifies and prioritizes security incidents using structured IR playbooks and SIEM/case-management queries (Splunk, TheHive) to determine severity, assign response teams, and initiate the appropriate response procedures. Use when a new SOC alert needs triage, multiple concurrent incidents require prioritization, or automated triage rules need validation or tuning. Do not use for unrelated incident response tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: incident-response
 tags:

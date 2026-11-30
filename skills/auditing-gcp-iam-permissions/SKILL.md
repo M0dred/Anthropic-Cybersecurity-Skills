@@ -1,11 +1,8 @@
 ---
 name: auditing-gcp-iam-permissions
 description: >-
-  Auditing Google Cloud Platform IAM permissions to identify overly permissive
-  bindings, primitive role usage, service account key proliferation, and cross-project
-  access risks using gcloud CLI, Policy Analyzer, and IAM Recommender.
+  Auditing Google Cloud Platform IAM permissions to identify overly permissive bindings, primitive role usage, service account key proliferation, and cross-project access risks using gcloud CLI, Policy Analyzer, and IAM Recommender. Use when a cloud security task matches this procedure. Do not use for unrelated cloud security tasks - use the matching skill.
 
-   Use when a cloud security task matches this procedure.
 domain: cybersecurity
 subdomain: cloud-security
 tags:

@@ -1,10 +1,8 @@
 ---
 name: implementing-network-intrusion-prevention-with-suricata
-description: Deploys and configures Suricata as an inline network intrusion prevention system,
-  covering IPS mode setup (NFQueue), custom rule writing, Emerging Threats ruleset
-  management, performance tuning, and logging integration. Use when deploying real-time
-  inline traffic inspection to actively block malicious traffic, or when tuning
-  Suricata rules and performance for production IDS/IPS deployment.
+description: >-
+  Deploys and configures Suricata as an inline network intrusion prevention system, covering IPS mode setup (NFQueue), custom rule writing, Emerging Threats ruleset management, performance tuning, and logging integration. Use when deploying real-time inline traffic inspection to actively block malicious traffic, or when tuning Suricata rules and performance for production IDS/IPS deployment. Do not use for unrelated network security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: network-security
 tags:

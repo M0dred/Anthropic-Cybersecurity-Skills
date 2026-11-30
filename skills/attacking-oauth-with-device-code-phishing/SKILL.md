@@ -1,10 +1,8 @@
 ---
 name: attacking-oauth-with-device-code-phishing
-description: Run OAuth 2.0 device-code and illicit-consent phishing attacks against
-  Microsoft Entra ID, using TokenTactics-style tooling to steal access and refresh
-  tokens, bypass MFA, and pivot across Microsoft 365 services. Use for authorized
-  red-team engagements simulating device-code or consent-grant phishing against a
-  tenant you have explicit written permission to test.
+description: >-
+  Run OAuth 2.0 device-code and illicit-consent phishing attacks against Microsoft Entra ID, using TokenTactics-style tooling to steal access and refresh tokens, bypass MFA, and pivot across Microsoft 365 services. Use for authorized red-team engagements simulating device-code or consent-grant phishing against a tenant you have explicit written permission to test. Use when a task requires attacking oauth with device code phishing, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated identity access management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: identity-access-management
 tags:

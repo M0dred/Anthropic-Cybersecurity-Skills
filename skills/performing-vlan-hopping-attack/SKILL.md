@@ -1,12 +1,8 @@
 ---
 name: performing-vlan-hopping-attack
 description: >-
-  Simulates VLAN hopping attacks using switch spoofing and 802.1Q double
-  tagging techniques in authorized lab environments to test VLAN segmentation
-  effectiveness and switch port security. Use during an authorized
-  penetration test to validate trunk port hardening, confirm DTP is disabled
-  on access ports, and demonstrate Layer 2 segmentation bypass risk to
-  network teams.
+  Simulates VLAN hopping attacks using switch spoofing and 802.1Q double tagging techniques in authorized lab environments to test VLAN segmentation effectiveness and switch port security. Use during an authorized penetration test to validate trunk port hardening, confirm DTP is disabled on access ports, and demonstrate Layer 2 segmentation bypass risk to network teams. Use when a task requires performing vlan hopping attack, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated network security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: network-security
 tags:

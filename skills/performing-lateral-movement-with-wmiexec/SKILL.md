@@ -1,8 +1,8 @@
 ---
 name: performing-lateral-movement-with-wmiexec
-description: Perform lateral movement across Windows networks using WMI-based remote
-  execution techniques including Impacket wmiexec.py, CrackMapExec, and native WMI
-  commands for stealthy post-exploitation during red team engagements.
+description: >-
+  Perform lateral movement across Windows networks using WMI-based remote execution techniques including Impacket wmiexec.py, CrackMapExec, and native WMI commands for stealthy post-exploitation during red team engagements. Use when a task requires performing lateral movement with wmiexec, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated red teaming tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: red-teaming
 tags:

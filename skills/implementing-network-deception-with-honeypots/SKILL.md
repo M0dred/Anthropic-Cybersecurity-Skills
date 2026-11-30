@@ -1,7 +1,8 @@
 ---
 name: implementing-network-deception-with-honeypots
-description: Deploy and manage network honeypots using OpenCanary, T-Pot, or Cowrie
-  to detect unauthorized access, lateral movement, and attacker reconnaissance.
+description: >-
+  Deploy and manage network honeypots using OpenCanary, T-Pot, or Cowrie to detect unauthorized access, lateral movement, and attacker reconnaissance. Covers the deception technology procedure end to end, including prerequisites, tooling, and verification. Use when a task requires implementing network deception with honeypots, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated deception technology tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: deception-technology
 tags:

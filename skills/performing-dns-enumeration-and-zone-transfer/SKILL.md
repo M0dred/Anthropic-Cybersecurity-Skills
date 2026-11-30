@@ -1,11 +1,8 @@
 ---
 name: performing-dns-enumeration-and-zone-transfer
 description: >-
-  Enumerates DNS records, attempts zone transfers, brute-forces subdomains,
-  and maps DNS infrastructure during authorized reconnaissance to identify attack
-  surface, misconfigurations, and information disclosure in target domains.
+  Enumerates DNS records, attempts zone transfers, brute-forces subdomains, and maps DNS infrastructure during authorized reconnaissance to identify attack surface, misconfigurations, and information disclosure in target domains. Use when a network security task matches this procedure. Do not use for unrelated network security tasks - use the matching skill.
 
-   Use when a network security task matches this procedure.
 domain: cybersecurity
 subdomain: network-security
 tags:

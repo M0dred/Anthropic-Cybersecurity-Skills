@@ -1,8 +1,8 @@
 ---
 name: performing-external-network-penetration-test
-description: Conduct a comprehensive external network penetration test to identify
-  vulnerabilities in internet-facing infrastructure using PTES methodology, reconnaissance,
-  scanning, exploitation, and reporting.
+description: >-
+  Conduct a comprehensive external network penetration test to identify vulnerabilities in internet-facing infrastructure using PTES methodology, reconnaissance, scanning, exploitation, and reporting. Covers the penetration testing procedure end to end, including prerequisites, tooling, and verification. Use when a task requires performing external network penetration test, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated penetration testing tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: penetration-testing
 tags:

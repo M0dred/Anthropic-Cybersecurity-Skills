@@ -1,11 +1,8 @@
 ---
 name: extracting-memory-artifacts-with-rekall
-description: 'Uses Rekall memory forensics framework to analyze memory dumps for process
-  hollowing, injected code via VAD anomalies, hidden processes, and rootkit detection.
-  Applies plugins like pslist, psscan, vadinfo, malfind, and dlllist to extract forensic
-  artifacts from Windows memory images. Use during incident response memory analysis.
+description: >-
+  Uses Rekall memory forensics framework to analyze memory dumps for process hollowing, injected code via VAD anomalies, hidden processes, and rootkit detection. Applies plugins like pslist, psscan, vadinfo, malfind, and dlllist to extract forensic artifacts from Windows memory images. Use during incident response memory analysis. Use when a task requires extracting memory artifacts with rekall, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated security operations tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: security-operations
 tags:

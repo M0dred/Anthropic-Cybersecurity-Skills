@@ -1,14 +1,8 @@
 ---
 name: executing-active-directory-attack-simulation
-description: 'Executes authorized attack simulations against Active Directory environments
-  to identify misconfigurations, weak credentials, dangerous privilege paths, and
-  exploitable trust relationships that could lead to domain compromise. The tester
-  uses BloodHound for attack path analysis, Mimikatz for credential extraction, and
-  Impacket for protocol-level attacks including Kerberoasting, AS-REP Roasting, and
-  delegation abuse. Activates for requests involving Active Directory pentest, AD
-  attack simulation, domain compromise testing, or Kerberos attack assessment.
+description: >-
+  Executes authorized attack simulations against Active Directory environments to identify misconfigurations, weak credentials, dangerous privilege paths, and exploitable trust relationships that could lead to domain compromise. The tester uses BloodHound for attack path analysis, Mimikatz for credential extraction, and Impacket for protocol-level attacks including Kerberoasting, AS-REP Roasting, and delegation abuse. Activates for requests involving Active Directory pentest, AD attack simulation, domain compromise testing, or Kerberos attack assessment. Use when a task requires executing active directory attack simulation, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated penetration testing tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: penetration-testing
 tags:

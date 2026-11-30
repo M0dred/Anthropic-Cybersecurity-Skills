@@ -1,8 +1,8 @@
 ---
 name: implementing-ddos-mitigation-with-cloudflare
-description: Configure Cloudflare DDoS protection with managed rulesets, rate limiting,
-  WAF rules, Bot Management, and origin protection to mitigate volumetric, protocol,
-  and application-layer attacks.
+description: >-
+  Configure Cloudflare DDoS protection with managed rulesets, rate limiting, WAF rules, Bot Management, and origin protection to mitigate volumetric, protocol, and application-layer attacks. Covers the network security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires implementing ddos mitigation with cloudflare, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated network security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: network-security
 tags:

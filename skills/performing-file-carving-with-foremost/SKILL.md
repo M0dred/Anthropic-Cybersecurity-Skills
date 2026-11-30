@@ -1,10 +1,8 @@
 ---
 name: performing-file-carving-with-foremost
-description: Recovers files from disk images and unallocated space using Foremost's
-  header-footer signature carving, extracting evidence independent of the file system's
-  state. Use during digital forensics investigations to carve deleted or fragmented
-  files, such as documents, images, and archives, from raw disk images or unallocated
-  space.
+description: >-
+  Recovers files from disk images and unallocated space using Foremost's header-footer signature carving, extracting evidence independent of the file system's state. Use during digital forensics investigations to carve deleted or fragmented files, such as documents, images, and archives, from raw disk images or unallocated space. Use when a task requires performing file carving with foremost, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated digital forensics tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: digital-forensics
 tags:

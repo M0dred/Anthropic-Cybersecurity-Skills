@@ -1,11 +1,8 @@
 ---
 name: performing-scada-hmi-security-assessment
-description: 'Perform security assessments of SCADA Human-Machine Interface (HMI)
-  systems to identify vulnerabilities in web-based HMIs, thin-client configurations,
-  authentication mechanisms, and communication channels between HMI and PLCs, aligned
-  with IEC 62443 and NIST SP 800-82 guidelines.
+description: >-
+  Perform security assessments of SCADA Human-Machine Interface (HMI) systems to identify vulnerabilities in web-based HMIs, thin-client configurations, authentication mechanisms, and communication channels between HMI and PLCs, aligned with IEC 62443 and NIST SP 800-82 guidelines. Use when a task requires performing scada hmi security assessment, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated ot ics security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: ot-ics-security
 tags:

@@ -1,14 +1,8 @@
 ---
 name: detecting-attacks-on-scada-systems
-description: 'This skill covers detecting cyber attacks targeting Supervisory Control
-  and Data Acquisition (SCADA) systems including man-in-the-middle attacks on industrial
-  protocols, unauthorized command injection into PLCs, HMI compromise, historian data
-  manipulation, and denial-of-service against control system communications. It leverages
-  OT-specific intrusion detection systems, industrial protocol anomaly detection,
-  and process data analytics to identify attacks that traditional IT security tools
-  miss.
+description: >-
+  This skill covers detecting cyber attacks targeting Supervisory Control and Data Acquisition (SCADA) systems including man-in-the-middle attacks on industrial protocols, unauthorized command injection into PLCs, HMI compromise, historian data manipulation, and denial-of-service against control system communications. It leverages OT-specific intrusion detection systems, industrial protocol anomaly detection, and process data analytics to identify attacks that traditional IT security tools miss. Use when a task requires detecting attacks on scada systems, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated ot ics security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: ot-ics-security
 tags:

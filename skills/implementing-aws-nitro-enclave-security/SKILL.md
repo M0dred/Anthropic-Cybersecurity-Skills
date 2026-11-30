@@ -1,12 +1,8 @@
 ---
 name: implementing-aws-nitro-enclave-security
-description: 'Build AWS Nitro Enclave confidential computing environments using nitro-cli
-  to create enclave images, configure attestation-aware KMS policies with PCR condition
-  keys, validate attestation documents against the Nitro PKI root, and set up vsock/kmstool-enclave-cli
-  pipelines for processing PII, keys, and health records. Use for Nitro Enclave setup,
-  attestation validation, or scoping KMS to an enclave image hash.
+description: >-
+  Build AWS Nitro Enclave confidential computing environments using nitro-cli to create enclave images, configure attestation-aware KMS policies with PCR condition keys, validate attestation documents against the Nitro PKI root, and set up vsock/kmstool-enclave-cli pipelines for processing PII, keys, and health records. Use for Nitro Enclave setup, attestation validation, or scoping KMS to an enclave image hash. Use when a task requires implementing aws nitro enclave security, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

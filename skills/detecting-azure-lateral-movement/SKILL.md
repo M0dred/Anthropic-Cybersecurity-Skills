@@ -1,8 +1,8 @@
 ---
 name: detecting-azure-lateral-movement
-description: Detect lateral movement in Azure AD/Entra ID environments using Microsoft
-  Graph API audit logs, Azure Sentinel KQL hunting queries, and sign-in anomaly correlation
-  to identify privilege escalation, token theft, and cross-tenant pivoting.
+description: >-
+  Detect lateral movement in Azure AD/Entra ID environments using Microsoft Graph API audit logs, Azure Sentinel KQL hunting queries, and sign-in anomaly correlation to identify privilege escalation, token theft, and cross-tenant pivoting. Use when a task requires detecting azure lateral movement, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: cloud-security
 tags:

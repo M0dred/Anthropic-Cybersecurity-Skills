@@ -1,8 +1,8 @@
 ---
 name: performing-active-directory-compromise-investigation
-description: Investigate Active Directory compromise by analyzing authentication logs,
-  replication metadata, Group Policy changes, and Kerberos ticket anomalies to identify
-  attacker persistence and lateral movement paths.
+description: >-
+  Investigate Active Directory compromise by analyzing authentication logs, replication metadata, Group Policy changes, and Kerberos ticket anomalies to identify attacker persistence and lateral movement paths. Use when a task requires performing active directory compromise investigation, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated incident response tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: incident-response
 tags:

@@ -1,8 +1,8 @@
 ---
 name: conducting-post-incident-lessons-learned
-description: Facilitate structured post-incident reviews to identify root causes,
-  document what worked and failed, and produce actionable recommendations to improve
-  future incident response.
+description: >-
+  Facilitate structured post-incident reviews to identify root causes, document what worked and failed, and produce actionable recommendations to improve future incident response. Covers the incident response procedure end to end, including prerequisites, tooling, and verification. Use when a task requires conducting post incident lessons learned, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated incident response tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: incident-response
 tags:

@@ -1,8 +1,8 @@
 ---
 name: detecting-aws-cloudtrail-anomalies
-description: Detect unusual API call patterns in AWS CloudTrail logs using boto3,
-  statistical baselining, and behavioral analysis to identify credential compromise,
-  privilege escalation, and unauthorized resource access.
+description: >-
+  Detect unusual API call patterns in AWS CloudTrail logs using boto3, statistical baselining, and behavioral analysis to identify credential compromise, privilege escalation, and unauthorized resource access. Use when a task requires detecting aws cloudtrail anomalies, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: cloud-security
 tags:

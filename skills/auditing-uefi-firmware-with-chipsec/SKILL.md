@@ -1,6 +1,8 @@
 ---
 name: auditing-uefi-firmware-with-chipsec
-description: Use Intel CHIPSEC to assess platform firmware configuration, SPI flash write protection, BIOS lock, SMM/SMRR, and Secure Boot variable state, dump SPI flash, and triage UEFI variables for firmware-level threats.
+description: >-
+  Use Intel CHIPSEC to assess platform firmware configuration, SPI flash write protection, BIOS lock, SMM/SMRR, and Secure Boot variable state, dump SPI flash, and triage UEFI variables for firmware-level threats. Use when a task requires auditing uefi firmware with chipsec, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated hardware firmware security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: hardware-firmware-security
 tags:

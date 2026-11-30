@@ -1,7 +1,8 @@
 ---
 name: implementing-aqua-security-for-container-scanning
-description: Deploy Aqua Security's Trivy scanner to detect vulnerabilities, misconfigurations,
-  secrets, and license issues in container images across CI/CD pipelines and registries.
+description: >-
+  Deploy Aqua Security's Trivy scanner to detect vulnerabilities, misconfigurations, secrets, and license issues in container images across CI/CD pipelines and registries. Covers the devsecops procedure end to end, including prerequisites, tooling, and verification. Use when a task requires implementing aqua security for container scanning, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated devsecops tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: devsecops
 tags:

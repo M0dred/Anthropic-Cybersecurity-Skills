@@ -1,12 +1,8 @@
 ---
 name: securing-container-registry-images
-description: 'Secures container registry images (ECR, ACR, GCR, Docker Hub) by scanning
-  with Trivy and Grype, signing with Cosign and Sigstore, configuring registry access
-  controls, and building CI/CD pipelines that block unscanned or unsigned images.
-  Use when establishing registry security controls or enforcing scan/signature checks
-  before image promotion.
+description: >-
+  Secures container registry images (ECR, ACR, GCR, Docker Hub) by scanning with Trivy and Grype, signing with Cosign and Sigstore, configuring registry access controls, and building CI/CD pipelines that block unscanned or unsigned images. Use when establishing registry security controls or enforcing scan/signature checks before image promotion. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

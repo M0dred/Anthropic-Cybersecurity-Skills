@@ -1,7 +1,8 @@
 ---
 name: hunting-for-registry-run-key-persistence
-description: Detect MITRE ATT&CK T1547.001 registry Run key persistence by analyzing
-  Sysmon Event ID 13 logs and registry queries to identify malicious auto-start entries.
+description: >-
+  Detect MITRE ATT&CK T1547.001 registry Run key persistence by analyzing Sysmon Event ID 13 logs and registry queries to identify malicious auto-start entries. Covers the threat hunting procedure end to end, including prerequisites, tooling, and verification. Use when a task requires hunting for registry run key persistence, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated threat hunting tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-hunting
 tags:

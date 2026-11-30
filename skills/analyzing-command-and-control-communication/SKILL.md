@@ -1,13 +1,8 @@
 ---
 name: analyzing-command-and-control-communication
-description: 'Analyzes malware C2 communication over HTTP, HTTPS, DNS, and custom
-  protocols to reverse-engineer beacon patterns, command structures, data encoding,
-  and infrastructure (primary servers, fallback domains, dead drops). Use after
-  reverse engineering reveals network traffic needing protocol analysis or when
-  building detection signatures for a framework like Cobalt Strike, Metasploit,
-  or Sliver.
+description: >-
+  Analyzes malware C2 communication over HTTP, HTTPS, DNS, and custom protocols to reverse-engineer beacon patterns, command structures, data encoding, and infrastructure (primary servers, fallback domains, dead drops). Use after reverse engineering reveals network traffic needing protocol analysis or when building detection signatures for a framework like Cobalt Strike, Metasploit, or Sliver. Use when a task requires analyzing command and control communication, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated malware analysis tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: malware-analysis
 tags:

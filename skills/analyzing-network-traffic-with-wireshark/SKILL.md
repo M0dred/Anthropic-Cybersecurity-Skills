@@ -1,11 +1,8 @@
 ---
 name: analyzing-network-traffic-with-wireshark
 description: >-
-  Captures and analyzes network packet data using Wireshark and tshark
-  to identify malicious traffic patterns, diagnose protocol issues, extract artifacts,
-  and support incident response investigations on authorized network segments.
+  Captures and analyzes network packet data using Wireshark and tshark to identify malicious traffic patterns, diagnose protocol issues, extract artifacts, and support incident response investigations on authorized network segments. Use when a network security task matches this procedure. Do not use for unrelated network security tasks - use the matching skill.
 
-   Use when a network security task matches this procedure.
 domain: cybersecurity
 subdomain: network-security
 tags:

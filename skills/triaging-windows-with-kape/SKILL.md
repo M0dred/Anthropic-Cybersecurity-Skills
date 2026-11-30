@@ -1,11 +1,8 @@
 ---
 name: triaging-windows-with-kape
-description: Runs KAPE (Kroll Artifact Parser and Extractor) to collect targeted
-  forensic artifacts (registry hives, $MFT, event logs, prefetch, browser data)
-  via Targets and parse them with Modules wrapping Eric Zimmerman's EZ Tools (PECmd,
-  MFTECmd, RECmd). Use during early incident containment/triage when full disk
-  imaging is impractical but a defensible, parseable Windows artifact set is needed
-  quickly, including at-scale remote collection.
+description: >-
+  Runs KAPE (Kroll Artifact Parser and Extractor) to collect targeted forensic artifacts (registry hives, $MFT, event logs, prefetch, browser data) via Targets and parse them with Modules wrapping Eric Zimmerman's EZ Tools (PECmd, MFTECmd, RECmd). Use during early incident containment/triage when full disk imaging is impractical but a defensible, parseable Windows artifact set is needed quickly, including at-scale remote collection. Use when a task requires triaging windows with kape, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated digital forensics tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: digital-forensics
 tags:

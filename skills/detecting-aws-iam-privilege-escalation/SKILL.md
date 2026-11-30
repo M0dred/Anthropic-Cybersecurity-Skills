@@ -1,8 +1,8 @@
 ---
 name: detecting-aws-iam-privilege-escalation
-description: Detect AWS IAM privilege escalation paths using boto3 and Cloudsplaining
-  policy analysis to identify overly permissive policies, dangerous permission combinations,
-  and least-privilege violations
+description: >-
+  Detect AWS IAM privilege escalation paths using boto3 and Cloudsplaining policy analysis to identify overly permissive policies, dangerous permission combinations, and least-privilege violations. Covers the cloud security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires detecting aws iam privilege escalation, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: cloud-security
 tags:

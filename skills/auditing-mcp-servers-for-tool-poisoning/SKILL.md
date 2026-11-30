@@ -1,6 +1,8 @@
 ---
 name: auditing-mcp-servers-for-tool-poisoning
-description: Audit MCP servers for tool poisoning, tool shadowing, rug pulls, SSRF, and unauthenticated exposure using Invariant Labs' mcp-scan for static/runtime scanning plus manual SSRF/auth checks and description pinning. Use before adding a new MCP server to an agent stack, when reviewing an internal MCP server, detecting rug pulls, or investigating an agent's unexpected tool-driven behavior.
+description: >-
+  Audit MCP servers for tool poisoning, tool shadowing, rug pulls, SSRF, and unauthenticated exposure using Invariant Labs' mcp-scan for static/runtime scanning plus manual SSRF/auth checks and description pinning. Use before adding a new MCP server to an agent stack, when reviewing an internal MCP server, detecting rug pulls, or investigating an agent's unexpected tool-driven behavior. Use when a task requires auditing mcp servers for tool poisoning, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated ai security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: ai-security
 tags:

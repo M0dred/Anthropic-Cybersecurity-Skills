@@ -1,10 +1,8 @@
 ---
 name: analyzing-web-server-logs-for-intrusion
-description: Parse Apache and Nginx access logs to detect SQL injection attempts,
-  local file inclusion, directory traversal, web scanner fingerprints, and brute-force
-  patterns. Uses regex-based pattern matching against OWASP attack signatures, GeoIP
-  enrichment for source attribution, and statistical anomaly detection for request
-  frequency and response size outliers.
+description: >-
+  Parse Apache and Nginx access logs to detect SQL injection attempts, local file inclusion, directory traversal, web scanner fingerprints, and brute-force patterns. Uses regex-based pattern matching against OWASP attack signatures, GeoIP enrichment for source attribution, and statistical anomaly detection for request frequency and response size outliers. Use when a task requires analyzing web server logs for intrusion, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated security operations tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: security-operations
 tags:

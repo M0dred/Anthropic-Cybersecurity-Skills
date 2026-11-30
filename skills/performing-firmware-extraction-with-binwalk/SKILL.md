@@ -1,14 +1,8 @@
 ---
 name: performing-firmware-extraction-with-binwalk
-description: 'Performs firmware image extraction and analysis using binwalk to identify
-  embedded filesystems, compressed archives, bootloaders, kernel images, and cryptographic
-  material. Covers entropy analysis for detecting encrypted or compressed regions,
-  recursive extraction of nested archives, SquashFS/CramFS/JFFS2 filesystem mounting,
-  and string analysis for credential and configuration discovery. Activates for requests
-  involving firmware reverse engineering, IoT device analysis, embedded system security
-  assessment, or router/camera firmware extraction.
+description: >-
+  Performs firmware image extraction and analysis using binwalk to identify embedded filesystems, compressed archives, bootloaders, kernel images, and cryptographic material. Covers entropy analysis for detecting encrypted or compressed regions, recursive extraction of nested archives, SquashFS/CramFS/JFFS2 filesystem mounting, and string analysis for credential and configuration discovery. Activates for requests involving firmware reverse engineering, IoT device analysis, embedded system security assessment, or router/camera firmware extraction. Use when a task requires performing firmware extraction with binwalk, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated firmware analysis tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: firmware-analysis
 tags:

@@ -1,10 +1,8 @@
 ---
 name: performing-asset-criticality-scoring-for-vulns
-description: Build a multi-factor asset criticality scoring model—incorporating data
-  sensitivity, business function dependency, regulatory scope, network exposure, and
-  recoverability—to produce a 1-5 criticality tier that weights vulnerability prioritization
-  and remediation SLAs. Use when prioritizing vulnerability remediation by business
-  impact or aligning CMDB asset data with risk-based patching timelines.
+description: >-
+  Build a multi-factor asset criticality scoring model—incorporating data sensitivity, business function dependency, regulatory scope, network exposure, and recoverability—to produce a 1-5 criticality tier that weights vulnerability prioritization and remediation SLAs. Use when prioritizing vulnerability remediation by business impact or aligning CMDB asset data with risk-based patching timelines. Do not use for unrelated vulnerability management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: vulnerability-management
 tags:

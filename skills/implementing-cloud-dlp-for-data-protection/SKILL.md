@@ -1,13 +1,8 @@
 ---
 name: implementing-cloud-dlp-for-data-protection
-description: 'Implement cloud DLP using Amazon Macie, Google Cloud DLP API, Microsoft
-  Purview, Azure Information Protection, and Nightfall AI to discover, classify, label,
-  de-identify, and protect sensitive data (PII, PHI, financial data) across cloud
-  storage, databases, and pipelines. Use for GDPR/HIPAA/PCI DSS data-discovery, cloud
-  data governance, or CI/CD DLP scanning; not for endpoint, email, or network-level
-  DLP.
+description: >-
+  Implement cloud DLP using Amazon Macie, Google Cloud DLP API, Microsoft Purview, Azure Information Protection, and Nightfall AI to discover, classify, label, de-identify, and protect sensitive data (PII, PHI, financial data) across cloud storage, databases, and pipelines. Use for GDPR/HIPAA/PCI DSS data-discovery, cloud data governance, or CI/CD DLP scanning; not for endpoint, email, or network-level DLP. Use when a task requires implementing cloud dlp for data protection, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

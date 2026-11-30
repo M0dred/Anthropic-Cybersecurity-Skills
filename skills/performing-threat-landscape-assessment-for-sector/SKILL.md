@@ -1,12 +1,8 @@
 ---
 name: performing-threat-landscape-assessment-for-sector
 description: >-
-  Conducts a sector-specific threat landscape assessment (financial,
-  healthcare, energy, government, etc.) by profiling targeting threat actors,
-  mapping attack vectors and MITRE ATT&CK TTPs with the attackcti/pandas
-  Python stack, and analyzing exploited CVEs and incident trends from ISAC
-  and vendor reports. Use when producing CTI for risk management or
-  board-level reporting on an industry's threat exposure.
+  Conducts a sector-specific threat landscape assessment (financial, healthcare, energy, government, etc.) by profiling targeting threat actors, mapping attack vectors and MITRE ATT&CK TTPs with the attackcti/pandas Python stack, and analyzing exploited CVEs and incident trends from ISAC and vendor reports. Use when producing CTI for risk management or board-level reporting on an industry's threat exposure. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

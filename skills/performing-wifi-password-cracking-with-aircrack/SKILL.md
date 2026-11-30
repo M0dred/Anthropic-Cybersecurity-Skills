@@ -1,11 +1,8 @@
 ---
 name: performing-wifi-password-cracking-with-aircrack
 description: >-
-  Captures WPA/WPA2 handshakes and performs offline password cracking
-  using aircrack-ng, hashcat, and dictionary attacks during authorized wireless security
-  assessments to evaluate passphrase strength and wireless network security posture.
+  Captures WPA/WPA2 handshakes and performs offline password cracking using aircrack-ng, hashcat, and dictionary attacks during authorized wireless security assessments to evaluate passphrase strength and wireless network security posture. Use when a network security task matches this procedure. Do not use for unrelated network security tasks - use the matching skill.
 
-   Use when a network security task matches this procedure.
 domain: cybersecurity
 subdomain: network-security
 tags:

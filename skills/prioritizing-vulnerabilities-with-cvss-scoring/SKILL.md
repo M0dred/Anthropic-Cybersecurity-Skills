@@ -1,8 +1,8 @@
 ---
 name: prioritizing-vulnerabilities-with-cvss-scoring
-description: The Common Vulnerability Scoring System (CVSS) is the industry standard
-  framework maintained by FIRST (Forum of Incident Response and Security Teams) for
-  assessing vulnerability severity. CVSS v4.0 (r
+description: >-
+  The Common Vulnerability Scoring System (CVSS) is the industry standard framework maintained by FIRST (Forum of Incident Response and Security Teams) for assessing vulnerability severity. CVSS v4.0 (r. Use when a task requires prioritizing vulnerabilities with cvss scoring, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated vulnerability management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: vulnerability-management
 tags:

@@ -1,8 +1,8 @@
 ---
 name: analyzing-ethereum-smart-contract-vulnerabilities
-description: Perform static and symbolic analysis of Solidity smart contracts using
-  Slither and Mythril to detect reentrancy, integer overflow, access control, and
-  other vulnerability classes before deployment to Ethereum mainnet.
+description: >-
+  Perform static and symbolic analysis of Solidity smart contracts using Slither and Mythril to detect reentrancy, integer overflow, access control, and other vulnerability classes before deployment to Ethereum mainnet. Use when a task requires analyzing ethereum smart contract vulnerabilities, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated blockchain security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: blockchain-security
 tags:

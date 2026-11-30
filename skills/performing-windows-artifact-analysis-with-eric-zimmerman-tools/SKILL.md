@@ -1,10 +1,8 @@
 ---
 name: performing-windows-artifact-analysis-with-eric-zimmerman-tools
-description: Performs comprehensive Windows forensic artifact analysis using Eric
-  Zimmerman's open-source EZ Tools suite (KAPE, MFTECmd, PECmd, LECmd, JLECmd, Timeline
-  Explorer) to parse registry hives, prefetch files, event logs, and file system
-  metadata. Use during DFIR investigations that need a timeline of program execution,
-  file access, and persistence built from Windows artifacts.
+description: >-
+  Performs comprehensive Windows forensic artifact analysis using Eric Zimmerman's open-source EZ Tools suite (KAPE, MFTECmd, PECmd, LECmd, JLECmd, Timeline Explorer) to parse registry hives, prefetch files, event logs, and file system metadata. Use during DFIR investigations that need a timeline of program execution, file access, and persistence built from Windows artifacts. Use when a task requires performing windows artifact analysis with eric zimmerman tools, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated digital forensics tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: digital-forensics
 tags:

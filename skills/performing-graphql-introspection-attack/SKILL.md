@@ -1,12 +1,8 @@
 ---
 name: performing-graphql-introspection-attack
-description: 'Performs GraphQL introspection attacks that extract the full API schema
-  (types, queries, mutations, subscriptions, field definitions), map the attack surface,
-  test query depth/complexity limits, and exploit GraphQL-specific weaknesses such
-  as batching attacks, alias-based brute force, and nested query DoS. Use for GraphQL
-  security testing, schema enumeration, or GraphQL API penetration testing.
+description: >-
+  Performs GraphQL introspection attacks that extract the full API schema (types, queries, mutations, subscriptions, field definitions), map the attack surface, test query depth/complexity limits, and exploit GraphQL-specific weaknesses such as batching attacks, alias-based brute force, and nested query DoS. Use for GraphQL security testing, schema enumeration, or GraphQL API penetration testing. Use when a task requires performing graphql introspection attack, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated api security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: api-security
 tags:

@@ -1,8 +1,8 @@
 ---
 name: detecting-suspicious-oauth-application-consent
-description: Detect risky OAuth application consent grants in Azure AD / Microsoft
-  Entra ID using Microsoft Graph API, audit logs, and permission analysis to identify
-  illicit consent grant attacks.
+description: >-
+  Detect risky OAuth application consent grants in Azure AD / Microsoft Entra ID using Microsoft Graph API, audit logs, and permission analysis to identify illicit consent grant attacks. Covers the cloud security procedure end to end, including prerequisites, tooling, and verification. Use when a task requires detecting suspicious oauth application consent, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: cloud-security
 tags:

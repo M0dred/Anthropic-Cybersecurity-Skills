@@ -1,11 +1,8 @@
 ---
 name: performing-kerberoasting-attack
-description: Perform Kerberoasting, a post-exploitation technique that enumerates
-  Active Directory service accounts with Service Principal Names (SPNs), requests
-  their Kerberos TGS tickets, and cracks the NTLM-encrypted tickets offline to recover
-  service account credentials. Use during authorized red team engagements or penetration
-  tests to assess AD privilege escalation and credential access risk from weak service
-  account passwords.
+description: >-
+  Perform Kerberoasting, a post-exploitation technique that enumerates Active Directory service accounts with Service Principal Names (SPNs), requests their Kerberos TGS tickets, and cracks the NTLM-encrypted tickets offline to recover service account credentials. Use during authorized red team engagements or penetration tests to assess AD privilege escalation and credential access risk from weak service account passwords. Use when a task requires performing kerberoasting attack, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated red teaming tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: red-teaming
 tags:

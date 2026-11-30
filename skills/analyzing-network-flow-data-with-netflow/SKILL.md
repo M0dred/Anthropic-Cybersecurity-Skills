@@ -1,10 +1,8 @@
 ---
 name: analyzing-network-flow-data-with-netflow
-description: Parse NetFlow v9 and IPFIX records to detect volumetric anomalies, port
-  scanning, data exfiltration, and C2 beaconing patterns. Uses the Python netflow
-  library to decode flow records, builds traffic baselines, and applies statistical
-  analysis to identify flows with abnormal byte counts, connection durations, and
-  periodic timing patterns.
+description: >-
+  Parse NetFlow v9 and IPFIX records to detect volumetric anomalies, port scanning, data exfiltration, and C2 beaconing patterns. Uses the Python netflow library to decode flow records, builds traffic baselines, and applies statistical analysis to identify flows with abnormal byte counts, connection durations, and periodic timing patterns. Use when a task requires analyzing network flow data with netflow, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated network security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: network-security
 tags:

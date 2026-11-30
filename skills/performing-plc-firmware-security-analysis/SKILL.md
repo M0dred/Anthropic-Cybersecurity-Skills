@@ -1,13 +1,8 @@
 ---
 name: performing-plc-firmware-security-analysis
-description: 'This skill covers analyzing Programmable Logic Controller (PLC) firmware
-  for security vulnerabilities including hardcoded credentials, insecure update mechanisms,
-  backdoor functions, memory corruption flaws, and undocumented debug interfaces.
-  It addresses firmware extraction from common PLC platforms (Siemens S7, Allen-Bradley,
-  Schneider Modicon), static analysis of firmware images, dynamic analysis in emulated
-  environments, and comparison against known-good baselines to detect tampering.
+description: >-
+  This skill covers analyzing Programmable Logic Controller (PLC) firmware for security vulnerabilities including hardcoded credentials, insecure update mechanisms, backdoor functions, memory corruption flaws, and undocumented debug interfaces. It addresses firmware extraction from common PLC platforms (Siemens S7, Allen-Bradley, Schneider Modicon), static analysis of firmware images, dynamic analysis in emulated environments, and comparison against known-good baselines to detect tampering. Use when a task requires performing plc firmware security analysis, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated ot ics security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: ot-ics-security
 tags:

@@ -1,15 +1,8 @@
 ---
 name: monitoring-scada-modbus-traffic-anomalies
-description: 'Monitors Modbus TCP traffic on SCADA and ICS networks to detect anomalous
-  function code usage, unauthorized register writes, and suspicious communication
-  patterns. The analyst uses deep packet inspection with pymodbus, Scapy, and Zeek
-  to baseline normal PLC/RTU communication behavior, then applies statistical and
-  rule-based anomaly detection to identify reconnaissance, parameter manipulation,
-  and denial-of-service attacks targeting Modbus devices on port 502. Activates for
-  requests involving Modbus traffic analysis, SCADA network monitoring, ICS anomaly
-  detection, PLC security monitoring, or OT network threat detection.
+description: >-
+  Monitors Modbus TCP traffic on SCADA and ICS networks to detect anomalous function code usage, unauthorized register writes, and suspicious communication patterns. The analyst uses deep packet inspection with pymodbus, Scapy, and Zeek to baseline normal PLC/RTU communication behavior, then applies statistical and rule-based anomaly detection to identify reconnaissance, parameter manipulation, and denial-of-service attacks targeting Modbus devices on port 502. Activates for requests involving Modbus traffic analysis, SCADA network monitoring, ICS anomaly detection, PLC security monitoring, or OT network threat detection. Use when a task requires monitoring scada modbus traffic anomalies, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated ot security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: ot-security
 tags:

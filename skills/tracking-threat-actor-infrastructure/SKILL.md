@@ -1,11 +1,8 @@
 ---
 name: tracking-threat-actor-infrastructure
-description: Discovers and maps adversary-controlled infrastructure (C2 servers,
-  phishing domains, exploit-kit hosts, bulletproof hosting) by pivoting across passive
-  DNS, certificate transparency logs, Shodan/Censys scans, WHOIS records, and network
-  fingerprints (JARM/JA3S). Use when tracking threat actor infrastructure, expanding
-  a known IOC into related assets, or producing STIX-based threat intelligence during
-  a CTI investigation.
+description: >-
+  Discovers and maps adversary-controlled infrastructure (C2 servers, phishing domains, exploit-kit hosts, bulletproof hosting) by pivoting across passive DNS, certificate transparency logs, Shodan/Censys scans, WHOIS records, and network fingerprints (JARM/JA3S). Use when tracking threat actor infrastructure, expanding a known IOC into related assets, or producing STIX-based threat intelligence during a CTI investigation. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

@@ -1,12 +1,8 @@
 ---
 name: performing-dns-tunneling-detection
-description: 'Detects DNS tunneling by computing Shannon entropy of DNS query names,
-  analyzing query length distributions, inspecting TXT record payloads, and identifying
-  high subdomain cardinality. Uses scapy for packet capture analysis and statistical
-  methods to distinguish legitimate DNS from covert channels. Use when hunting for
-  data exfiltration.
+description: >-
+  Detects DNS tunneling by computing Shannon entropy of DNS query names, analyzing query length distributions, inspecting TXT record payloads, and identifying high subdomain cardinality. Uses scapy for packet capture analysis and statistical methods to distinguish legitimate DNS from covert channels. Use when hunting for data exfiltration. Do not use for unrelated security operations tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: security-operations
 tags:

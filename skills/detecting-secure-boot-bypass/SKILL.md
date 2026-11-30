@@ -1,11 +1,8 @@
 ---
 name: detecting-secure-boot-bypass
-description: Detect UEFI Secure Boot bypasses and bootkits such as BlackLotus and
-  Bootkitty by verifying Secure Boot state, checking dbx revocation currency, and
-  hashing EFI boot binaries against known-bad sets using mokutil, efi-readvar/dbxtool,
-  CHIPSEC, sbverify/pesign, and Windows Confirm-SecureBootUEFI. Use when auditing
-  fleet dbx rollout after a bootkit advisory or hunting for pre-OS persistence on
-  a suspected-compromised endpoint.
+description: >-
+  Detect UEFI Secure Boot bypasses and bootkits such as BlackLotus and Bootkitty by verifying Secure Boot state, checking dbx revocation currency, and hashing EFI boot binaries against known-bad sets using mokutil, efi-readvar/dbxtool, CHIPSEC, sbverify/pesign, and Windows Confirm-SecureBootUEFI. Use when auditing fleet dbx rollout after a bootkit advisory or hunting for pre-OS persistence on a suspected-compromised endpoint. Do not use for unrelated hardware firmware security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: hardware-firmware-security
 tags:

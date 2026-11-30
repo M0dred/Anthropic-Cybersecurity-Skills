@@ -1,10 +1,8 @@
 ---
 name: implementing-taxii-server-with-opentaxii
-description: Deploy and configure a TAXII 2.1 server (Medallion) with Docker, publish
-  and consume STIX 2.1 bundles across collections, and integrate the feed with SIEM/SOAR
-  platforms for automated indicator exchange between organizations. Use when standing
-  up a TAXII server to share threat intel, configuring collections for CTI feeds,
-  or automating STIX indicator ingestion into a SIEM/SOAR.
+description: >-
+  Deploy and configure a TAXII 2.1 server (Medallion) with Docker, publish and consume STIX 2.1 bundles across collections, and integrate the feed with SIEM/SOAR platforms for automated indicator exchange between organizations. Use when standing up a TAXII server to share threat intel, configuring collections for CTI feeds, or automating STIX indicator ingestion into a SIEM/SOAR. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

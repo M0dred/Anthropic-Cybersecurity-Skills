@@ -1,10 +1,8 @@
 ---
 name: performing-jwt-none-algorithm-attack
-description: Execute and test the JWT none algorithm attack, crafting tokens with
-  the alg header set to none using PyJWT and an intercepting proxy (Burp Suite/mitmproxy)
-  to bypass signature verification and forge arbitrary claims. Use during authorized
-  penetration tests or security assessments of applications that use JWT for authentication
-  or authorization, to validate that the server rejects unsigned tokens.
+description: >-
+  Execute and test the JWT none algorithm attack, crafting tokens with the alg header set to none using PyJWT and an intercepting proxy (Burp Suite/mitmproxy) to bypass signature verification and forge arbitrary claims. Use during authorized penetration tests or security assessments of applications that use JWT for authentication or authorization, to validate that the server rejects unsigned tokens. Use when a task requires performing jwt none algorithm attack, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated api security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: api-security
 tags:

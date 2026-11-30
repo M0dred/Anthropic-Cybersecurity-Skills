@@ -1,8 +1,8 @@
 ---
 name: reverse-engineering-ransomware-encryption-routine
-description: Reverse engineer ransomware encryption routines to identify cryptographic
-  algorithms, key generation flaws, and potential decryption opportunities using static
-  and dynamic analysis.
+description: >-
+  Reverse engineer ransomware encryption routines to identify cryptographic algorithms, key generation flaws, and potential decryption opportunities using static and dynamic analysis. Covers the malware analysis procedure end to end, including prerequisites, tooling, and verification. Use when a task requires reverse engineering ransomware encryption routine, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated malware analysis tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: malware-analysis
 tags:

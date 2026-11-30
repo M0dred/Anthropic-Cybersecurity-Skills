@@ -1,8 +1,8 @@
 ---
 name: scanning-infrastructure-with-nessus
-description: Tenable Nessus is the industry-leading vulnerability scanner used to
-  identify security weaknesses across network infrastructure including servers, workstations,
-  network devices, and operating systems.
+description: >-
+  Tenable Nessus is the industry-leading vulnerability scanner used to identify security weaknesses across network infrastructure including servers, workstations, network devices, and operating systems. Covers the vulnerability management procedure end to end, including prerequisites, tooling, and verification. Use when a task requires scanning infrastructure with nessus, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated vulnerability management tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: vulnerability-management
 tags:

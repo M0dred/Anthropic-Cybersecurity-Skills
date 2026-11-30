@@ -1,8 +1,8 @@
 ---
 name: implementing-proofpoint-email-security-gateway
-description: Deploy and configure Proofpoint Email Protection as a secure email gateway
-  to detect and block phishing, malware, BEC, and spam before messages reach user
-  inboxes.
+description: >-
+  Deploy and configure Proofpoint Email Protection as a secure email gateway to detect and block phishing, malware, BEC, and spam before messages reach user inboxes. Covers the phishing defense procedure end to end, including prerequisites, tooling, and verification. Use when a task requires implementing proofpoint email security gateway, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated phishing defense tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: phishing-defense
 tags:

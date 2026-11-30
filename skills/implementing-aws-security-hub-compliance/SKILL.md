@@ -1,13 +1,8 @@
 ---
 name: implementing-aws-security-hub-compliance
-description: 'Deploy AWS Security Hub, backed by AWS Config, to aggregate findings
-  from GuardDuty, Inspector, Macie, Firewall Manager, and Prowler across multi-account
-  AWS Organizations, enable standards like CIS AWS Foundations and PCI DSS, and automate
-  remediation via EventBridge and Lambda. Use for centralizing AWS compliance monitoring
-  or executive compliance dashboards; not for threat detection (GuardDuty) or data
-  classification (Macie).
+description: >-
+  Deploy AWS Security Hub, backed by AWS Config, to aggregate findings from GuardDuty, Inspector, Macie, Firewall Manager, and Prowler across multi-account AWS Organizations, enable standards like CIS AWS Foundations and PCI DSS, and automate remediation via EventBridge and Lambda. Use for centralizing AWS compliance monitoring or executive compliance dashboards; not for threat detection (GuardDuty) or data classification (Macie). Use when a task requires implementing aws security hub compliance, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated cloud security tasks - use the matching skill.
 
-  '
 domain: cybersecurity
 subdomain: cloud-security
 tags:

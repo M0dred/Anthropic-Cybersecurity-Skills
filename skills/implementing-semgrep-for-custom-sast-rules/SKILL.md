@@ -1,7 +1,8 @@
 ---
 name: implementing-semgrep-for-custom-sast-rules
-description: Write custom Semgrep SAST rules in YAML to detect application-specific
-  vulnerabilities, enforce coding standards, and integrate into CI/CD pipelines.
+description: >-
+  Write custom Semgrep SAST rules in YAML to detect application-specific vulnerabilities, enforce coding standards, and integrate into CI/CD pipelines. Covers the devsecops procedure end to end, including prerequisites, tooling, and verification. Use when a task requires implementing semgrep for custom sast rules, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated devsecops tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: devsecops
 tags:

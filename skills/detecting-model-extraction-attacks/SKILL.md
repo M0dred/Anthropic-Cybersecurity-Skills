@@ -1,6 +1,8 @@
 ---
 name: detecting-model-extraction-attacks
-description: Detect MITRE ATLAS AML.T0024 attacks (model stealing, inversion, membership inference) performed via inference-API abuse, by monitoring per-principal query volume/distribution, rate-limiting and perturbing outputs, and red-teaming your model's extractability. Use for a public or partner inference API needing cloning/inversion/membership-inference detection, or a pre-deployment red-team exercise to measure extraction risk.
+description: >-
+  Detect MITRE ATLAS AML.T0024 attacks (model stealing, inversion, membership inference) performed via inference-API abuse, by monitoring per-principal query volume/distribution, rate-limiting and perturbing outputs, and red-teaming your model's extractability. Use for a public or partner inference API needing cloning/inversion/membership-inference detection, or a pre-deployment red-team exercise to measure extraction risk. Use when a task requires detecting model extraction attacks, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated ai security tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: ai-security
 tags:

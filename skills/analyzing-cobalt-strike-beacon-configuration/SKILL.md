@@ -1,8 +1,8 @@
 ---
 name: analyzing-cobalt-strike-beacon-configuration
-description: Extract and analyze Cobalt Strike beacon configuration from PE files
-  and memory dumps to identify C2 infrastructure, malleable profiles, and operator
-  tradecraft.
+description: >-
+  Extract and analyze Cobalt Strike beacon configuration from PE files and memory dumps to identify C2 infrastructure, malleable profiles, and operator tradecraft. Covers the malware analysis procedure end to end, including prerequisites, tooling, and verification. Use when a task requires analyzing cobalt strike beacon configuration, or when an analyst needs a repeatable procedure with evidence. Do not use for unrelated malware analysis tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: malware-analysis
 tags:

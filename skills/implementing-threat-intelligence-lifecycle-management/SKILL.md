@@ -1,11 +1,8 @@
 ---
 name: implementing-threat-intelligence-lifecycle-management
-description: Build out a full CTI program around the six-phase threat intelligence
-  lifecycle (direction, collection, processing, analysis, dissemination, feedback),
-  including defining intelligence requirements, building a collection pipeline, normalizing
-  data, and tracking dissemination feedback. Use when standing up or maturing a threat
-  intelligence program, defining intelligence requirements, or designing collection-to-dissemination
-  workflows for a CTI team.
+description: >-
+  Build out a full CTI program around the six-phase threat intelligence lifecycle (direction, collection, processing, analysis, dissemination, feedback), including defining intelligence requirements, building a collection pipeline, normalizing data, and tracking dissemination feedback. Use when standing up or maturing a threat intelligence program, defining intelligence requirements, or designing collection-to-dissemination workflows for a CTI team. Do not use for unrelated threat intelligence tasks - use the matching skill.
+
 domain: cybersecurity
 subdomain: threat-intelligence
 tags:

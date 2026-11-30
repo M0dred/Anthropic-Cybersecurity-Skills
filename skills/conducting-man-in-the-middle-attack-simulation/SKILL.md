@@ -1,11 +1,8 @@
 ---
 name: conducting-man-in-the-middle-attack-simulation
 description: >-
-  Simulates man-in-the-middle attacks using Ettercap, mitmproxy, and Bettercap
-  in authorized environments to intercept, analyze, and modify network traffic for
-  testing encryption enforcement, certificate validation, and detection capabilities.
+  Simulates man-in-the-middle attacks using Ettercap, mitmproxy, and Bettercap in authorized environments to intercept, analyze, and modify network traffic for testing encryption enforcement, certificate validation, and detection capabilities. Use when a network security task matches this procedure. Do not use for unrelated network security tasks - use the matching skill.
 
-   Use when a network security task matches this procedure.
 domain: cybersecurity
 subdomain: network-security
 tags:
