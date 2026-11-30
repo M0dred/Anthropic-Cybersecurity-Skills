@@ -1,13 +1,34 @@
-# Standards and References - Investigating Network Alerts with Tufin
+# Standards and References - Investigating Network Alerts With Tufin
 
 ## NIST CSF 2.0
 
-- PR.AC-05
-- DE.CM-01
-- RS.MI-01
+| Category | Name | Relevance |
+|---|---|---|
+| PR.AC-05 | See NIST CSF 2.0 | Control objective for this procedure |
+| DE.CM-01 | See NIST CSF 2.0 | Control objective for this procedure |
+| RS.MI-01 | See NIST CSF 2.0 | Control objective for this procedure |
 
 ## MITRE ATT&CK
 
-- T1595
-- T1071
-- T1105
+| Technique | Name | Relevance |
+|---|---|---|
+| T1595 | Active Scanning | Behavior covered by this skill |
+| T1071 | Application Layer Protocol | Behavior covered by this skill |
+| T1105 | Ingress Tool Transfer | Behavior covered by this skill |
+
+## NIST SP 800-53 Rev. 5
+
+| Control | Title |
+|---|---|
+| IR-4 | Incident Handling |
+| IR-5 | Incident Monitoring |
+| AU-6 | Audit Record Review |
+| SI-4 | System Monitoring |
+| RA-5 | Vulnerability Monitoring and Scanning |
+
+## Evidence handling
+
+- Hash every artifact before and after transfer.
+- Record the tool, version, operator, and timestamp.
+- Keep the original read-only and work on a copy.
+- Attach the evidence manifest to the incident.

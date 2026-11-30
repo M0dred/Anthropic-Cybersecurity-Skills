@@ -1,7 +1,24 @@
-# API Reference - Responding to Supply Chain Poisoning
+# API Reference - Responding To Supply Chain Poisoning
 
-## Commands
+## Identify
 
 ```bash
-# Add platform-specific commands here
+# Check installed versions against the advisory
+pip show <package>
+npm ls <package>
+
+# Verify package integrity
+npm audit signatures
+pip install --require-hashes -r requirements.txt
+```
+
+## Contain
+
+```bash
+# Remove the poisoned version
+pip install <package>==<safe-version>
+npm install <package>@<safe-version>
+
+# Rebuild from a trusted lockfile
+rm -rf node_modules && npm ci
 ```

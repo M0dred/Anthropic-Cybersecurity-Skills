@@ -1,13 +1,34 @@
-# Standards and References - Enriching Incidents with Cofense
+# Standards and References - Enriching Incidents With Cofense
 
 ## NIST CSF 2.0
 
-- DE.AE-02
-- RS.AN-03
-- PR.AT-01
+| Category | Name | Relevance |
+|---|---|---|
+| DE.AE-02 | See NIST CSF 2.0 | Control objective for this procedure |
+| RS.AN-03 | See NIST CSF 2.0 | Control objective for this procedure |
+| PR.AT-01 | See NIST CSF 2.0 | Control objective for this procedure |
 
 ## MITRE ATT&CK
 
-- T1566.001
-- T1566.002
-- T1204.002
+| Technique | Name | Relevance |
+|---|---|---|
+| T1566.001 | Phishing | Behavior covered by this skill |
+| T1566.002 | Phishing | Behavior covered by this skill |
+| T1204.002 | User Execution | Behavior covered by this skill |
+
+## NIST SP 800-53 Rev. 5
+
+| Control | Title |
+|---|---|
+| IR-4 | Incident Handling |
+| IR-5 | Incident Monitoring |
+| AU-6 | Audit Record Review |
+| SI-4 | System Monitoring |
+| RA-5 | Vulnerability Monitoring and Scanning |
+
+## Evidence handling
+
+- Hash every artifact before and after transfer.
+- Record the tool, version, operator, and timestamp.
+- Keep the original read-only and work on a copy.
+- Attach the evidence manifest to the incident.
