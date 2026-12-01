@@ -1,7 +1,7 @@
 {
   "incident_id": "INC-2026-0042",
   "organization": "Acme Manufacturing",
-  "recovery_start": "2026-11-30T22:20:46.225061",
+  "recovery_start": "2026-12-01T02:35:32.711820",
   "compromise_date": "2026-02-20T03:00:00",
   "systems": [
     {
@@ -13,8 +13,8 @@
       "status": "online",
       "backup_source": "Immutable Veeam Hardened Repo",
       "backup_timestamp": null,
-      "restore_start": "2026-11-30T22:20:46.225097",
-      "restore_end": "2026-11-30T22:20:46.225100",
+      "restore_start": "2026-12-01T02:35:32.711861",
+      "restore_end": "2026-12-01T02:35:32.711864",
       "validation_checks": {
         "dcdiag": true,
         "repadmin": true,
@@ -33,8 +33,8 @@
       "status": "online",
       "backup_source": "Immutable Veeam Hardened Repo",
       "backup_timestamp": null,
-      "restore_start": "2026-11-30T22:20:46.225104",
-      "restore_end": "2026-11-30T22:20:46.225106",
+      "restore_start": "2026-12-01T02:35:32.711868",
+      "restore_end": "2026-12-01T02:35:32.711869",
       "validation_checks": {
         "dcdiag": true,
         "repadmin": true,
@@ -53,7 +53,7 @@
       "status": "restoring",
       "backup_source": "Immutable Veeam Hardened Repo",
       "backup_timestamp": null,
-      "restore_start": "2026-11-30T22:20:46.225112",
+      "restore_start": "2026-12-01T02:35:32.711876",
       "restore_end": null,
       "validation_checks": {},
       "notes": ""

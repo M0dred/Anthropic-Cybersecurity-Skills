@@ -1,38 +1,38 @@
 {
-  "timestamp": "2026-11-30T22:16:07.752931",
+  "timestamp": "2026-12-01T02:29:00.079283",
   "components": [
     {
       "component": "Havoc Teamserver",
       "host": "127.0.0.1",
       "port": 40056,
       "status": "down",
-      "latency_ms": 0.18262863159179688,
+      "latency_ms": 0.16164779663085938,
       "ssl_valid": false,
       "ssl_expiry": "",
       "details": "TCP connection failed",
-      "timestamp": "2026-11-30T22:16:07.752789"
+      "timestamp": "2026-12-01T02:29:00.079155"
     },
     {
       "component": "HTTPS Redirector",
       "host": "127.0.0.1",
       "port": 443,
       "status": "down",
-      "latency_ms": 0.03504753112792969,
+      "latency_ms": 0.028133392333984375,
       "ssl_valid": false,
       "ssl_expiry": "",
       "details": "TCP connection failed",
-      "timestamp": "2026-11-30T22:16:07.752863"
+      "timestamp": "2026-12-01T02:29:00.079219"
     },
     {
       "component": "HTTPS Listener",
       "host": "127.0.0.1",
       "port": 443,
       "status": "down",
-      "latency_ms": 0.024080276489257812,
+      "latency_ms": 0.02002716064453125,
       "ssl_valid": false,
       "ssl_expiry": "",
       "details": "TCP connection failed",
-      "timestamp": "2026-11-30T22:16:07.752898"
+      "timestamp": "2026-12-01T02:29:00.079249"
     }
   ],
   "alerts": [

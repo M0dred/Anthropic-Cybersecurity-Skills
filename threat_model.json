@@ -19,7 +19,7 @@
         "cells": [
           {
             "type": "tm.Actor",
-            "id": "2ef33c31-e64e-4fd3-ada2-6b04ff925a30",
+            "id": "c5778c59-6316-40c3-bb9f-86921ae2cd74",
             "name": "Web Browser",
             "description": "",
             "position": {
@@ -40,7 +40,7 @@
                 "description": "Potential spoofing threat against Web Browser",
                 "mitigation": "Implement strong authentication (MFA); Use mutual TLS for service-to-service",
                 "modelType": "STRIDE",
-                "element_id": "2ef33c31-e64e-4fd3-ada2-6b04ff925a30"
+                "element_id": "c5778c59-6316-40c3-bb9f-86921ae2cd74"
               },
               {
                 "id": "2",
@@ -51,14 +51,14 @@
                 "description": "Potential repudiation threat against Web Browser",
                 "mitigation": "Enable comprehensive audit logging; Use tamper-evident log storage",
                 "modelType": "STRIDE",
-                "element_id": "2ef33c31-e64e-4fd3-ada2-6b04ff925a30"
+                "element_id": "c5778c59-6316-40c3-bb9f-86921ae2cd74"
               }
             ],
             "hasOpenThreats": true
           },
           {
             "type": "tm.Process",
-            "id": "0279b75a-a6b6-4243-91e6-5f7c8879ded6",
+            "id": "6eaf5c75-3b1a-458d-b18c-a320aa7359ad",
             "name": "API Gateway",
             "description": "",
             "position": {
@@ -79,7 +79,7 @@
                 "description": "Potential spoofing threat against API Gateway",
                 "mitigation": "Implement strong authentication (MFA); Use mutual TLS for service-to-service",
                 "modelType": "STRIDE",
-                "element_id": "0279b75a-a6b6-4243-91e6-5f7c8879ded6"
+                "element_id": "6eaf5c75-3b1a-458d-b18c-a320aa7359ad"
               },
               {
                 "id": "4",
@@ -90,7 +90,7 @@
                 "description": "Potential tampering threat against API Gateway",
                 "mitigation": "Use integrity checks (HMAC, digital signatures); Implement input validation",
                 "modelType": "STRIDE",
-                "element_id": "0279b75a-a6b6-4243-91e6-5f7c8879ded6"
+                "element_id": "6eaf5c75-3b1a-458d-b18c-a320aa7359ad"
               },
               {
                 "id": "5",
@@ -101,7 +101,7 @@
                 "description": "Potential repudiation threat against API Gateway",
                 "mitigation": "Enable comprehensive audit logging; Use tamper-evident log storage",
                 "modelType": "STRIDE",
-                "element_id": "0279b75a-a6b6-4243-91e6-5f7c8879ded6"
+                "element_id": "6eaf5c75-3b1a-458d-b18c-a320aa7359ad"
               },
               {
                 "id": "6",
@@ -112,7 +112,7 @@
                 "description": "Potential information disclosure threat against API Gateway",
                 "mitigation": "Encrypt data at rest and in transit; Implement least-privilege access",
                 "modelType": "STRIDE",
-                "element_id": "0279b75a-a6b6-4243-91e6-5f7c8879ded6"
+                "element_id": "6eaf5c75-3b1a-458d-b18c-a320aa7359ad"
               },
               {
                 "id": "7",
@@ -123,7 +123,7 @@
                 "description": "Potential denial of service threat against API Gateway",
                 "mitigation": "Implement rate limiting; Use auto-scaling and circuit breakers",
                 "modelType": "STRIDE",
-                "element_id": "0279b75a-a6b6-4243-91e6-5f7c8879ded6"
+                "element_id": "6eaf5c75-3b1a-458d-b18c-a320aa7359ad"
               },
               {
                 "id": "8",
@@ -134,14 +134,14 @@
                 "description": "Potential elevation of privilege threat against API Gateway",
                 "mitigation": "Enforce RBAC and least privilege; Validate authorization on every request",
                 "modelType": "STRIDE",
-                "element_id": "0279b75a-a6b6-4243-91e6-5f7c8879ded6"
+                "element_id": "6eaf5c75-3b1a-458d-b18c-a320aa7359ad"
               }
             ],
             "hasOpenThreats": true
           },
           {
             "type": "tm.Store",
-            "id": "c7cd9d8b-6742-4350-b30d-f779f5092626",
+            "id": "b00f79d9-8aee-44c3-a845-3590af030483",
             "name": "Database",
             "description": "",
             "position": {
@@ -162,7 +162,7 @@
                 "description": "Potential tampering threat against Database",
                 "mitigation": "Use integrity checks (HMAC, digital signatures); Implement input validation",
                 "modelType": "STRIDE",
-                "element_id": "c7cd9d8b-6742-4350-b30d-f779f5092626"
+                "element_id": "b00f79d9-8aee-44c3-a845-3590af030483"
               },
               {
                 "id": "10",
@@ -173,7 +173,7 @@
                 "description": "Potential information disclosure threat against Database",
                 "mitigation": "Encrypt data at rest and in transit; Implement least-privilege access",
                 "modelType": "STRIDE",
-                "element_id": "c7cd9d8b-6742-4350-b30d-f779f5092626"
+                "element_id": "b00f79d9-8aee-44c3-a845-3590af030483"
               },
               {
                 "id": "11",
@@ -184,14 +184,14 @@
                 "description": "Potential denial of service threat against Database",
                 "mitigation": "Implement rate limiting; Use auto-scaling and circuit breakers",
                 "modelType": "STRIDE",
-                "element_id": "c7cd9d8b-6742-4350-b30d-f779f5092626"
+                "element_id": "b00f79d9-8aee-44c3-a845-3590af030483"
               }
             ],
             "hasOpenThreats": true
           },
           {
             "type": "tm.Flow",
-            "id": "2e32d5d2-a145-4d95-8c33-31470396045a",
+            "id": "d24b7c16-b898-488d-b7b9-db7c8448bb32",
             "name": "HTTPS Request",
             "description": "",
             "position": {
@@ -212,7 +212,7 @@
                 "description": "Potential tampering threat against HTTPS Request",
                 "mitigation": "Use integrity checks (HMAC, digital signatures); Implement input validation",
                 "modelType": "STRIDE",
-                "element_id": "2e32d5d2-a145-4d95-8c33-31470396045a"
+                "element_id": "d24b7c16-b898-488d-b7b9-db7c8448bb32"
               },
               {
                 "id": "13",
@@ -223,7 +223,7 @@
                 "description": "Potential information disclosure threat against HTTPS Request",
                 "mitigation": "Encrypt data at rest and in transit; Implement least-privilege access",
                 "modelType": "STRIDE",
-                "element_id": "2e32d5d2-a145-4d95-8c33-31470396045a"
+                "element_id": "d24b7c16-b898-488d-b7b9-db7c8448bb32"
               },
               {
                 "id": "14",
@@ -234,7 +234,7 @@
                 "description": "Potential denial of service threat against HTTPS Request",
                 "mitigation": "Implement rate limiting; Use auto-scaling and circuit breakers",
                 "modelType": "STRIDE",
-                "element_id": "2e32d5d2-a145-4d95-8c33-31470396045a"
+                "element_id": "d24b7c16-b898-488d-b7b9-db7c8448bb32"
               }
             ],
             "hasOpenThreats": true

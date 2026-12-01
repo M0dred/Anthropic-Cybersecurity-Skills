@@ -8,7 +8,7 @@
     "root_cause": "New 2022 control not yet addressed",
     "corrective_action": "Establish threat intelligence feeds and document process",
     "responsible_person": "Security Analyst",
-    "due_date": "2026-12-30",
+    "due_date": "2026-12-31",
     "status": "Open",
     "closure_date": ""
   },
@@ -21,7 +21,7 @@
     "root_cause": "Audit programme not updated for 2022 edition",
     "corrective_action": "Revise audit programme to cover all applicable controls",
     "responsible_person": "Internal Auditor",
-    "due_date": "2026-12-14",
+    "due_date": "2026-12-15",
     "status": "Open",
     "closure_date": ""
   }

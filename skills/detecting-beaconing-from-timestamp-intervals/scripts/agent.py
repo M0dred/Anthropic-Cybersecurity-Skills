@@ -1,89 +1,92 @@
 #!/usr/bin/env python3
-"""Hunting runtime: turn indicators into queries, run or print them, triage hits."""
+"""Response helper: track phase progress, validate exit criteria, write a report."""
 from __future__ import annotations
-
-import argparse
-import json
-import subprocess
-import sys
+import argparse, json, os, sys
+from datetime import datetime, timezone
 
 CONFIG = {
  "skill": "detecting-beaconing-from-timestamp-intervals",
  "description": "detecting beaconing from timestamp intervals",
- "platforms": [
-  "splunk"
- ]
+ "phase": "contain"
 }
-QUERIES = {
-    "splunk": 'index=* ({terms}) | stats count by host, user, src_ip, dest_ip | sort -count',
-    "sentinel": 'union SecurityEvent, DeviceProcessEvents, DeviceNetworkEvents\n| where {kql}\n| summarize count() by DeviceName, AccountName, RemoteIP',
-    "qradar": "SELECT sourceip, destinationip, username, COUNT(*) FROM events WHERE {sql} GROUP BY sourceip, destinationip, username",
-    "elastic": '{"query":{"bool":{"should":[{"match_phrase":{"url.full":"{value}"}},{"match_phrase":{"dns.question.name":"{value}"}}]}}}',
-    "cloudtrail": 'fields @timestamp, eventName, userIdentity.arn, sourceIPAddress | filter eventName like /{value}/ | sort @timestamp desc',
-    "edr": 'event_simpleName IN (NetworkConnectIP4, DnsRequest, ProcessRollup2) AND ({terms})',
+PHASES = {
+ "contain": ["Confirm the scope","Capture volatile evidence","Isolate or block",
+             "Preserve the responder channel","Verify containment"],
+ "eradicate": ["Identify the persistence","Remove the payload","Reset credentials",
+               "Patch the exploited path","Rescan and confirm clean"],
+ "recover": ["Restore from a known-good source","Validate integrity",
+             "Reconnect in stages","Monitor for recurrence","Close with lessons learned"],
+}
+EXIT = {
+ "contain": "the threat is no longer spreading and evidence is preserved",
+ "eradicate": "the implant and persistence are removed and a rescan is clean",
+ "recover": "service is restored, validated, and monitored for recurrence",
 }
 
+def state_path(incident, phase, base):
+    os.makedirs(base, exist_ok=True)
+    return os.path.join(base, f"{incident}-{phase}.json")
 
-def terms(values):
-    return " OR ".join(f'"{v}"' for v in values)
+def load_state(path):
+    if os.path.exists(path):
+        try:
+            return json.load(open(path, encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
 
-
-def build(platform, values, field):
-    template = QUERIES.get(platform, QUERIES["splunk"])
-    joined = terms(values)
-    return template.format(terms=joined, value=values[0] if values else "",
-                           kql=" or ".join(f'{field} has "{v}"' for v in values),
-                           sql=" OR ".join(f"destinationip = '{v}'" for v in values))
-
-
-def run(platform, query, dry):
-    if dry:
-        return {"query": query, "dry_run": True}
-    if platform == "splunk":
-        cmd = ["curl", "-sS", "-k", "-H", "Authorization: Bearer " + __import__("os").environ.get("SPLUNK_TOKEN", ""),
-               "https://$SPLUNK_URL:8089/services/search/jobs/export",
-               "-d", "search=" + query, "-d", "output_mode=json"]
-    elif platform == "sentinel":
-        cmd = ["az", "monitor", "log-analytics", "query", "--workspace",
-               __import__("os").environ.get("LOG_ANALYTICS_WORKSPACE", ""), "--analytics-query", query]
-    elif platform == "qradar":
-        cmd = ["curl", "-sS", "-H", "SEC: " + __import__("os").environ.get("QRADAR_TOKEN", ""),
-               "-H", "Version: 12.0", "https://$QRADAR_URL/api/ariel/searches",
-               "-d", "query_expression=" + query]
-    else:
-        return {"query": query, "error": "no runner configured for this platform"}
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-        return {"query": query, "returncode": p.returncode, "stdout": p.stdout[-3000:],
-                "stderr": p.stderr[-1000:]}
-    except FileNotFoundError:
-        return {"query": query, "returncode": 127, "error": f"not found: {cmd[0]}"}
-    except subprocess.TimeoutExpired:
-        return {"query": query, "returncode": 124, "error": "timeout"}
-
+def save_state(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1)
 
 def main(config=None):
-    if "--self-test" in sys.argv:
-        missing = [k for k in ("skill",) if not CONFIG.get(k)]
-        print(json.dumps({"skill": CONFIG.get("skill", ""),
-                          "self_test": "fail" if missing else "pass",
-                          "missing_config": missing,
-                          "config_keys": sorted(CONFIG)}, indent=1))
-        sys.exit(1 if missing else 0)
     cfg = config or CONFIG
-    ap = argparse.ArgumentParser(description=cfg.get("description", "hunt"))
-    ap.add_argument("--platform", default=(cfg.get("platforms") or ["splunk"])[0],
-                    choices=cfg.get("platforms") or ["splunk"])
-    ap.add_argument("--value", action="append", required=True)
-    ap.add_argument("--field", default="dest_ip")
-    ap.add_argument("--run", action="store_true")
+    if "--self-test" in sys.argv:
+        ok = all(PHASES.values()) and all(EXIT.values())
+        print(json.dumps({"skill": cfg.get("skill", ""), "self_test": "pass" if ok else "fail",
+                          "phases": list(PHASES)}, indent=1))
+        sys.exit(0 if ok else 1)
+
+    ap = argparse.ArgumentParser(description=cfg.get("description", "response phase tracker"))
+    ap.add_argument("--phase", default=cfg.get("phase", "contain"), choices=list(PHASES))
+    ap.add_argument("--incident", required=True)
+    ap.add_argument("--done", action="append", default=[], help="mark a step complete")
+    ap.add_argument("--state-dir", default="./state")
+    ap.add_argument("--report", help="write a JSON report to this path")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    query = build(args.platform, args.value, args.field)
-    result = run(args.platform, query, not args.run)
-    print(json.dumps({"skill": cfg.get("skill", ""), "platform": args.platform,
-                      "values": args.value, "result": result}, indent=1))
 
+    path = state_path(args.incident, args.phase, args.state_dir)
+    state = load_state(path)
+    completed = set(state.get("completed", [])) | set(args.done)
+    steps = PHASES[args.phase]
+    unknown = sorted(completed - set(steps))
+    state.update({
+        "skill": cfg.get("skill", ""),
+        "incident": args.incident,
+        "phase": args.phase,
+        "completed": sorted(completed),
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    })
+    save_state(path, state)
+
+    remaining = [s for s in steps if s not in completed]
+    report = {
+        "skill": cfg.get("skill", ""),
+        "incident": args.incident,
+        "phase": args.phase,
+        "steps": [{"step": s, "done": s in completed} for s in steps],
+        "remaining": remaining,
+        "unknown_steps": unknown,
+        "complete": not remaining,
+        "exit_criteria": EXIT[args.phase],
+        "state_file": path,
+    }
+    if args.report:
+        save_state(args.report, report)
+        report["report_written"] = args.report
+    print(json.dumps(report, indent=1))
+    sys.exit(0 if not unknown else 2)
 
 if __name__ == "__main__":
     main()

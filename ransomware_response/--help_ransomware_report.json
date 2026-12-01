@@ -3,7 +3,7 @@
   "status": "active",
   "timeline": [
     {
-      "timestamp": "2026-11-30T22:19:07.432217",
+      "timestamp": "2026-12-01T02:33:29.515775",
       "type": "impact_assessment",
       "description": "0/0 hosts encrypted"
     }
@@ -84,5 +84,5 @@
       "Disable NTLM where possible"
     ]
   },
-  "report_date": "2026-11-30T22:19:07.432245"
+  "report_date": "2026-12-01T02:33:29.515802"
 }

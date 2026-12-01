@@ -1,0 +1,114 @@
+{
+  "organization": "Acme Healthcare System",
+  "industry": "healthcare",
+  "threat_actor": "Rhysida",
+  "date": "2026-12-01",
+  "duration_hours": 3.5,
+  "participants": [
+    "CISO / Security Director",
+    "CIO / IT Director",
+    "General Counsel / Legal",
+    "VP Communications / PR",
+    "Operations / Business Unit Leader",
+    "CFO / Finance",
+    "HR Director",
+    "External IR firm (optional)"
+  ],
+  "scenario_summary": "The Rhysida ransomware group has compromised Acme Healthcare System's network using phishing. After approximately 3-10 days of dwell time, the attackers have encrypted 65% of server infrastructure and exfiltrated sensitive data including PHI (Protected Health Information). The ransom demand is $3,500,000 in cryptocurrency with a 72-hour deadline.",
+  "phases": [
+    {
+      "number": 1,
+      "title": "Initial Detection and Triage",
+      "duration_minutes": 30,
+      "sitrep": "At 06:15 this morning, the SOC received multiple alerts from the EDR platform indicating suspicious process execution on several servers. Investigation reveals that Cobalt Strike has been deployed on at least 5 systems. Users are beginning to report they cannot access EMR/EHR.",
+      "discussion_questions": [
+        "Who declares the incident? What is the activation criteria?",
+        "What is the first action: investigate further or contain immediately?",
+        "Who needs to be notified at this stage?",
+        "Do we have the forensic capability to investigate in-house?"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Full Scope and Ransom Demand",
+      "duration_minutes": 30,
+      "sitrep": "It is now 09:00. Assessment confirms 65% of servers are encrypted. Ransom notes have been found on all affected systems demanding $3,500,000 in Bitcoin. The ransom note includes a Tor link for negotiation and threatens to publish stolen data in 72 hours. Affected systems include: EMR/EHR, PACS (medical imaging), Laboratory Information System.",
+      "discussion_questions": [
+        "How do we assess the full scope of the breach?",
+        "What is our containment strategy? Full shutdown or selective isolation?",
+        "How do we maintain patient safety - diversion to other facilities during the outage?",
+        "Do we engage law enforcement now or later?"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Critical Decisions",
+      "duration_minutes": 45,
+      "sitrep": "It is now 14:00. Forensic analysis confirms: Immutable backup copies appear intact. Primary backups on the NAS are encrypted. Recovery from immutable backups is estimated at 5-7 days for full restoration. The threat actor has posted a sample of stolen PHI (Protected Health Information) on their leak site as proof of exfiltration. Your cyber insurance carrier has engaged a ransomware negotiation firm.",
+      "discussion_questions": [
+        "Under what conditions would we pay the ransom?",
+        "What are our regulatory notification obligations under HIPAA, HITECH Act?",
+        "How do we respond to the public data leak?",
+        "What is the cost comparison: pay vs. rebuild?",
+        "Have we verified the payment recipient against OFAC sanctions?"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Recovery and Communication",
+      "duration_minutes": 45,
+      "sitrep": "It is Day 3. Recovery from immutable backups is underway. AD and DNS are restored. A major customer has contacted the CEO demanding an update within 24 hours or they will begin transitioning to a competitor. The media has picked up the story and reporters are calling the communications team.",
+      "discussion_questions": [
+        "What is the system recovery priority order?",
+        "What do we tell customers? How much detail?",
+        "What is our media statement?",
+        "How do we prevent re-infection during recovery?",
+        "What evidence must we preserve for law enforcement and insurance?"
+      ]
+    }
+  ],
+  "injects": [
+    {
+      "phase": 1,
+      "time_offset_minutes": 15,
+      "title": "Threat Intelligence Match",
+      "description": "Your threat intel provider confirms the C2 infrastructure matches known Rhysida affiliate activity. This group is known for: Targets healthcare and education",
+      "decision_required": "Does this change our response urgency or approach?",
+      "pressure_element": "Known aggressive group with history of following through on threats"
+    },
+    {
+      "phase": 2,
+      "time_offset_minutes": 10,
+      "title": "Employee Social Media Leak",
+      "description": "An employee has posted on social media: 'Our entire network is down, looks like we got hacked. IT is scrambling.' The post has 500 shares.",
+      "decision_required": "How do we handle unauthorized employee disclosure?",
+      "pressure_element": "Information control is compromised, media may pick up story faster"
+    },
+    {
+      "phase": 3,
+      "time_offset_minutes": 20,
+      "title": "Regulatory Inquiry",
+      "description": "You receive an inquiry from the regulatory authority regarding reports of a data breach involving PHI (Protected Health Information). Notification timeline: 60 days to individuals, ASAP to HHS OCR if >500 affected",
+      "decision_required": "What information do we provide at this stage?",
+      "pressure_element": "Regulatory clock is ticking, incomplete information available"
+    },
+    {
+      "phase": 4,
+      "time_offset_minutes": 15,
+      "title": "Recovery Complication",
+      "description": "During restoration of the primary database, the team discovers that the backup was taken 6 hours before encryption but the attacker had already planted a persistence mechanism (scheduled task calling beacon). Restoring this backup will reintroduce the attacker's foothold.",
+      "decision_required": "How do we handle infected but recent backups?",
+      "pressure_element": "Recovery timeline extends, clean backup may be older with more data loss"
+    }
+  ],
+  "evaluation_areas": [
+    "Detection and Escalation",
+    "Containment Decisions",
+    "Internal Communication",
+    "External Communication (Regulatory, Customer, Media)",
+    "Recovery Planning and Execution",
+    "Legal and Compliance",
+    "Business Continuity",
+    "Payment Decision Framework"
+  ]
+}

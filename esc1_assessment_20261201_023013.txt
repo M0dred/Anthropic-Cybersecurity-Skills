@@ -1,0 +1,17 @@
+======================================================================
+AD CS ESC1 Vulnerability Assessment Report
+Generated: 2026-12-01T02:30:13.924525
+======================================================================
+
+Total Templates Analyzed: 0
+ESC1 Vulnerable (Critical): 0
+Partially Vulnerable (High): 0
+
+======================================================================
+Remediation Recommendations:
+  1. Disable ENROLLEE_SUPPLIES_SUBJECT on all vulnerable templates
+  2. Enable manager approval for certificate issuance
+  3. Restrict enrollment rights to specific security groups
+  4. Enable CA audit logging (Event IDs 4886, 4887)
+  5. Monitor for certificates with mismatched SAN fields
+======================================================================

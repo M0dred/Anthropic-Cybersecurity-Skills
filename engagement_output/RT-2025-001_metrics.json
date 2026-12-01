@@ -44,10 +44,10 @@
   "objectives_total": 3,
   "objectives_achieved": 2,
   "undetected_techniques": [
+    "T1059.001",
+    "T1041",
     "T1021.002",
     "T1558.003",
-    "T1593",
-    "T1041",
-    "T1059.001"
+    "T1593"
   ]
 }

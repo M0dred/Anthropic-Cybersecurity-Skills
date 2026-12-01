@@ -1,10 +1,10 @@
 {
-  "report_date": "2026-11-30T22:21:03.490556",
+  "report_date": "2026-12-01T02:35:48.420442",
   "manifests_scanned": 1,
   "scans": [
     {
       "file": "--help",
-      "scan_date": "2026-11-30T22:21:03.489598",
+      "scan_date": "2026-12-01T02:35:48.419631",
       "findings": [
         {
           "object": "Unknown",

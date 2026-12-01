@@ -1,16 +1,16 @@
 {
-  "report_date": "2026-11-30T22:21:12.298585",
+  "report_date": "2026-12-01T02:35:57.241301",
   "total_sessions": 1,
   "active_sessions": 1,
   "compliance_issues": [
     {
-      "session": "bd8879ea0e222052",
+      "session": "46d746add21424d0",
       "issue": "Vendor session without co-attendance"
     }
   ],
   "sessions": [
     {
-      "session_id": "bd8879ea0e222052",
+      "session_id": "46d746add21424d0",
       "user_id": "vendor_01",
       "role": "vendor",
       "source_ip": "203.0.113.50",
@@ -20,30 +20,30 @@
       "purpose": "DCS firmware update CR-2026-0045",
       "state": "active",
       "mfa_verified": true,
-      "created_at": "2026-11-30T22:21:12.298534",
+      "created_at": "2026-12-01T02:35:57.241251",
       "max_duration": 120,
       "approved_by": "ot_manager_01",
-      "started_at": "2026-11-30T22:21:12.298545",
-      "recording_path": "/recordings/bd8879ea0e222052_20261130.mp4"
+      "started_at": "2026-12-01T02:35:57.241262",
+      "recording_path": "/recordings/46d746add21424d0_20261201.mp4"
     }
   ],
   "audit_log": [
     {
-      "timestamp": "2026-11-30T22:21:12.298538",
+      "timestamp": "2026-12-01T02:35:57.241255",
       "event": "REQUESTED",
       "user": "vendor_01",
       "target": "DCS-EWS-01",
       "detail": "DCS firmware update CR-2026-0045"
     },
     {
-      "timestamp": "2026-11-30T22:21:12.298542",
+      "timestamp": "2026-12-01T02:35:57.241259",
       "event": "APPROVED",
       "user": "ot_manager_01",
       "target": "DCS-EWS-01",
-      "detail": "Session bd8879ea0e222052"
+      "detail": "Session 46d746add21424d0"
     },
     {
-      "timestamp": "2026-11-30T22:21:12.298576",
+      "timestamp": "2026-12-01T02:35:57.241292",
       "event": "ACTIVATED",
       "user": "vendor_01",
       "target": "DCS-EWS-01",

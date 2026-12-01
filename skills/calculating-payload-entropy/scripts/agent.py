@@ -1,144 +1,77 @@
 #!/usr/bin/env python3
-"""Analysis runtime: parse an artifact, extract facts, and emit a JSON record."""
+"""Scoring helper: incident severity and CVSS base score."""
 from __future__ import annotations
-
-import argparse
-import email
-import email.policy
-import hashlib
-import json
-import os
-import re
-import subprocess
-import sys
-import zipfile
-from email.header import decode_header, make_header
+import argparse, json, sys
+from datetime import datetime, timezone
 
 CONFIG = {
  "skill": "calculating-payload-entropy",
  "description": "calculating payload entropy",
- "mode": "auto"
+ "model": "severity"
 }
-URL_RE = re.compile(r"https?://[^\s\"'<>\)\]]+", re.I)
-EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
-IP_RE = re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b")
-HASH_RE = re.compile(r"\b[a-fA-F0-9]{32}\b|\b[a-fA-F0-9]{40}\b|\b[a-fA-F0-9]{64}\b")
-CVE_RE = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.I)
-DOMAIN_RE = re.compile(r"\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}\b")
-BASE64_RUN = re.compile(r"[A-Za-z0-9+/]{40,}={0,2}")
+WEIGHTS = {"asset":0.25,"verdict":0.20,"impact":0.20,"sensitivity":0.15,"blast":0.10,"confidence":0.10}
+ASSET = {"low":0.2,"medium":0.5,"high":0.8,"crown-jewel":1.0}
+VERDICT = {"benign":0.0,"unknown":0.3,"suspicious":0.6,"malicious":1.0}
+SENS = {"public":0.0,"internal":0.3,"confidential":0.7,"regulated":1.0}
+BLAST = {"host":0.2,"user":0.3,"business-unit":0.7,"cross-tenant":1.0}
+IMPACT = {"T1486":1.0,"T1490":1.0,"T1485":1.0,"T1003":0.9,"T1041":0.9,"T1078":0.8,
+          "T1059":0.7,"T1021":0.7,"T1562":0.7,"T1566":0.6,"T1071":0.6,"T1087":0.4}
+BANDS = [(0.85,"Critical"),(0.65,"High"),(0.40,"Medium"),(0.0,"Low")]
+ORDER = ["Low","Medium","High","Critical"]
 
+def severity(d):
+    asset=ASSET.get(str(d.get("asset_criticality","medium")).lower(),0.5)
+    verdict=VERDICT.get(str(d.get("indicator_verdict","unknown")).lower(),0.3)
+    techs=d.get("techniques") or []
+    impact=max([IMPACT.get(t.split(".")[0].upper(),0.5) for t in techs] or [0.5])
+    sens=SENS.get(str(d.get("data_sensitivity","internal")).lower(),0.3)
+    blast=BLAST.get(str(d.get("blast_radius","host")).lower(),0.2)
+    conf=max(0.0,min(1.0,float(d.get("confidence",0.5))))
+    factors={"asset":asset,"verdict":verdict,"impact":impact,"sensitivity":sens,"blast":blast,"confidence":conf}
+    total=round(sum(factors[k]*WEIGHTS[k] for k in WEIGHTS),4)
+    rating=next(r for t,r in BANDS if total>=t)
+    if d.get("active",True): rating=ORDER[min(3,ORDER.index(rating)+1)]
+    if d.get("contained"): rating=ORDER[max(0,ORDER.index(rating)-1)]
+    return {"score":total,"rating":rating,
+            "factors":{k:{"value":v,"weight":WEIGHTS[k],"contribution":round(v*WEIGHTS[k],4)} for k,v in factors.items()}}
 
-def read(path, mode):
-    if mode == "auto":
-        ext = os.path.splitext(path)[1].lower()
-        mode = {".html": "html", ".htm": "html", ".docx": "docx", ".xlsx": "xlsx",
-                ".pdf": "pdf", ".eml": "email", ".msg": "email", ".pcap": "pcap",
-                ".pcapng": "pcap", ".json": "json", ".csv": "csv"}.get(ext, "binary"
-                if ext in (".exe", ".dll", ".bin", ".so", ".elf") else "text")
-    if mode == "html":
-        raw = open(path, "rb").read().decode("utf-8", "replace")
-        raw = re.sub(r"<script[^>]*>.*?</script>", " ", raw, flags=re.S | re.I)
-        raw = re.sub(r"<style[^>]*>.*?</style>", " ", raw, flags=re.S | re.I)
-        return re.sub(r"<[^>]+>", " ", raw)
-    if mode in ("docx", "xlsx"):
-        out = []
-        with zipfile.ZipFile(path) as zf:
-            for name in zf.namelist():
-                if name.endswith(".xml") and ("document" in name or "sharedStrings" in name
-                                              or "header" in name or "footer" in name):
-                    out.append(re.sub(r"<[^>]+>", " ", zf.read(name).decode("utf-8", "replace")))
-        return "\n".join(out)
-    if mode == "pdf":
-        try:
-            return subprocess.run(["pdftotext", "-layout", path, "-"],
-                                  capture_output=True, text=True, timeout=120).stdout
-        except (FileNotFoundError, subprocess.TimeoutExpired):
-            raw = open(path, "rb").read()
-            return " ".join(x.decode("latin-1", "ignore") for x in re.findall(rb"[\x20-\x7e]{6,}", raw))
-    if mode == "email":
-        with open(path, "rb") as fh:
-            msg = email.message_from_bytes(fh.read(), policy=email.policy.default)
-        parts = []
-        for part in msg.walk():
-            if part.get_content_type() in ("text/plain", "text/html"):
-                payload = part.get_payload(decode=True) or b""
-                parts.append(payload.decode(part.get_content_charset() or "utf-8", "replace"))
-        return "\n".join(parts)
-    if mode == "binary":
-        raw = open(path, "rb").read()
-        return "\n".join(x.decode("ascii", "ignore") for x in re.findall(rb"[\x20-\x7e]{6,}", raw))
-    return open(path, "rb").read().decode("utf-8", "replace")
-
-
-def email_record(path):
-    with open(path, "rb") as fh:
-        msg = email.message_from_bytes(fh.read(), policy=email.policy.default)
-    def dec(v):
-        try:
-            return str(make_header(decode_header(v))) if v else ""
-        except Exception:  # noqa: BLE001
-            return v or ""
-    auth = {}
-    joined = " ".join(msg.get_all("Authentication-Results") or [])
-    for mech in ("spf", "dkim", "dmarc"):
-        m = re.search(rf"\b{mech}\s*=\s*([a-z]+)", joined, re.I)
-        auth[mech] = m.group(1).lower() if m else "none"
-    attachments = []
-    for part in msg.walk():
-        name = part.get_filename()
-        if name:
-            payload = part.get_payload(decode=True) or b""
-            attachments.append({"name": dec(name), "size": len(payload),
-                                "sha256": hashlib.sha256(payload).hexdigest()})
-    return {"headers": {"from": dec(msg.get("From")), "to": dec(msg.get("To")),
-                        "subject": dec(msg.get("Subject")), "reply_to": dec(msg.get("Reply-To")),
-                        "return_path": dec(msg.get("Return-Path")),
-                        "message_id": dec(msg.get("Message-ID")),
-                        "received": [dec(v) for v in (msg.get_all("Received") or [])]},
-            "auth": auth, "attachments": attachments}
-
-
-def extract(text):
-    clean = BASE64_RUN.sub(" ", text)
-    return {"urls": sorted({u.rstrip(".,;") for u in URL_RE.findall(clean)}),
-            "emails": sorted(set(EMAIL_RE.findall(clean))),
-            "ips": sorted(set(IP_RE.findall(clean))),
-            "domains": sorted({d for d in DOMAIN_RE.findall(clean) if not IP_RE.match(d)}),
-            "hashes": sorted(set(HASH_RE.findall(clean))),
-            "cves": sorted(set(CVE_RE.findall(clean)))}
-
+def cvss(d):
+    av={"network":0.85,"adjacent":0.62,"local":0.55,"physical":0.2}
+    ac={"low":0.77,"high":0.44}; pr={"none":0.85,"low":0.62,"high":0.27}
+    ui={"none":0.85,"required":0.62}; cia={"high":0.56,"low":0.22,"none":0.0}
+    sc=str(d.get("scope","unchanged")).lower()=="changed"
+    exploit=8.22*av[d.get("attack_vector","network")]*ac[d.get("attack_complexity","low")]*pr[d.get("privileges_required","none")]*ui[d.get("user_interaction","none")]
+    iss=1-((1-cia[d.get("confidentiality","high")])*(1-cia[d.get("integrity","high")])*(1-cia[d.get("availability","high")]))
+    impact=(7.52*(iss-0.029)-3.25*(iss-0.02)**15) if sc else 6.42*iss
+    score=0.0 if impact<=0 else min(10.0, round(1.08*(impact+exploit),1) if sc else round(min(impact+exploit,10.0),1))
+    return {"base_score":score,"severity":"Critical" if score>=9 else "High" if score>=7 else "Medium" if score>=4 else "Low" if score>0 else "None"}
 
 def main(config=None):
+    cfg=config or CONFIG
     if "--self-test" in sys.argv:
-        missing = [k for k in ("skill",) if not CONFIG.get(k)]
-        print(json.dumps({"skill": CONFIG.get("skill", ""),
-                          "self_test": "fail" if missing else "pass",
-                          "missing_config": missing,
-                          "config_keys": sorted(CONFIG)}, indent=1))
-        sys.exit(1 if missing else 0)
-    cfg = config or CONFIG
-    ap = argparse.ArgumentParser(description=cfg.get("description", "analysis"))
-    ap.add_argument("--input", required=True)
-    ap.add_argument("--mode", default=cfg.get("mode", "auto"),
-                    choices=["auto", "text", "html", "docx", "xlsx", "pdf", "email",
-                             "binary", "json", "csv"])
+        if cfg.get("model", "severity") == "cvss":
+            r = cvss({"attack_vector":"network","attack_complexity":"low","privileges_required":"none",
+                      "user_interaction":"none","scope":"unchanged","confidentiality":"high",
+                      "integrity":"high","availability":"high"})
+            ok = r["base_score"] > 0
+        else:
+            r = severity({"asset_criticality":"high","indicator_verdict":"malicious",
+                          "techniques":["T1486"],"confidence":0.9})
+            ok = r["rating"] in ORDER
+        print(json.dumps({"skill":cfg.get("skill",""),"self_test":"pass" if ok else "fail","sample":r},indent=1))
+        sys.exit(0 if ok else 1)
+    ap=argparse.ArgumentParser(description=cfg.get("description","scoring"))
+    ap.add_argument("--model",default=cfg.get("model","severity"),choices=["severity","cvss"])
+    ap.add_argument("--input",required=True)
     ap.add_argument("--out")
-    args = ap.parse_args()
-    digest = hashlib.sha256(open(args.input, "rb").read()).hexdigest()
-    text = read(args.input, args.mode)
-    record = {"skill": cfg.get("skill", ""), "file": os.path.basename(args.input),
-              "sha256": digest, "mode": args.mode,
-              "size": os.path.getsize(args.input),
-              "indicators": extract(text), "text_sample": text[:4000]}
-    if args.mode in ("email", "auto") and args.input.lower().endswith((".eml", ".msg")):
-        record["email"] = email_record(args.input)
-    out = json.dumps(record, indent=1)
-    if args.out:
-        open(args.out, "w", encoding="utf-8").write(out)
-        print(json.dumps({"written": args.out}, indent=1))
-    else:
-        print(out)
-
+    args=ap.parse_args()
+    data=json.load(open(args.input))
+    result=severity(data) if args.model=="severity" else cvss(data)
+    result.update({"skill":cfg.get("skill",""),"model":args.model,
+                   "calculated_at":datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    text=json.dumps(result,indent=1)
+    if args.out: open(args.out,"w").write(text); print(json.dumps({"written":args.out},indent=1))
+    else: print(text)
 
 if __name__ == "__main__":
     main()

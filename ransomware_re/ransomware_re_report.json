@@ -1,7 +1,7 @@
 {
   "sample": "--help",
-  "sha256": "ab606ef166aae8859c3a97ef6d74a1576db1436ee5219a6ba232a80f29c5492f",
-  "report_date": "2026-11-30T22:20:55.917858",
+  "sha256": "a294a160893abba18d28c70477556fd5f47c92e116fdcf01b4ab1f1990c35b53",
+  "report_date": "2026-12-01T02:35:43.582763",
   "crypto_algorithms": [],
   "ransomware_indicators": {},
   "findings": []

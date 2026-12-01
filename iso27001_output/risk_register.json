@@ -19,7 +19,7 @@
     ],
     "owner": "CTO",
     "status": "Open",
-    "due_date": "2026-12-30"
+    "due_date": "2026-12-31"
   },
   {
     "risk_id": "RISK-002",
@@ -40,7 +40,7 @@
     ],
     "owner": "IT Manager",
     "status": "Open",
-    "due_date": "2026-12-14"
+    "due_date": "2026-12-15"
   },
   {
     "risk_id": "RISK-003",
@@ -62,7 +62,7 @@
     ],
     "owner": "Cloud Architect",
     "status": "Open",
-    "due_date": "2026-12-21"
+    "due_date": "2026-12-22"
   },
   {
     "risk_id": "RISK-004",
@@ -83,7 +83,7 @@
     ],
     "owner": "Facilities Manager",
     "status": "Open",
-    "due_date": "2027-01-14"
+    "due_date": "2027-01-15"
   },
   {
     "risk_id": "RISK-005",
@@ -102,6 +102,6 @@
     ],
     "owner": "HR Director",
     "status": "Open",
-    "due_date": "2027-01-29"
+    "due_date": "2027-01-30"
   }
 ]
