@@ -158,7 +158,7 @@ SENSITIVE_PATTERNS = [
 
 ```json
 {
-  "url": "https://api.example.com/graphql",
+  "url": "https://$TARGET_HOST/graphql",
   "introspection_enabled": true,
   "types_count": 45,
   "queries": ["users", "orders", "admin_dashboard"],

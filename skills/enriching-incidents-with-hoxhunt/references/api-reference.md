@@ -1,16 +1,21 @@
-# API Reference - Enriching Incidents with Hoxhunt
+# API Reference - Enriching Incidents With Hoxhunt
 
-## Vendor variants
+## Commands
 
-### Hoxhunt - Enrich Incident
-
-Pack: Hoxhunt
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# Hoxhunt: get incident details
+curl -sS "https://api.hoxhunt.com/v1/incidents/<id>" \
+  -H "Authorization: Bearer $HOXHUNT_TOKEN" | jq '{subject, sender, verdict}'
+
+# List open incidents
+curl -sS "https://api.hoxhunt.com/v1/incidents?status=open" \
+  -H "Authorization: Bearer $HOXHUNT_TOKEN"
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

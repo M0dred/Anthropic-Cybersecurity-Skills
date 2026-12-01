@@ -1,20 +1,21 @@
-# API Reference - Responding To Privilege Threats with Cyberark
+# API Reference - Responding To Privilege Threats With Cyberark
 
-## Vendor variants
+## Commands
 
-### CyberArk Deactivate EPM SOC Response
-
-Pack: CyberArk Endpoint Privilege Manager
-
-### CyberArk EPM SOC Response
-
-Pack: CyberArk Endpoint Privilege Manager
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# CyberArk EPM: get agent status
+curl -sS "https://<epm>/api/agents?filter=computerName:WEB-01" \
+  -H "Authorization: Bearer $EPM_TOKEN" | jq '.agents[] | {id, name, status}'
+
+# List policy violations
+curl -sS "https://<epm>/api/policyviolations?severity=high" \
+  -H "Authorization: Bearer $EPM_TOKEN"
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

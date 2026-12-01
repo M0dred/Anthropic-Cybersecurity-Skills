@@ -1,20 +1,21 @@
-# API Reference - Enriching Incidents with Cofense
+# API Reference - Enriching Incidents With Cofense
 
-## Vendor variants
+## Commands
 
-### Message Quarantine - Cofense Vision
-
-Pack: Cofense Vision
-
-### Send Indicators - Cofense Triage v3
-
-Pack: Cofense Triage
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# Cofense Triage: search reports
+curl -sS "https://<cofense>/api/v1/reports?query=evil.example" \
+  -H "Authorization: Bearer $COFENSE_TOKEN" | jq '.reports[] | {id, subject, status}'
+
+# Get report details
+curl -sS "https://<cofense>/api/v1/reports/<id>" \
+  -H "Authorization: Bearer $COFENSE_TOKEN"
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

@@ -1,16 +1,17 @@
-# API Reference - Enriching Incidents with Databee
+# API Reference - Enriching Incidents With Databee
 
-## Vendor variants
+## Commands
 
-### DataBee Enrichment
-
-Pack: DataBee
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# DataBee: search for entity context
+curl -sS "https://api.databee.io/v1/entities/search?q=evil.example" \
+  -H "Authorization: Bearer $DATABEE_TOKEN" | jq '.results[] | {type, value, confidence}'
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

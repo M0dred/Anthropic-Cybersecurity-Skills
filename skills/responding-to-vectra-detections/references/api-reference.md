@@ -1,28 +1,22 @@
 # API Reference - Responding To Vectra Detections
 
-## Vendor variants
+## Commands
 
-### Dispatch Incident - Vectra Detect
-
-Pack: Vectra AI
-
-### Dispatch Incident - Vectra XDR
-
-Pack: Vectra XDR
-
-### Process Incident - Vectra Detect
-
-Pack: Vectra AI
-
-### Process Incident - Vectra XDR
-
-Pack: Vectra XDR
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# Vectra AI: list active detections
+curl -sS "https://<vectra>/api/v2/detections?state=active&detection_type=command_control" \
+  -H "Authorization: Token $VECTRA_TOKEN" | jq '.results[] | {id, title, severity, src_ip}'
+
+# Mark detection as resolved
+curl -sS -X PATCH "https://<vectra>/api/v2/detections/<id>/notes" \
+  -H "Authorization: Token $VECTRA_TOKEN" -H "Content-Type: application/json" \
+  -d '{"note":"INC-1234: confirmed C2, host isolated"}'
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

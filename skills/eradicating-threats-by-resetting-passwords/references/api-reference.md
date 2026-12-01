@@ -1,23 +1,19 @@
-# API Reference - Eradicating Threats by Resetting Passwords
+# API Reference - Eradicating Threats By Resetting Passwords
+
+## Commands
+
+The commands below are the platform-native equivalents for this procedure.
+
+The commands below are the platform-native equivalents for this procedure.
+
+```powershell
+# Active Directory: force a password reset at next logon
+Set-ADAccountPassword -Identity jdoe -Reset -NewPassword (Read-Host -AsSecureString)
+Set-ADUser -Identity jdoe -ChangePasswordAtLogon $true
+```
 
 ## Script
 
 ```bash
 python3 scripts/agent.py --help
 ```
-
-## Platform commands
-
-```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
-```
-
-## Verification
-
-| Check | Command |
-|---|---|
-| Object state | read the platform's own object state |
-| Independent test | run the check from a second vantage point |
-| Rollback | execute the recorded rollback on a canary |

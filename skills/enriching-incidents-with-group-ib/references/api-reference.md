@@ -1,20 +1,21 @@
-# API Reference - Enriching Incidents with Group Ib
+# API Reference - Enriching Incidents With Group Ib
 
-## Vendor variants
+## Commands
 
-### Group-IB Digital Risk Protection - Violation Incident Postprocessing
-
-Pack: Group-IB Digital Risk Protection
-
-### Incident Postprocessing - Group-IB Threat Intelligence & Attribution
-
-Pack: Group-IB Threat Intelligence
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# Group-IB: search indicators
+curl -sS "https://api.group-ib.com/v1/indicators?query=evil.example" \
+  -H "Authorization: Bearer $GROUPIB_TOKEN" | jq '.indicators[] | {type, value, confidence}'
+
+# Get threat actor profile
+curl -sS "https://api.group-ib.com/v1/actors/<actor_id>" \
+  -H "Authorization: Bearer $GROUPIB_TOKEN"
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

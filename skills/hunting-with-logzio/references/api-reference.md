@@ -1,20 +1,18 @@
-# API Reference - Hunting with Logzio
+# API Reference - Hunting With Logzio
 
-## Vendor variants
+## Commands
 
-### Logz.Io Handle Alert
-
-Pack: Logz.io
-
-### Logz.io Indicator Hunting
-
-Pack: Logz.io
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# Logz.io: search for IOC
+curl -sS -X POST "https://api.logz.io/v1/search" \
+  -H "X-API-TOKEN: $LOGZIO_TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"evil.example","timeRange":{"from":"now-24h","to":"now"}}' | jq '.results[] | {timestamp, message}'
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

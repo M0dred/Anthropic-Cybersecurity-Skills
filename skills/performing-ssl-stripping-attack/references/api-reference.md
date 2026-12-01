@@ -56,5 +56,5 @@ Full assessment pipeline for a list of target domains.
 ## Usage
 
 ```bash
-python agent.py example.com banking.example.com api.example.com
+python agent.py victim.example banking.internal.corp api.target.internal
 ```

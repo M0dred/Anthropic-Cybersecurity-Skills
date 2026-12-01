@@ -1,23 +1,20 @@
-# API Reference - Containing Incident by Clearing User Sessions
+# API Reference - Containing Incident By Clearing User Sessions
+
+## Commands
+
+The commands below are the platform-native equivalents for this procedure.
+
+The commands below are the platform-native equivalents for this procedure.
+
+```bash
+# Microsoft Entra ID: revoke all refresh tokens
+az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
+# Okta: clear all sessions
+curl -X DELETE "https://<org>.okta.com/api/v1/users/<id>/sessions" -H "Authorization: SSWS $OKTA_TOKEN"
+```
 
 ## Script
 
 ```bash
 python3 scripts/agent.py --help
 ```
-
-## Platform commands
-
-```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
-```
-
-## Verification
-
-| Check | Command |
-|---|---|
-| Object state | read the platform's own object state |
-| Independent test | run the check from a second vantage point |
-| Rollback | execute the recorded rollback on a canary |

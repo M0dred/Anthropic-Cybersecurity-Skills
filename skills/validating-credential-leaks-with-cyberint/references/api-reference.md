@@ -1,20 +1,22 @@
-# API Reference - Validating Credential Leaks with Cyberint
+# API Reference - Validating Credential Leaks With Cyberint
 
-## Vendor variants
+## Commands
 
-### Check Point - Credential Leak Validation and Response
-
-Pack: Cyberint
-
-### Check Point - IOC Enrichment and Triage
-
-Pack: Cyberint
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# Cyberint: search for leaked credentials
+curl -sS -X POST "https://api.cyberint.io/v1/credentials/search" \
+  -H "Authorization: Bearer $CYBERINT_TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"user@example.com","source":"all"}' | jq '.results[] | {email, source, date}'
+
+# Validate a leak
+curl -sS "https://api.cyberint.io/v1/credentials/validate/<leak_id>" \
+  -H "Authorization: Bearer $CYBERINT_TOKEN"
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

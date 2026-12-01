@@ -1,23 +1,20 @@
 # API Reference - Extracting Indicators From Word Documents
 
+## Commands
+
+The commands below are the platform-native equivalents for this procedure.
+
+The commands below are the platform-native equivalents for this procedure.
+
+```python
+import zipfile, re
+with zipfile.ZipFile("sample.docx") as z:
+    xml = z.read("word/document.xml").decode("utf-8", "replace")
+print(re.findall(r"https?://[^<\s]+", xml))
+```
+
 ## Script
 
 ```bash
 python3 scripts/agent.py --help
 ```
-
-## Platform commands
-
-```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
-```
-
-## Verification
-
-| Check | Command |
-|---|---|
-| Object state | read the platform's own object state |
-| Independent test | run the check from a second vantage point |
-| Rollback | execute the recorded rollback on a canary |

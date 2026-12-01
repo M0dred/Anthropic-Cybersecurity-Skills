@@ -1,23 +1,19 @@
-# API Reference - Investigating PsExec LOLBIN Execution
+# API Reference - Investigating Psexec Lolbin Execution
+
+## Commands
+
+The commands below are the platform-native equivalents for this procedure.
+
+The commands below are the platform-native equivalents for this procedure.
+
+```spl
+index=windows (EventCode=7045 OR EventCode=4624)
+| search ServiceName="PSEXESVC" OR ProcessName="psexesvc.exe"
+| stats count by host, user, ServiceName
+```
 
 ## Script
 
 ```bash
 python3 scripts/agent.py --help
 ```
-
-## Platform commands
-
-```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
-```
-
-## Verification
-
-| Check | Command |
-|---|---|
-| Object state | read the platform's own object state |
-| Independent test | run the check from a second vantage point |
-| Rollback | execute the recorded rollback on a canary |

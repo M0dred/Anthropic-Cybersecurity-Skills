@@ -1,20 +1,21 @@
-# API Reference - Enriching Assets with Riskiq
+# API Reference - Enriching Assets With Riskiq
 
-## Vendor variants
+## Commands
 
-### RiskIQAsset Basic Information Enrichment - RiskIQ Digital Footprint
-
-Pack: RiskIQ Digital Footprint
-
-### RiskIQAsset Enrichment - RiskIQ Digital Footprint
-
-Pack: RiskIQ Digital Footprint
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# RiskIQ PassiveTotal: passive DNS lookup
+curl -sS "https://api.passivetotal.org/v2/dns/passive?query=evil.example" \
+  -u "$RISKIQ_USER:$RISKIQ_KEY" | jq '.results[] | {value, firstSeen, lastSeen}'
+
+# WHOIS lookup
+curl -sS "https://api.passivetotal.org/v2/whois/search?query=evil.example" \
+  -u "$RISKIQ_USER:$RISKIQ_KEY"
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

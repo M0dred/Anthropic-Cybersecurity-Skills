@@ -1,16 +1,20 @@
-# API Reference - Responding To Root Usage with Gem
+# API Reference - Responding To Root Usage With Gem
 
-## Vendor variants
+## Commands
 
-### Gem Handle Alert for Root Usage
-
-Pack: Gem
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# Identify root-usage processes
+ps -eo pid,ppid,user,comm,args --sort=-%cpu | head -20
+
+# Check recent root logins
+last -i | head -20
+sudo grep "COMMAND" /var/log/sudo.log | tail -50
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

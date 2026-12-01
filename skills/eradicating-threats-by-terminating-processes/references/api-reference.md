@@ -1,23 +1,20 @@
-# API Reference - Eradicating Threats by Terminating Processes
+# API Reference - Eradicating Threats By Terminating Processes
+
+## Commands
+
+The commands below are the platform-native equivalents for this procedure.
+
+The commands below are the platform-native equivalents for this procedure.
+
+```powershell
+# Terminate a process tree and verify no respawn
+Stop-Process -Id 4242 -Force
+Get-CimInstance Win32_Process -Filter "ParentProcessId=4242" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+Get-Process -Id 4242 -ErrorAction SilentlyContinue
+```
 
 ## Script
 
 ```bash
 python3 scripts/agent.py --help
 ```
-
-## Platform commands
-
-```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
-```
-
-## Verification
-
-| Check | Command |
-|---|---|
-| Object state | read the platform's own object state |
-| Independent test | run the check from a second vantage point |
-| Rollback | execute the recorded rollback on a canary |

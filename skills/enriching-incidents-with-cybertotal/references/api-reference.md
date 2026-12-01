@@ -1,16 +1,21 @@
-# API Reference - Enriching Incidents with Cybertotal
+# API Reference - Enriching Incidents With Cybertotal
 
-## Vendor variants
+## Commands
 
-### CyberTotal Auto Enrichment - CyCraft
-
-Pack: CyberTotal
-
-
-## Platform commands
+The commands below are the platform-native equivalents for this procedure.
 
 ```bash
-# Generic REST call with a bearer token
-curl -sS -X GET "https://api.example.com/v1/resource" \
-  -H "Authorization: Bearer $API_TOKEN" -H "Accept: application/json"
+# CyberTotal: enrich an IP
+curl -sS "https://api.cybertotal.com/v1/ip/203.0.113.10" \
+  -H "Authorization: Bearer $CYBERTOTAL_TOKEN" | jq '{reputation, asn, country, threats}'
+
+# Enrich a domain
+curl -sS "https://api.cybertotal.com/v1/domain/evil.example" \
+  -H "Authorization: Bearer $CYBERTOTAL_TOKEN"
+```
+
+## Script
+
+```bash
+python3 scripts/agent.py --help
 ```

@@ -88,7 +88,7 @@ Content-Type: application/json
 
 {
   "scan_type": "api_discovery",
-  "target_url": "https://api.example.com",
-  "openapi_spec": "https://api.example.com/openapi.json"
+  "target_url": "https://$TARGET_HOST",
+  "openapi_spec": "https://$TARGET_HOST/openapi.json"
 }
 ```
