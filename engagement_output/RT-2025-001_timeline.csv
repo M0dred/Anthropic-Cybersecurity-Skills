@@ -1,9 +1,0 @@
-Timestamp,Phase,Tactic,Technique ID,Technique Name,Description,Target,Tool,Outcome,Detected,Detection Time,Detection Source,Operator
-2025-01-16T09:00:00,reconnaissance,TA0043,T1593,Search Open Websites/Domains,Subdomain enumeration using Amass,example.com,Amass,success,False,,,operator1
-2025-01-20T14:30:00,initial_access,TA0001,T1566.001,Spearphishing Attachment,Sent phishing email with macro-enabled document to HR team,mail.example.com,GoPhish,success,True,2025-01-20T15:45:00,Proofpoint Email Gateway,operator1
-2025-01-22T10:00:00,execution,TA0002,T1059.001,PowerShell,Executed PowerShell stager on workstation WS-042,WS-042.example.com,Havoc C2,success,False,,,operator2
-2025-01-23T08:15:00,credential_access,TA0006,T1003.001,LSASS Memory,Dumped LSASS process memory using SafetyKatz,WS-042.example.com,SafetyKatz,success,True,2025-01-23T08:20:00,CrowdStrike Falcon,operator2
-2025-01-24T11:00:00,credential_access,TA0006,T1558.003,Kerberoasting,Kerberoasted 15 service accounts using Rubeus,DC01.example.com,Rubeus,success,False,,,operator1
-2025-01-25T14:00:00,lateral_movement,TA0008,T1021.002,SMB/Windows Admin Shares,Lateral movement to file server via PsExec,FS01.example.com,Impacket PsExec,success,False,,,operator2
-2025-01-28T09:30:00,credential_access,TA0006,T1003.006,DCSync,DCSync to extract all domain password hashes,DC01.example.com,Impacket secretsdump,success,True,2025-01-28T10:15:00,Microsoft Defender for Identity,operator1
-2025-01-30T16:00:00,exfiltration,TA0010,T1041,Exfiltration Over C2 Channel,Exfiltrated 50MB of staged PII data over C2 HTTPS,FS01.example.com,Havoc C2,success,False,,,operator2

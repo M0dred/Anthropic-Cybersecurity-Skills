@@ -1,9 +1,0 @@
-Call ID,Timestamp,Target,Department,Role,Pretext,Duration(s),Answered,Cred Disclosed,Info Disclosed,Verified,Reported,Score
-V001,2025-02-01T09:00:00,Alice Johnson,Finance,Accountant,IT Helpdesk - VPN Update,180,True,True,True,False,False,5
-V002,2025-02-01T09:30:00,Bob Smith,IT,Sysadmin,Vendor Support Call,45,True,False,False,True,True,1
-V003,2025-02-01T10:00:00,Carol Davis,HR,HR Manager,Benefits Verification,120,True,False,True,False,False,3
-V004,2025-02-01T10:30:00,Dan Wilson,Finance,Controller,Wire Transfer Request,60,True,False,False,True,True,1
-V005,2025-02-01T11:00:00,Eve Brown,Marketing,Manager,IT Helpdesk - Password Reset,150,True,True,True,False,False,4
-V006,2025-02-01T11:30:00,Frank Lee,Engineering,Developer,IT Helpdesk - VPN Update,30,True,False,False,True,False,2
-V007,2025-02-01T13:00:00,Grace Kim,Reception,Front Desk,Delivery Confirmation,90,True,False,True,False,False,3
-V008,2025-02-01T13:30:00,Henry Chen,IT,Help Desk,New Employee Onboarding,20,True,False,False,True,True,1
