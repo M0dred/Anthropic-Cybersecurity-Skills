@@ -45,7 +45,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Analyze DNS traffic for indicators of DNS tunneling using entropy analysis and
 statistical methods on query name characteristics.

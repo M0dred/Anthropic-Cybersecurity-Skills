@@ -49,7 +49,7 @@ mitre_attack:
 - Python 3.8+ with `boto3`, `requests`, `pyyaml` dependencies
 - Appropriate authorization to collect compliance evidence
 
-## Instructions
+## Workflow
 
 ### 1. Understand the Trust Services Criteria
 

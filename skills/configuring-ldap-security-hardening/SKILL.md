@@ -51,7 +51,7 @@ mitre_f3:
 ---
 # Configuring LDAP Security Hardening
 
-## Overview
+## Workflow
 Harden LDAP directory services against common attacks including credential harvesting, LDAP injection, anonymous binding, and channel binding bypass. Covers LDAPS enforcement, channel binding, LDAP signing, access control lists, and monitoring for LDAP-based attacks.
 
 

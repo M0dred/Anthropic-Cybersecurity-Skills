@@ -46,7 +46,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 1. Install dependencies: `pip install requests pyyaml sigma-cli`
 2. Connect to the Splunk REST API and define correlation searches that chain multiple event types across hosts.

@@ -56,7 +56,7 @@ mitre_f3:
 ---
 # Implementing Identity Governance with SailPoint
 
-## Overview
+## Workflow
 Deploy SailPoint IdentityNow or IdentityIQ for identity governance and administration. Covers identity lifecycle management, access request workflows, certification campaigns, role mining, SOD policy enforcement, and compliance reporting for enterprise IAM.
 
 

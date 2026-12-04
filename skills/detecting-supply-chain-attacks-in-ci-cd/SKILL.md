@@ -50,7 +50,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Scan CI/CD workflow files for supply chain risks by parsing GitHub Actions YAML,
 checking for unpinned dependencies, script injection vectors, and secrets exposure.

@@ -45,7 +45,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Generate CA certificates, issue service certificates, and configure mutual TLS
 verification for service-to-service authentication.

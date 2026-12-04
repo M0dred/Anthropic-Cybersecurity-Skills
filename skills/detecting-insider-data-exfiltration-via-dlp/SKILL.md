@@ -45,7 +45,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Analyze endpoint activity logs, cloud storage access, and email DLP events to detect
 data exfiltration patterns using behavioral baselines and statistical anomaly detection.

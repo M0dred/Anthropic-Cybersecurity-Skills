@@ -115,7 +115,7 @@ Server Hello:
 Shared Secret = KDF(X25519_shared || MLKEM768_shared)
 ```
 
-## Instructions
+## Workflow
 
 ### Phase 1: Cryptographic Inventory Scanning
 

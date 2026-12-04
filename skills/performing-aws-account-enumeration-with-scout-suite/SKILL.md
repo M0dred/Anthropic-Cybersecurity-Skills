@@ -31,7 +31,7 @@ mitre_attack:
 
 # Performing AWS Account Enumeration with ScoutSuite
 
-## Overview
+## Workflow
 
 ScoutSuite is an open-source multi-cloud security auditing tool developed by NCC Group that enables comprehensive security posture assessment of AWS environments. It queries AWS APIs to gather configuration data across all services, stores results locally, and generates interactive HTML reports highlighting high-risk areas. ScoutSuite is agentless and works by analyzing how cloud resources are configured, accessed, and monitored.
 

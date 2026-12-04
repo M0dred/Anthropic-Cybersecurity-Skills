@@ -89,7 +89,7 @@ Per Trimarc Security research, effective honeytokens must appear legitimate:
 - **Avoid detection tells**: Attackers check creation date vs. last logon vs.
   password change date for consistency
 
-## Instructions
+## Workflow
 
 ### Step 1: Deploy Fake Privileged Admin Account
 

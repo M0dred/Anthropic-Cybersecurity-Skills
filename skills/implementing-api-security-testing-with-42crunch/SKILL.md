@@ -31,7 +31,7 @@ mitre_attack:
 
 # Implementing API Security Testing with 42Crunch
 
-## Overview
+## Workflow
 
 42Crunch is an API security platform that combines Shift-Left security testing with Shield-Right runtime protection. It provides API Audit for static security analysis of OpenAPI definitions, API Conformance Scan for dynamic vulnerability detection, and API Protect for real-time threat prevention. The platform integrates into CI/CD pipelines and IDEs to identify OWASP API Security Top 10 vulnerabilities before and after deployment.
 

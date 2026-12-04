@@ -39,7 +39,7 @@ mitre_attack:
 
 # Building Detection Rules with Splunk SPL
 
-## Overview
+## Workflow
 
 Splunk Search Processing Language (SPL) is the primary query language used in Splunk Enterprise Security for building correlation searches that detect suspicious events and patterns. A well-crafted detection rule aggregates, correlates, and enriches security events to generate actionable notable events for SOC analysts. Enterprise SIEMs on average cover only 21% of MITRE ATT&CK techniques, making skilled SPL rule writing essential for closing detection gaps.
 

@@ -29,7 +29,7 @@ mitre_attack:
 ---
 # Performing Privileged Account Discovery
 
-## Overview
+## Workflow
 Discover and inventory all privileged accounts across enterprise infrastructure including domain admins, local admins, service accounts, database admins, cloud IAM roles, and application admin accounts. Covers automated scanning, risk classification, and onboarding to PAM.
 
 

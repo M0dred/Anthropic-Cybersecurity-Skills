@@ -34,7 +34,7 @@ mitre_attack:
 
 # Scanning Container Images with Grype
 
-## Overview
+## Workflow
 
 Grype is an open-source vulnerability scanner from Anchore that inspects container images, filesystems, and SBOMs for known CVEs. It leverages Syft-generated SBOMs to match packages against multiple vulnerability databases including NVD, GitHub Advisories, and OS-specific feeds.
 

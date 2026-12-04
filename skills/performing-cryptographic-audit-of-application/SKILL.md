@@ -48,7 +48,7 @@ mitre_f3:
 ---
 # Performing Cryptographic Audit of Application
 
-## Overview
+## Workflow
 
 A cryptographic audit systematically reviews an application's use of cryptographic primitives, protocols, and key management to identify vulnerabilities such as weak algorithms, insecure modes, hardcoded keys, insufficient entropy, and protocol misconfigurations. This skill covers building an automated crypto audit tool that scans Python and configuration files for common cryptographic weaknesses.
 

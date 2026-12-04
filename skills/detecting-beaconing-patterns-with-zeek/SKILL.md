@@ -46,7 +46,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Load Zeek conn.log data using ZAT (Zeek Analysis Tools), group connections by
 source/destination pairs, and compute timing statistics to identify beaconing.

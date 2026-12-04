@@ -35,7 +35,7 @@ mitre_attack:
 
 # Hardening Docker Daemon Configuration
 
-## Overview
+## Workflow
 
 The Docker daemon (`dockerd`) runs with root privileges and controls all container operations. Hardening its configuration through `/etc/docker/daemon.json`, TLS certificates, user namespace remapping, and network restrictions is essential to prevent privilege escalation, lateral movement, and container breakout attacks.
 

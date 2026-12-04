@@ -26,7 +26,7 @@ mitre_attack:
 ---
 # Implementing RSA Key Pair Management
 
-## Overview
+## Workflow
 
 RSA (Rivest-Shamir-Adleman) is the most widely deployed asymmetric cryptographic algorithm, used for digital signatures, key exchange, and encryption. This skill covers generating, storing, rotating, and managing RSA key pairs following NIST SP 800-57 key management guidelines, including key serialization formats (PEM, DER, PKCS#8), passphrase protection, and key strength validation.
 

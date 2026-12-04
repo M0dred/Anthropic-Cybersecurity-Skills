@@ -80,7 +80,7 @@ mitre_f3:
 - Python 3.8+ with required dependencies installed
 - DNS and proxy infrastructure for traffic routing
 
-## Instructions
+## Workflow
 
 ### Phase 1: URL Categorization and Risk Classification
 

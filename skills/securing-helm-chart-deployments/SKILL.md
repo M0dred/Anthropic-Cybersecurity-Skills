@@ -35,7 +35,7 @@ mitre_attack:
 
 # Securing Helm Chart Deployments
 
-## Overview
+## Workflow
 
 Helm is the Kubernetes package manager. Securing Helm deployments requires validating chart provenance, scanning templates for security misconfigurations, enforcing pod security contexts, managing secrets securely, and controlling RBAC for Helm operations.
 

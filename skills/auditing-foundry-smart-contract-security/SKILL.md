@@ -30,7 +30,7 @@ mitre_attack:
 
 # Auditing Foundry Smart Contract Security
 
-## Overview
+## Workflow
 
 Deployed smart contracts are **immutable** and custody **real funds**, so a bug
 shipped to mainnet cannot be patched — it can only be exploited. Most catastrophic

@@ -37,7 +37,7 @@ mitre_attack:
 
 # Scanning Kubernetes Manifests with Kubesec
 
-## Overview
+## Workflow
 
 Kubesec is an open-source security risk analysis tool developed by ControlPlane that inspects Kubernetes resource manifests for common exploitable risks such as privilege escalation, writable host mounts, and excessive capabilities. It assigns a numerical security score to each resource and provides actionable recommendations for hardening. Kubesec can be used as a CLI binary, Docker container, kubectl plugin, admission webhook, or REST API endpoint.
 

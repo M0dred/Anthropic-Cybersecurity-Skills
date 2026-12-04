@@ -31,7 +31,7 @@ mitre_attack:
 
 # Implementing SIEM Use Case Tuning
 
-## Overview
+## Workflow
 
 SIEM use case tuning reduces alert fatigue by systematically analyzing detection rules for false positive rates, adjusting thresholds based on environmental baselines, creating context-aware whitelists, and measuring detection efficacy through precision/recall metrics. This skill covers tuning workflows for Splunk correlation searches and Elastic detection rules, including statistical baselining, exclusion list management, and alert-to-incident conversion tracking.
 

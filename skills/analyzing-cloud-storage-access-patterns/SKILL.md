@@ -54,7 +54,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 1. Install dependencies: `pip install boto3 requests`
 2. Query CloudTrail for S3 Data Events using AWS CLI or boto3.

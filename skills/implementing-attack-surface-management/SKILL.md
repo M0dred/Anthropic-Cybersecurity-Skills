@@ -48,7 +48,7 @@ mitre_attack:
 - Appropriate authorization for all external scanning activities
 - Target domains and IP ranges with written scope documentation
 
-## Instructions
+## Workflow
 
 ### Phase 1: Subdomain Enumeration with Multiple Sources
 

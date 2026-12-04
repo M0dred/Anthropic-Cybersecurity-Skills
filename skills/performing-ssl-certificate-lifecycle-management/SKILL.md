@@ -27,7 +27,7 @@ mitre_attack:
 ---
 # Performing SSL Certificate Lifecycle Management
 
-## Overview
+## Workflow
 
 SSL/TLS certificate lifecycle management encompasses the full process of requesting, issuing, deploying, monitoring, renewing, and revoking X.509 certificates. Poor certificate management is a leading cause of outages and security incidents. This skill covers automating the entire certificate lifecycle using Python and ACME protocol tools.
 

@@ -67,7 +67,7 @@ mitre_f3:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Analyze authentication logs to detect credential stuffing by identifying patterns
 of distributed login failures, high IP diversity, and suspicious ASN distribution.

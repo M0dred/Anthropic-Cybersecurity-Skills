@@ -25,7 +25,7 @@ mitre_attack:
 ---
 # Implementing Zero-Knowledge Proof for Authentication
 
-## Overview
+## Workflow
 
 Zero-Knowledge Proofs (ZKPs) allow a prover to demonstrate knowledge of a secret (such as a password or private key) without revealing the secret itself. This skill implements the Schnorr identification protocol and a simplified ZKPP (Zero-Knowledge Password Proof) using the discrete logarithm problem, enabling authentication where the server never learns the user's password.
 

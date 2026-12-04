@@ -41,7 +41,7 @@ mitre_attack:
 
 # Implementing AWS Macie for Data Classification
 
-## Overview
+## Workflow
 
 Amazon Macie is a fully managed data security and privacy service that uses machine learning and pattern matching to discover and protect sensitive data in Amazon S3. Macie automatically evaluates your S3 bucket inventory on a daily basis and identifies objects containing PII, financial information, credentials, and other sensitive data types. It provides two discovery approaches: automated sensitive data discovery for broad visibility and targeted discovery jobs for deep analysis.
 

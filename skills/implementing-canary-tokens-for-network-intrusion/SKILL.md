@@ -81,7 +81,7 @@ attackers by their behavior (accessing bait resources) rather than matching know
                     [SOC Analyst]           [On-Call Page]           [Correlation Rule]
 ```
 
-## Instructions
+## Workflow
 
 ### Step 1: Generate DNS Canary Tokens
 

@@ -33,7 +33,7 @@ mitre_attack:
 ---
 # Configuring HSM for Key Storage
 
-## Overview
+## Workflow
 
 Hardware Security Modules (HSMs) are tamper-resistant physical devices that safeguard cryptographic keys and perform cryptographic operations in a hardened environment. Keys stored in an HSM never leave the device boundary, providing the highest level of key protection. This skill covers configuring HSMs using the PKCS#11 standard interface, including key generation, signing, encryption, and key management using both physical HSMs and SoftHSM2 for development.
 

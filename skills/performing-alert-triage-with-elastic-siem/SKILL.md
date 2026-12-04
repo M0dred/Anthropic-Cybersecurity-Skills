@@ -37,7 +37,7 @@ mitre_attack:
 
 # Performing Alert Triage with Elastic SIEM
 
-## Overview
+## Workflow
 
 Alert triage in Elastic Security is the systematic process of reviewing, classifying, and prioritizing security alerts to determine which represent genuine threats. Elastic's AI-driven Attack Discovery feature can triage hundreds of alerts down to discrete attack chains, but skilled analyst triage remains essential. A structured triage workflow typically takes 5-10 minutes per alert cluster using Elastic's built-in tools.
 

@@ -30,7 +30,7 @@ mitre_attack:
 
 # Implementing GCP Organization Policy Constraints
 
-## Overview
+## Workflow
 
 The GCP Organization Policy Service provides centralized and programmatic control over cloud resources. Organization policies configure constraints that restrict one or more Google Cloud services, enforced at organization, folder, or project levels. They improve security by blocking external IPs, requiring encryption, and minimizing unauthorized access. Changes can take up to 15 minutes to propagate.
 

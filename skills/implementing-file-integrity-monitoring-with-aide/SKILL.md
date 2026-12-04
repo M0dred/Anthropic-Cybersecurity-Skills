@@ -30,7 +30,7 @@ mitre_attack:
 
 # Implementing File Integrity Monitoring with AIDE
 
-## Overview
+## Workflow
 
 AIDE (Advanced Intrusion Detection Environment) is a host-based intrusion detection system that monitors file and directory integrity using cryptographic checksums. This skill covers generating AIDE configuration files, initializing baseline databases, running integrity checks, parsing change reports, and setting up automated cron-based monitoring with alerting.
 

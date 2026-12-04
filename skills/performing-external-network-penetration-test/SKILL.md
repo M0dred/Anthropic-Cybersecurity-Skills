@@ -33,7 +33,7 @@ mitre_attack:
 
 # Performing External Network Penetration Test
 
-## Overview
+## Workflow
 
 An external network penetration test simulates a real-world attacker targeting an organization's internet-facing assets such as firewalls, web servers, mail servers, DNS servers, VPN gateways, and cloud endpoints. The objective is to identify exploitable vulnerabilities before malicious actors do, following frameworks like PTES (Penetration Testing Execution Standard), OSSTMM, and NIST SP 800-115.
 

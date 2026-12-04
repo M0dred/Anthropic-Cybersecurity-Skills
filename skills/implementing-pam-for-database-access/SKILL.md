@@ -57,7 +57,7 @@ mitre_f3:
 ---
 # Implementing PAM for Database Access
 
-## Overview
+## Workflow
 Deploy privileged access management for database systems including Oracle, SQL Server, PostgreSQL, and MySQL. Covers session proxy configuration, credential vaulting, query auditing, dynamic credential generation, and least-privilege database roles.
 
 

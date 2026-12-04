@@ -44,7 +44,7 @@ mitre_attack:
 ---
 # Analyzing Threat Actor TTPs with MITRE Navigator
 
-## Overview
+## Workflow
 
 The MITRE ATT&CK Navigator is a web application for annotating and visualizing ATT&CK matrices.
 Combined with the attackcti Python library (which queries ATT&CK STIX data via TAXII), analysts

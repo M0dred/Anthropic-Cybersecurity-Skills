@@ -40,7 +40,7 @@ mitre_attack:
 
 # Detecting Azure Storage Account Misconfigurations
 
-## Overview
+## Workflow
 
 Azure Storage accounts are a frequent target for attackers due to misconfigured public access, long-lived SAS tokens, missing encryption, and outdated TLS versions. This skill uses the azure-mgmt-storage Python SDK with StorageManagementClient to enumerate all storage accounts in a subscription, inspect their security properties, list blob containers for public access settings, and generate a risk-scored audit report identifying critical misconfigurations.
 

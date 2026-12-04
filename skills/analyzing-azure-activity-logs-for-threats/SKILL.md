@@ -45,7 +45,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Use azure-monitor-query to execute KQL queries against Azure Log Analytics workspaces,
 detecting suspicious admin operations and sign-in anomalies.

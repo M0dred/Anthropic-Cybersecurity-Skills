@@ -52,7 +52,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 1. Install dependencies: `pip install pymisp`
 2. Configure MISP URL and API key.

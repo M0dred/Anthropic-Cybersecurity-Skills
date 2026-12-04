@@ -42,7 +42,7 @@ mitre_attack:
 
 **Do not use** for general cloud security assessment - use the matching skill.
 
-## Overview
+## Workflow
 
 AWS Detective automatically collects and analyzes log data from AWS CloudTrail, VPC Flow Logs, GuardDuty findings, and EKS audit logs to build interactive behavior graphs. These graphs enable security analysts to investigate entities (IAM users, roles, IP addresses, EC2 instances) across time, identify anomalous API calls, detect lateral movement between accounts, and correlate GuardDuty findings into coherent attack narratives — all without manual log parsing.
 

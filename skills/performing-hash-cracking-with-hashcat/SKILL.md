@@ -25,7 +25,7 @@ mitre_attack:
 ---
 # Performing Hash Cracking with Hashcat
 
-## Overview
+## Workflow
 
 Hash cracking is an essential skill for penetration testers and security auditors to evaluate password strength. Hashcat is the world's fastest password recovery tool, supporting over 300 hash types with GPU acceleration. This skill covers using hashcat for authorized password auditing, understanding attack modes, creating effective rule sets, and generating hash analysis reports. This is strictly for authorized penetration testing and password policy assessment.
 

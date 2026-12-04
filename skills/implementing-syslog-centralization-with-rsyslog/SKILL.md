@@ -46,7 +46,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 1. Install dependencies: `pip install jinja2 paramiko`
 2. Generate TLS certificates for rsyslog server and clients using OpenSSL.

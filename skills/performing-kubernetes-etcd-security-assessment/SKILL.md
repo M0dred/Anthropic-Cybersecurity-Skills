@@ -37,7 +37,7 @@ mitre_attack:
 
 # Performing Kubernetes etcd Security Assessment
 
-## Overview
+## Workflow
 
 etcd is the distributed key-value store that serves as Kubernetes' backing store for all cluster data, including Secrets, RBAC policies, ConfigMaps, and workload configurations. Without proper hardening, etcd exposes all cluster secrets in plaintext, making it the highest-value target for attackers who gain control plane access. A comprehensive security assessment covers encryption at rest, TLS for transport, access control, backup security, and network isolation.
 

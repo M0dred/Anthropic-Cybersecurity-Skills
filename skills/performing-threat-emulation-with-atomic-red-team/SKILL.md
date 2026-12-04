@@ -59,7 +59,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Use atomic-operator to execute Atomic Red Team tests and validate detection coverage
 against MITRE ATT&CK techniques.

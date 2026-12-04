@@ -56,7 +56,7 @@ mitre_f3:
 ---
 # Detecting AWS CloudTrail Anomalies
 
-## Overview
+## Workflow
 
 AWS CloudTrail records API calls across AWS services. This skill covers querying CloudTrail events with boto3's `lookup_events` API, building statistical baselines of normal API activity, detecting anomalies such as unusual event sources, geographic anomalies, high-frequency API calls, and first-time API usage patterns that indicate compromised credentials or insider threats.
 

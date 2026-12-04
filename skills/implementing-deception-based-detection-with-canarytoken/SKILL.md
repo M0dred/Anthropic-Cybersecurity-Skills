@@ -30,7 +30,7 @@ mitre_attack:
 
 # Implementing Deception-Based Detection with Canarytoken
 
-## Overview
+## Workflow
 
 Canary Tokens are lightweight tripwire mechanisms that alert when an attacker accesses a resource. This skill uses the Thinkst Canary REST API to programmatically create tokens (web bugs, DNS tokens, MS Word documents, AWS API keys), deploy them to strategic locations, monitor for triggered alerts, and generate deception coverage reports.
 

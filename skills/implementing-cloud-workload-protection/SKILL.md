@@ -45,7 +45,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Monitor cloud workloads for runtime threats by checking process lists, network
 connections, file integrity, and resource utilization anomalies.

@@ -78,7 +78,7 @@ Under GDPR Article 15, data subjects have the right to obtain from the controlle
 - Exemptions exist for legal privilege, third-party data, trade secrets
 - EDPB coordinated enforcement actions cover right of access compliance
 
-## Instructions
+## Workflow
 
 ### Step 1: DSAR Intake and Verification
 

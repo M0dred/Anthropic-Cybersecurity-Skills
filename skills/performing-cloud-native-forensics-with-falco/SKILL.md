@@ -45,7 +45,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Deploy and manage Falco rules for runtime security detection in containerized
 environments. Parse Falco alerts for incident response.

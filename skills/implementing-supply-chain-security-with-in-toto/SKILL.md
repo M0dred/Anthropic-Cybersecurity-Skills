@@ -38,7 +38,7 @@ mitre_attack:
 
 # Implementing Supply Chain Security with in-toto
 
-## Overview
+## Workflow
 
 in-toto is a CNCF graduated project that ensures the integrity of software supply chains from initiation to end-user installation. It creates a verifiable record of the entire software development lifecycle by generating cryptographically signed attestations (called "link metadata") at each step, proving what happened, who performed it, and what artifacts were produced. For container environments, in-toto verifies that images deployed to Kubernetes followed approved build processes and have not been tampered with.
 

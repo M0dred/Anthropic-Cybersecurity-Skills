@@ -36,7 +36,7 @@ mitre_attack:
 
 # Implementing Kubernetes Network Policy with Calico
 
-## Overview
+## Workflow
 
 Calico is an open-source CNI plugin that provides fine-grained network policy enforcement for Kubernetes clusters. It implements the full Kubernetes NetworkPolicy API and extends it with Calico-specific GlobalNetworkPolicy, supporting policy ordering, deny rules, and service-account-based selectors.
 

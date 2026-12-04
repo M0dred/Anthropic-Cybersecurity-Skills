@@ -33,7 +33,7 @@ mitre_attack:
 
 # Performing Wireless Network Penetration Test
 
-## Overview
+## Workflow
 
 Wireless penetration testing evaluates the security of an organization's WiFi infrastructure including encryption strength, authentication mechanisms, rogue access point detection, client isolation, and network segmentation. Testing covers 802.11a/b/g/n/ac/ax protocols, WPA2-PSK, WPA2-Enterprise, WPA3-SAE, captive portals, and Bluetooth/BLE where in scope.
 

@@ -36,7 +36,7 @@ mitre_attack:
 ---
 # Performing Fuzzing with AFL++
 
-## Overview
+## Workflow
 
 AFL++ is a community-maintained fork of American Fuzzy Lop (AFL) that provides coverage-guided
 fuzzing for compiled binaries. It instruments targets at compile time or via QEMU/Unicorn mode

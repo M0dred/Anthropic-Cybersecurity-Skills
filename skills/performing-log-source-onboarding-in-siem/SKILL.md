@@ -30,7 +30,7 @@ mitre_attack:
 
 # Performing Log Source Onboarding in SIEM
 
-## Overview
+## Workflow
 
 Log source onboarding is the systematic process of integrating new data sources into a SIEM platform to enable security monitoring and detection. Proper onboarding requires planning data sources, configuring collection agents, building parsers, normalizing fields to a common schema, and validating data quality. According to the UK NCSC, onboarding should prioritize log sources that provide the highest security value relative to their ingestion cost.
 

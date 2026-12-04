@@ -39,7 +39,7 @@ mitre_attack:
 
 # Performing Thick Client Application Penetration Test
 
-## Overview
+## Workflow
 
 Thick client (fat client) penetration testing assesses the security of desktop applications that run locally on user machines and communicate with backend servers. Unlike web applications, thick clients present a broader attack surface including local file storage, binary analysis, memory manipulation, DLL injection, process interception, and client-server communication. Common targets include banking applications, ERP clients (SAP GUI), trading platforms, healthcare systems, and legacy enterprise software.
 

@@ -30,7 +30,7 @@ mitre_attack:
 
 # Performing Active Directory Forest Trust Attack
 
-## Overview
+## Workflow
 
 Active Directory forest trusts enable authentication across organizational boundaries but introduce attack surface if misconfigured. This skill uses impacket to enumerate trust relationships, analyze SID filtering configuration, detect SID history abuse vectors, perform cross-forest SID lookups via LSA/LSAT RPC calls, and assess inter-realm Kerberos ticket configurations for trust ticket forgery risks.
 

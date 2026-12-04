@@ -25,7 +25,7 @@ mitre_attack:
 ---
 # Implementing JWT Signing and Verification
 
-## Overview
+## Workflow
 
 JSON Web Tokens (JWT) defined in RFC 7519 are compact, URL-safe tokens used for authentication and authorization in web applications. This skill covers implementing secure JWT signing with HMAC-SHA256, RSA-PSS, and EdDSA algorithms, along with verification, token expiration, claims validation, and defense against common JWT attacks (algorithm confusion, none algorithm, key injection).
 

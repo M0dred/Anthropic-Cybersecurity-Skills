@@ -37,7 +37,7 @@ nist_csf:
 
 # Analyzing Persistence Mechanisms in Linux
 
-## Overview
+## Workflow
 
 Adversaries establish persistence on Linux systems through crontab jobs, systemd service/timer units, LD_PRELOAD library injection, shell profile modifications (.bashrc, .profile), SSH authorized_keys backdoors, and init script manipulation. This skill scans for all known persistence vectors, checks file timestamps and integrity, and correlates findings with auditd logs to build a timeline of persistence installation.
 

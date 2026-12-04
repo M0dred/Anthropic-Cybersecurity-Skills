@@ -28,7 +28,7 @@ nist_csf:
 ---
 # Analyzing Windows Prefetch with Python
 
-## Overview
+## Workflow
 
 Windows Prefetch files (.pf) record application execution data including executable names, run counts, timestamps, loaded DLLs, and accessed directories. This skill covers parsing Prefetch files using the windowsprefetch Python library to reconstruct execution timelines, detect renamed or masquerading binaries by comparing executable names with loaded resources, and identifying suspicious programs that may indicate malware execution or lateral movement.
 

@@ -57,7 +57,7 @@ mitre_attack:
 - Python 3.8+ with `requests`, `kubernetes`, `pyyaml` dependencies
 - Root or CAP_BPF/CAP_SYS_ADMIN capabilities for eBPF program loading
 
-## Instructions
+## Workflow
 
 ### 1. Install Tetragon on Kubernetes
 

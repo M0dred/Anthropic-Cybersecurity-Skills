@@ -46,7 +46,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Parse API gateway access logs to identify attack patterns including broken object
 level authorization (BOLA), excessive data exposure, and injection attempts.

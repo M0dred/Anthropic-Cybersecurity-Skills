@@ -38,7 +38,7 @@ mitre_attack:
 ---
 # Implementing Passwordless Authentication with FIDO2
 
-## Overview
+## Workflow
 Deploy FIDO2/WebAuthn passwordless authentication using security keys and platform authenticators. Covers WebAuthn API integration, FIDO2 server configuration, passkey enrollment, biometric authentication, and migration from password-based systems aligned with NIST SP 800-63B AAL3.
 
 

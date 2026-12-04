@@ -45,7 +45,7 @@ mitre_attack:
 
 # Implementing Runtime Security with Tetragon
 
-## Overview
+## Workflow
 
 Tetragon is a CNCF project under Cilium that provides flexible Kubernetes-aware security observability and runtime enforcement using eBPF. By operating at the Linux kernel level, Tetragon can monitor and enforce policies on process execution, file access, network connections, and system calls with less than 1% performance overhead -- far more efficient than traditional user-space security agents.
 

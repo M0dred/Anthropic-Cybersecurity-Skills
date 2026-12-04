@@ -70,7 +70,7 @@ mitre_f3:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 1. Install dependencies: `pip install gophish requests`
 2. Deploy GoPhish server and obtain an API key from Settings.

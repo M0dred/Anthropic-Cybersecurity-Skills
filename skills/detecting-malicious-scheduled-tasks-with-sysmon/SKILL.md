@@ -35,7 +35,7 @@ mitre_attack:
 ---
 # Detecting Malicious Scheduled Tasks with Sysmon
 
-## Overview
+## Workflow
 
 Adversaries abuse Windows Task Scheduler (schtasks.exe, at.exe) for persistence (T1053.005)
 and lateral movement. Sysmon Event ID 1 captures schtasks.exe process creation with full

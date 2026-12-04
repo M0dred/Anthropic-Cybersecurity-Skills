@@ -52,7 +52,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Parse Kubernetes audit log files (JSON lines format) to detect security-relevant
 events including unauthorized access, privilege escalation, and data exfiltration.

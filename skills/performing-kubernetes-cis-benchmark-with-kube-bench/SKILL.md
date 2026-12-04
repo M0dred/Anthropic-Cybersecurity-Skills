@@ -35,7 +35,7 @@ mitre_attack:
 
 # Performing Kubernetes CIS Benchmark with kube-bench
 
-## Overview
+## Workflow
 
 kube-bench is an open-source Go tool by Aqua Security that runs the CIS Kubernetes Benchmark checks. It verifies control plane, etcd, worker node, and policy configurations against security best practices, producing actionable pass/fail/warn reports.
 

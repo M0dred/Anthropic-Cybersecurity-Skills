@@ -27,7 +27,7 @@ mitre_attack:
 ---
 # Performing Red Team Operations with Covenant C2
 
-## Overview
+## Workflow
 
 Covenant is a collaborative .NET C2 framework for red teamers that provides a Swagger-documented REST API for managing listeners, launchers, grunts (agents), and tasks. This skill covers automating Covenant operations through its API for authorized red team engagements: creating HTTP/HTTPS listeners, generating binary and PowerShell launchers, deploying grunts, executing tasks on compromised hosts, and tracking lateral movement.
 

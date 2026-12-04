@@ -47,7 +47,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 1. Install dependencies: `pip install geoip2 user-agents`
 2. Collect web server access logs in Combined Log Format (Apache) or Nginx default format.

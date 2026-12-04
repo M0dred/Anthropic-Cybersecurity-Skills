@@ -38,7 +38,7 @@ mitre_attack:
 
 # Performing GCP Penetration Testing with GCPBucketBrute
 
-## Overview
+## Workflow
 
 This skill covers Google Cloud Platform security testing using GCPBucketBrute for storage bucket enumeration and access permission testing, combined with gcloud CLI IAM enumeration to identify privilege escalation paths. The approach tests for publicly accessible buckets, overly permissive IAM bindings, and service account key exposure.
 

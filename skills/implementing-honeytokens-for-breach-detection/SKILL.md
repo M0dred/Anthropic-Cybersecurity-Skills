@@ -45,7 +45,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Deploy honeytokens across critical systems to detect unauthorized access. Each token
 type alerts via webhook when triggered by an attacker.

@@ -32,7 +32,7 @@ mitre_attack:
 
 # Implementing GCP Binary Authorization
 
-## Overview
+## Workflow
 
 Binary Authorization is a Google Cloud deploy-time security control that ensures only trusted container images are deployed on GKE or Cloud Run. It works through a policy-based model where images must have cryptographic attestations confirming they passed predefined requirements such as vulnerability scans, code reviews, or build pipeline verification. Continuous validation (CV) monitors running pods against policies and logs violations.
 

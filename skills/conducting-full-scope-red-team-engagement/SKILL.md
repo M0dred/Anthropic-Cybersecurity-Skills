@@ -35,7 +35,7 @@ mitre_attack:
 
 # Conducting Full-Scope Red Team Engagement
 
-## Overview
+## Workflow
 
 A full-scope red team engagement simulates real-world adversary behavior across all phases of the cyber kill chain — from initial reconnaissance through data exfiltration — to evaluate an organization's detection, prevention, and response capabilities. Unlike penetration testing, red team operations prioritize stealth, persistence, and objective-based scenarios that mimic advanced persistent threats (APTs).
 

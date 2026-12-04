@@ -46,7 +46,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Use Rekall to analyze memory dumps for signs of compromise including process
 injection, hidden processes, and suspicious network connections.

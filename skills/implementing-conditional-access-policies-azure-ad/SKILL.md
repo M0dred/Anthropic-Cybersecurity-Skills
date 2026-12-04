@@ -29,7 +29,7 @@ mitre_attack:
 ---
 # Implementing Conditional Access Policies in Azure AD
 
-## Overview
+## Workflow
 Configure Microsoft Entra ID (Azure AD) Conditional Access policies for zero trust access control. Covers signal-based policy design, device compliance requirements, risk-based authentication, named locations, session controls, and integration with NIST SP 1800-35 zero trust architecture.
 
 

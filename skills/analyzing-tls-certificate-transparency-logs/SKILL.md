@@ -74,7 +74,7 @@ mitre_f3:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Query crt.sh Certificate Transparency database to find certificates issued for
 domains similar to your organization's brand, detecting phishing infrastructure.

@@ -29,7 +29,7 @@ mitre_attack:
 
 # Building SOC Escalation Matrix
 
-## Overview
+## Workflow
 
 A SOC escalation matrix defines how security incidents move through the organization based on severity, impact, and response requirements. Modern SOCs use context-driven escalation combining business risk, asset criticality, and data sensitivity rather than purely severity-based models. Organizations using AI and automation in their SOC cut detection-and-containment lifecycle to approximately 161 days, an 80-day improvement over the 241-day industry average.
 

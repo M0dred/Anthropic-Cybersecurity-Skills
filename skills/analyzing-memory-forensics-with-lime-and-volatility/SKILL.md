@@ -44,7 +44,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Acquire Linux memory using LiME kernel module, then analyze with Volatility 3
 to extract forensic artifacts from the memory image.

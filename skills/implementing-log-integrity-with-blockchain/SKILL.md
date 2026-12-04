@@ -44,7 +44,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 1. Install dependencies: `pip install requests`
 2. Ingest log entries from syslog, JSON, or plain text files.

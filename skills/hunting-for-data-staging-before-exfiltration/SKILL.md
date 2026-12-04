@@ -37,7 +37,7 @@ mitre_attack:
 
 # Hunting for Data Staging Before Exfiltration
 
-## Overview
+## Workflow
 
 Before exfiltrating data, adversaries typically stage collected files in a central location (MITRE ATT&CK T1074). This involves creating archives with tools like 7-Zip, RAR, or tar, consolidating files from multiple directories, and using temporary or hidden staging directories. This skill detects staging behavior by analyzing process creation logs for archiver activity, monitoring file system events in common staging paths, and identifying anomalous file consolidation patterns.
 

@@ -47,7 +47,7 @@ mitre_attack:
 - Appropriate authorization from the Data Protection Officer (DPO) or privacy team
 - Knowledge of organizational data flows and third-party processor relationships
 
-## Instructions
+## Workflow
 
 ### Phase 1: Data Inventory and Processing Activity Catalog
 

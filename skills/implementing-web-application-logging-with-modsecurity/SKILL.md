@@ -37,7 +37,7 @@ mitre_attack:
 ---
 # Implementing Web Application Logging with ModSecurity
 
-## Overview
+## Workflow
 
 ModSecurity is an open-source WAF engine that works with Apache, Nginx, and IIS. The OWASP
 Core Rule Set (CRS) provides generic attack detection rules covering SQL injection, XSS,

@@ -50,7 +50,7 @@ mitre_attack:
 - Python 3.8+ with boto3 installed
 - Appropriate IAM permissions for Athena queries and S3 access
 
-## Instructions
+## Workflow
 
 ### Phase 1: Create Athena Database and CloudTrail Table
 

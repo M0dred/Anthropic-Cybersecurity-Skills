@@ -52,7 +52,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Design and execute security chaos experiments that intentionally break security
 controls to verify that detection, alerting, and response systems work correctly.

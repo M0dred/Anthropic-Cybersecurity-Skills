@@ -30,7 +30,7 @@ mitre_attack:
 ---
 # Hunting for Anomalous PowerShell Execution
 
-## Overview
+## Workflow
 
 PowerShell Script Block Logging (Event ID 4104) records the full deobfuscated script text
 executed on a Windows endpoint, making it the primary data source for hunting malicious

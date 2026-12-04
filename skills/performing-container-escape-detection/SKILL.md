@@ -51,7 +51,7 @@ mitre_attack:
 - Python 3.8+ with required dependencies installed
 - Appropriate authorization for any testing activities
 
-## Instructions
+## Workflow
 
 Audit Kubernetes pods for container escape vectors including privileged mode,
 dangerous capabilities, host namespace sharing, and writable hostPath mounts.

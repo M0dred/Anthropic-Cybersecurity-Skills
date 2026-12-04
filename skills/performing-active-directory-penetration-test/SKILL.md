@@ -32,7 +32,7 @@ mitre_attack:
 
 # Performing Active Directory Penetration Test
 
-## Overview
+## Workflow
 
 Active Directory (AD) penetration testing targets the central identity and access management system used by over 95% of Fortune 500 companies. The test identifies misconfigurations, weak credentials, dangerous delegation settings, vulnerable certificate templates, and attack paths that enable an attacker to escalate from a standard domain user to Domain Admin or Enterprise Admin.
 
