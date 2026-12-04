@@ -33,6 +33,15 @@ mitre_attack:
 
 # Performing Cloud-Native Threat Hunting with AWS Detective
 
+## When to Use
+
+- A GuardDuty finding needs investigation across AWS accounts.
+- Suspected AWS compromise requires tracing entity timelines.
+- IAM user, role, or EC2 activity needs behavior-graph analysis.
+- A lateral movement investigation spans CloudTrail, VPC Flow, and EKS logs.
+
+**Do not use** for general cloud security assessment - use the matching skill.
+
 ## Overview
 
 AWS Detective automatically collects and analyzes log data from AWS CloudTrail, VPC Flow Logs, GuardDuty findings, and EKS audit logs to build interactive behavior graphs. These graphs enable security analysts to investigate entities (IAM users, roles, IP addresses, EC2 instances) across time, identify anomalous API calls, detect lateral movement between accounts, and correlate GuardDuty findings into coherent attack narratives — all without manual log parsing.
