@@ -61,12 +61,10 @@ Attach the record to the incident and pass the decision to the containment or es
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```spl
-index=* ("203.0.113.10" OR "evil.example")
-| stats count by host, user
-| sort -count
+index=* ("203.0.113.10" OR "evil.example") earliest=-30d
+| stats dc(host) as distinct_hosts, dc(user) as distinct_users, first(_time) as first_seen, last(_time) as last_seen
+| eval prevalence_pct = round(distinct_hosts / 1000 * 100, 1)
 ```
 
 ## Verification

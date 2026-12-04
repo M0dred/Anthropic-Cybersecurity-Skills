@@ -61,13 +61,16 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Tenable / Nessus export
-curl -X POST "https://<nessus>:8834/scans/<id>/export" \
-  -H "X-ApiKeys: accessKey=$ACCESS;secretKey=$SECRET" \
-  -d '{"format":"nessus"}'
+# Parse Nessus XML export
+python3 -c "
+import xml.etree.ElementTree as ET
+tree = ET.parse('scan.nessus')
+for report_host in tree.findall('.//ReportHost'):
+    for item in report_host.findall('.//ReportItem'):
+        if item.get('severity') and int(item.get('severity')) >= 3:
+            print(report_host.get('name'), item.get('pluginID'), item.get('pluginName'))
+"
 ```
 
 ## Verification

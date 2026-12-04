@@ -63,13 +63,15 @@ Write the change, operator, ticket, timestamp, rollback, and expiry into the inc
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Cortex XDR
+# XDR: isolate
 curl -X POST "https://api-<tenant>.xdr.us.paloaltonetworks.com/public_api/v1/endpoints/isolate" \
   -H "Authorization: $XDR_TOKEN" -H "Content-Type: application/json" \
   -d '{"request_data":{"endpoint_id":"<id>"}}'
+# Verify
+curl -X POST "https://api-<tenant>.xdr.us.paloaltonetworks.com/public_api/v1/endpoints/get_endpoint" \
+  -H "Authorization: $XDR_TOKEN" -H "Content-Type: application/json" \
+  -d '{"request_data":{"filters":[{"field":"endpoint_id","operator":"in","value":["<id>"]}]}}'
 ```
 
 ## Verification

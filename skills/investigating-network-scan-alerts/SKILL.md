@@ -61,11 +61,10 @@ State the verdict, the confidence, and the recommended containment.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Identify scan sources and targeted ports
-tcpdump -r capture.pcapng -nn 'tcp[tcpflags] & tcp-syn != 0' | awk '{print $3, $5}' | sort | uniq -c | sort -rn | head
+# Identify scan source and targeted ports
+tcpdump -r capture.pcapng -nn 'tcp[tcpflags] & tcp-syn != 0' | \
+  awk '{print $3, $5}' | sort | uniq -c | sort -rn | head -20
 ```
 
 ## Verification

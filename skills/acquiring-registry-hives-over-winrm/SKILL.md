@@ -61,19 +61,15 @@ Move to evidence storage, verify the hash after transfer, and restrict access.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-pip install regipy
-regipy-dump -f NTUSER.DAT --json > ntuser.json
-regipy-dump -f SYSTEM --json > system.json
-```
-
 ```powershell
-# WinRM collection
 $s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
-Invoke-Command -Session $s -ScriptBlock { Get-Process | Export-Csv C:\evidence\processes.csv }
-Copy-Item -FromSession $s -Path C:\evidence\processes.csv -Destination .\evidence\
+Invoke-Command -Session $s -ScriptBlock {
+    reg export HKLM\SYSTEM C:\evidence\SYSTEM.reg /y
+    reg export HKLM\SOFTWARE C:\evidence\SOFTWARE.reg /y
+    reg export HKU\DEFAULT C:\evidence\DEFAULT.reg /y
+}
+Copy-Item -FromSession $s -Path C:\evidence\*.reg -Destination .\evidence\
+Remove-PSSession $s
 ```
 
 ## Verification

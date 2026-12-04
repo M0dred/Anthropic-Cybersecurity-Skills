@@ -61,14 +61,15 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# AWS: inspect and fix the resource
-aws cloudtrail describe-trails --query 'trailList[].{Name:Name,S3:S3BucketName,Multi:IsMultiRegionTrail}'
-aws cloudtrail update-trail --name management-trail --is-multi-region-trail --enable-log-file-validation
-aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0
-aws iam get-policy-version --policy-arn arn:aws:iam::123456789012:policy/Example --version-id v3
+# Find instances with public IPs
+aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,PublicIpAddress]' --output table
+# Disable source/dest check where not needed
+aws ec2 modify-instance-attribute --instance-id $INSTANCE_ID --no-source-dest-check
+# Remove public IP
+aws ec2 disassociate-address --association-id $ASSOC_ID
+# Encrypt EBS volumes
+aws ec2 create-snapshot --volume-id $VOLUME_ID --description "pre-encryption"
 ```
 
 ## Verification

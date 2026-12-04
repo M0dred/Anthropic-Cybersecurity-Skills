@@ -61,28 +61,16 @@ Attach the record to the incident and pass the decision to the containment or es
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# AWS: inspect and fix the resource
-aws cloudtrail describe-trails --query 'trailList[].{Name:Name,S3:S3BucketName,Multi:IsMultiRegionTrail}'
-aws cloudtrail update-trail --name management-trail --is-multi-region-trail --enable-log-file-validation
-aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0
-aws iam get-policy-version --policy-arn arn:aws:iam::123456789012:policy/Example --version-id v3
-```
-
-```bash
-# Azure: inspect and fix the resource
-az storage account show -g rg-prod -n mystorage --query '{https:enableHttpsTrafficOnly,minTls:minimumTlsVersion,public:allowBlobPublicAccess}'
-az storage account update -g rg-prod -n mystorage --https-only true --min-tls-version TLS1_2 --allow-blob-public-access false
-az aks show -g rg-prod -n aks-prod --query '{rbac:enableRbac,net:networkProfile}'
-```
-
-```bash
-# GCP: inspect and fix the resource
-gcloud compute firewall-rules list --format='table(name,sourceRanges,allowed)'
-gcloud compute firewall-rules update deny-all-ingress --source-ranges 10.0.0.0/8
-gcloud container clusters describe prod --zone us-central1-a --format='value(masterAuthorizedNetworksConfig)'
+# Enumerate IAM policies for a user
+aws iam list-attached-user-policies --user-name $USERNAME
+aws iam list-user-policies --user-name $USERNAME
+# Check key age and last used
+aws iam get-access-key-last-used --access-key-id $KEY_ID
+# Find users with no last-used date (stale keys)
+aws iam list-users --query 'Users[].[UserName,CreateDate]' --output text | while read u d; do
+  aws iam list-access-keys --user-name "$u" --query 'AccessKeys[].AccessKeyId' --output text
+done
 ```
 
 ## Verification

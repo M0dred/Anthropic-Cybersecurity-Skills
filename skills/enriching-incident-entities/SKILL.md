@@ -61,12 +61,14 @@ Attach the record to the incident and pass the decision to the containment or es
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Enrich every entity in an incident
-python3 scripts/agent.py --type ip --value 203.0.113.10
-python3 scripts/agent.py --type domain --value evil.example
+# Enrich all entities in an incident
+for ip in 203.0.113.10 198.51.100.7; do
+  python3 scripts/agent.py --type ip --value $ip | jq '{ip, confidence}'
+done
+for domain in evil.example malicious.test; do
+  python3 scripts/agent.py --type domain --value $domain | jq '{domain, confidence}'
+done
 ```
 
 ## Verification

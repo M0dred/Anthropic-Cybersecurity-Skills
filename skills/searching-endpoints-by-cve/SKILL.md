@@ -61,13 +61,13 @@ Record the queries, the hit counts, the false positives, and the coverage gaps.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Tenable / Nessus export
-curl -X POST "https://<nessus>:8834/scans/<id>/export" \
-  -H "X-ApiKeys: accessKey=$ACCESS;secretKey=$SECRET" \
-  -d '{"format":"nessus"}'
+# Tenable: find assets with a CVE
+curl -sS "https://cloud.tenable.com/assets?filters=asset_cve:2024-3400" \
+  -H "X-ApiKeys: accessKey=$TIO_ACCESS;secretKey=$TIO_SECRET" | jq '.assets[] | {hostname, ipv4}'
+# Qualys
+curl -sS "https://qualysapi.qualys.com/api/2.0/fo/asset/host?vuln_title=CVE-2024-3400" \
+  -H "X-Requested-With: curl" -u "$QUALYS_USER:$QUALYS_PASS"
 ```
 
 ## Verification

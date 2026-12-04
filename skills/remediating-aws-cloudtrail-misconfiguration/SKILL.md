@@ -61,14 +61,14 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# AWS: inspect and fix the resource
-aws cloudtrail describe-trails --query 'trailList[].{Name:Name,S3:S3BucketName,Multi:IsMultiRegionTrail}'
-aws cloudtrail update-trail --name management-trail --is-multi-region-trail --enable-log-file-validation
-aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0
-aws iam get-policy-version --policy-arn arn:aws:iam::123456789012:policy/Example --version-id v3
+# Enable CloudTrail
+aws cloudtrail create-trail --name management-trail --s3-bucket-name $TRAIL_BUCKET --is-multi-region-trail
+aws cloudtrail start-logging --name management-trail
+aws cloudtrail update-trail --name management-trail --enable-log-file-validation
+# Verify
+aws cloudtrail describe-trails --trail-name-list management-trail
+aws cloudtrail get-trail-status --name management-trail
 ```
 
 ## Verification

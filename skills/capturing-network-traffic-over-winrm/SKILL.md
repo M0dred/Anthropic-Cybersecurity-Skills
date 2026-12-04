@@ -61,13 +61,15 @@ Move to evidence storage, verify the hash after transfer, and restrict access.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```powershell
-# WinRM collection
 $s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
-Invoke-Command -Session $s -ScriptBlock { Get-Process | Export-Csv C:\evidence\processes.csv }
-Copy-Item -FromSession $s -Path C:\evidence\processes.csv -Destination .\evidence\
+Invoke-Command -Session $s -ScriptBlock {
+    netsh trace start capture=yes file=C:\evidence\network.etl
+    Start-Sleep -Seconds 300
+    netsh trace stop
+}
+Copy-Item -FromSession $s -Path C:\evidence\network.etl -Destination .\evidence\
+Remove-PSSession $s
 ```
 
 ## Verification

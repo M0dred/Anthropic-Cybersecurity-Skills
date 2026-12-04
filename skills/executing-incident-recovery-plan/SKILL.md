@@ -65,7 +65,7 @@ The commands below are the platform-native equivalents for this procedure.
 
 ```bash
 # Track the phase checklist
-python3 scripts/agent.py --incident INC-1234 --phase contain
+python3 scripts/agent.py --incident INC-1234 --phase recover
 ```
 
 ## Verification

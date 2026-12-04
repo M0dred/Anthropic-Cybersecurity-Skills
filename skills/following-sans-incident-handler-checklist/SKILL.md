@@ -61,11 +61,13 @@ Write the decision log and the exit criteria.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# Track the phase checklist
-python3 scripts/agent.py --incident INC-1234 --phase contain
+```text
+1. Preparation: confirm tools, access, and escalation contacts
+2. Identification: classify the alert, determine scope
+3. Containment: isolate affected hosts, block indicators
+4. Eradication: remove persistence, reset credentials
+5. Recovery: restore from clean backup, monitor
+6. Lessons learned: document timeline, root cause, and fixes
 ```
 
 ## Verification

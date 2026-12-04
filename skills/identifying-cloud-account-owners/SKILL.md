@@ -61,27 +61,14 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# Active Directory
-Disable-ADAccount -Identity jdoe
-Get-ADUser -Identity jdoe -Properties LastLogonDate,MemberOf | Select-Object Name,LastLogonDate,MemberOf
-Revoke-AzureADUserAllRefreshToken -ObjectId jdoe@example.com
-```
-
 ```bash
-# Microsoft Entra ID: disable the account and revoke sessions
-az ad user update --id user@example.com --account-enabled false
-az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
-```
-
-```bash
-# Okta: suspend the account and revoke sessions
-curl -X POST "https://<org>.okta.com/api/v1/users/<user_id>/lifecycle/suspend" \
-  -H "Authorization: SSWS $OKTA_TOKEN"
-curl -X DELETE "https://<org>.okta.com/api/v1/users/<user_id>/sessions" \
-  -H "Authorization: SSWS $OKTA_TOKEN"
+# AWS: find account owner
+aws organizations describe-organization | jq '.Organization.MasterAccountEmail'
+aws iam list-users --query 'Users[].[UserName,CreateDate]' --output table
+# Azure: find subscription owner
+az account list --query '[].{name:name, owner:owner}' -o table
+# GCP: find project owner
+gcloud projects get-iam-policy $PROJECT_ID --flatten='bindings[].members[]' --format='table(bindings.role,bindings.member)'
 ```
 
 ## Verification

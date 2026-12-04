@@ -63,12 +63,11 @@ Write the change, operator, ticket, timestamp, rollback, and expiry into the inc
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```spl
-index=* ("203.0.113.10" OR "evil.example")
-| stats count by host, user
-| sort -count
+index=firewall OR index=proxy
+  (src_ip="203.0.113.10" OR dest_ip="203.0.113.10" OR url="*evil.example*")
+| stats count by action, host
+| eval blocked=if(action="blocked" OR action="denied", "yes", "no")
 ```
 
 ## Verification

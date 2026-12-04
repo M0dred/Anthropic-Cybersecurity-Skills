@@ -61,13 +61,11 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Azure: inspect and fix the resource
-az storage account show -g rg-prod -n mystorage --query '{https:enableHttpsTrafficOnly,minTls:minimumTlsVersion,public:allowBlobPublicAccess}'
-az storage account update -g rg-prod -n mystorage --https-only true --min-tls-version TLS1_2 --allow-blob-public-access false
-az aks show -g rg-prod -n aks-prod --query '{rbac:enableRbac,net:networkProfile}'
+# Enable RBAC and network policy
+az aks update -g rg-prod -n aks-prod --enable-azure-rbac --network-policy calico
+# Check current state
+az aks show -g rg-prod -n aks-prod --query '{rbac:enableRbac,net:networkProfile,audit:auditSettings}'
 ```
 
 ## Verification

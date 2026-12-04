@@ -61,13 +61,13 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# GCP: inspect and fix the resource
-gcloud compute firewall-rules list --format='table(name,sourceRanges,allowed)'
-gcloud compute firewall-rules update deny-all-ingress --source-ranges 10.0.0.0/8
-gcloud container clusters describe prod --zone us-central1-a --format='value(masterAuthorizedNetworksConfig)'
+# Remove external IPs
+gcloud compute instances delete-access-config INSTANCE_NAME --zone us-central1-a
+# Restrict firewall
+gcloud compute firewall-rules update deny-all --source-ranges 10.0.0.0/8
+# Check
+gcloud compute instances list --format='table(name,zone,networkInterfaces[0].accessConfigs[0].natIP)'
 ```
 
 ## Verification

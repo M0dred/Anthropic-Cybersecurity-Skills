@@ -61,19 +61,18 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-pip install regipy
-regipy-dump -f NTUSER.DAT --json > ntuser.json
+# Parse registry hive with regipy
 regipy-dump -f SYSTEM --json > system.json
-```
-
-```powershell
-# WinRM collection
-$s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
-Invoke-Command -Session $s -ScriptBlock { Get-Process | Export-Csv C:\evidence\processes.csv }
-Copy-Item -FromSession $s -Path C:\evidence\processes.csv -Destination .\evidence\
+regipy-dump -f SOFTWARE --json > software.json
+# Extract Run keys
+python3 -c "
+import json
+data = json.load(open('software.json'))
+for k in data:
+    if 'Run' in k.get('path',''):
+        print(k['path'], k.get('value',''))
+"
 ```
 
 ## Verification

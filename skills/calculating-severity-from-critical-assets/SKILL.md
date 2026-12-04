@@ -61,11 +61,12 @@ Write the per-factor breakdown and the final band.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# Score an incident from its factors
-python3 scripts/agent.py --input incident.json --out severity.json
+```python
+# Score severity weighted by asset criticality
+weights = {'crown-jewel': 1.0, 'high': 0.8, 'medium': 0.5, 'low': 0.2}
+score = sum(weights.get(a['criticality'], 0.5) for a in affected_assets) / len(affected_assets)
+rating = 'Critical' if score >= 0.8 else 'High' if score >= 0.6 else 'Medium' if score >= 0.4 else 'Low'
+print(f'asset_score={score:.2f} rating={rating}')
 ```
 
 ## Verification

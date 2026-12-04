@@ -84,25 +84,12 @@ Inputs:
 ## Platform Commands
 
 ```bash
-# AWS: inspect and fix the resource
-aws cloudtrail describe-trails --query 'trailList[].{Name:Name,S3:S3BucketName,Multi:IsMultiRegionTrail}'
-aws cloudtrail update-trail --name management-trail --is-multi-region-trail --enable-log-file-validation
-aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0
-aws iam get-policy-version --policy-arn arn:aws:iam::123456789012:policy/Example --version-id v3
-```
-
-```bash
-# Azure: inspect and fix the resource
-az storage account show -g rg-prod -n mystorage --query '{https:enableHttpsTrafficOnly,minTls:minimumTlsVersion,public:allowBlobPublicAccess}'
-az storage account update -g rg-prod -n mystorage --https-only true --min-tls-version TLS1_2 --allow-blob-public-access false
-az aks show -g rg-prod -n aks-prod --query '{rbac:enableRbac,net:networkProfile}'
-```
-
-```bash
-# GCP: inspect and fix the resource
-gcloud compute firewall-rules list --format='table(name,sourceRanges,allowed)'
-gcloud compute firewall-rules update deny-all-ingress --source-ranges 10.0.0.0/8
-gcloud container clusters describe prod --zone us-central1-a --format='value(masterAuthorizedNetworksConfig)'
+# Pull breach data for an email domain
+curl -sS "https://api.spycloud.io/v2/search?query=domain:example.com" \
+  -H "Authorization: Bearer $SPYCLOUD_TOKEN" | jq '.results[] | {email, source, date}'
+# Check specific email
+curl -sS "https://api.spycloud.io/v2/search?query=email:user@example.com" \
+  -H "Authorization: Bearer $SPYCLOUD_TOKEN"
 ```
 
 ## Verification

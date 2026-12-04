@@ -61,13 +61,18 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Compare process trees across two hosts
-ps -eo pid,ppid,user,comm,args --sort=pid > hostA.txt
-ssh hostB 'ps -eo pid,ppid,user,comm,args --sort=pid' > hostB.txt
-diff -u hostA.txt hostB.txt
+# Run OSXCollector
+python osxcollector.py -output_dir ./osx_output
+# Parse results
+python -c "
+import json
+data = json.load(open('osx_output/osxcollector.json'))
+for section in ['Keychain','Browser','LaunchItems']:
+    if section in data:
+        for item in data[section][:5]:
+            print(section, item)
+"
 ```
 
 ## Verification

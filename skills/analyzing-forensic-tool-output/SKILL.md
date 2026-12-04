@@ -61,21 +61,16 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# WinRM collection
-$s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
-Invoke-Command -Session $s -ScriptBlock { Get-Process | Export-Csv C:\evidence\processes.csv }
-Copy-Item -FromSession $s -Path C:\evidence\processes.csv -Destination .\evidence\
-```
-
 ```bash
-# Linux collection
-ps auxf > /evidence/ps.txt
-ss -tunap > /evidence/sockets.txt
-sudo dd if=/proc/kcore of=/evidence/memory.raw bs=1M
-sudo tar czf /evidence/etc.tar.gz /etc
+# Parse KAPE output
+python3 -c "
+import csv
+with open('kape_output.csv') as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        if 'evil' in row.get('TargetFilename','').lower():
+            print(row['TargetFilename'], row.get('SHA256',''))
+"
 ```
 
 ## Verification

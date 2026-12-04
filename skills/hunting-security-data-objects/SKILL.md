@@ -61,12 +61,11 @@ Record the queries, the hit counts, the false positives, and the coverage gaps.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Enrich every entity in an incident
-python3 scripts/agent.py --type ip --value 203.0.113.10
-python3 scripts/agent.py --type domain --value evil.example
+# Query entity relationships
+curl -X POST "https://api.example-asm.com/v1/assets/search" \
+  -H "Authorization: Bearer $ASM_TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"type:asset AND risk_score:>70"}' | jq '.assets[] | {name, risk_score, owner}'
 ```
 
 ## Verification

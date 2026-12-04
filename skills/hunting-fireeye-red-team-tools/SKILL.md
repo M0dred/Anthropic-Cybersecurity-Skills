@@ -61,7 +61,15 @@ Record the queries, the hit counts, the false positives, and the coverage gaps.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
+```bash
+# Search for FireEye red-team tool indicators
+curl -X POST "https://<hx>/hx/api/v3/searches" \
+  -H "Authorization: Bearer $HX_TOKEN" -H "Content-Type: application/json" \
+  -d '{"type":"ioc","ioc_type":"sha256","ioc_value":"<hash>","limit":50}'
+# Check for tool artifacts on disk
+Get-ChildItem -Path C:\ -Recurse -Include *.exe,*.dll,*.ps1 -ErrorAction SilentlyContinue |
+  Where-Object {$_.Name -match 'redteam|cobalt|havoc|sliver'}
+```
 
 ## Verification
 

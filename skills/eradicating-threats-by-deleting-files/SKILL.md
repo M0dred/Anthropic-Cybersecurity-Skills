@@ -63,24 +63,15 @@ Write the change, operator, ticket, timestamp, rollback, and expiry into the inc
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# CrowdStrike Falcon
-curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" \
+# CrowdStrike: delete file from endpoint
+curl -X POST "https://api.crowdstrike.com/real-time-response/entities/file-contents/v1/delete" \
   -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" \
-  -d '{"ids":["<device_id>"]}'
-curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WEB-01'" \
-  -H "Authorization: Bearer $CS_TOKEN"
-```
-
-```bash
-# Microsoft Defender for Endpoint
-curl -X POST "https://api.securitycenter.microsoft.com/api/machines/<id>/isolate" \
+  -d '{"device_id":"<id>","file_path":"C:\\path\\to\\malware.exe"}'
+# Defender: quarantine file
+curl -X POST "https://api.securitycenter.microsoft.com/api/machines/<id>/file" \
   -H "Authorization: Bearer $MDE_TOKEN" -H "Content-Type: application/json" \
-  -d '{"Comment":"INC-1234","IsolationType":"Full"}'
-curl "https://api.securitycenter.microsoft.com/api/machines?\$filter=computerDnsName eq 'WEB-01'" \
-  -H "Authorization: Bearer $MDE_TOKEN"
+  -d '{"Action":"Quarantine","Sha256":"<hash>"}'
 ```
 
 ## Verification

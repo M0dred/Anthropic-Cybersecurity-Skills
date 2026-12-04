@@ -61,27 +61,13 @@ Attach the record to the incident and pass the decision to the containment or es
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# Active Directory
-Disable-ADAccount -Identity jdoe
-Get-ADUser -Identity jdoe -Properties LastLogonDate,MemberOf | Select-Object Name,LastLogonDate,MemberOf
-Revoke-AzureADUserAllRefreshToken -ObjectId jdoe@example.com
-```
-
 ```bash
-# Microsoft Entra ID: disable the account and revoke sessions
-az ad user update --id user@example.com --account-enabled false
-az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
-```
-
-```bash
-# Okta: suspend the account and revoke sessions
-curl -X POST "https://<org>.okta.com/api/v1/users/<user_id>/lifecycle/suspend" \
-  -H "Authorization: SSWS $OKTA_TOKEN"
-curl -X DELETE "https://<org>.okta.com/api/v1/users/<user_id>/sessions" \
-  -H "Authorization: SSWS $OKTA_TOKEN"
+# Entra ID: user details
+az ad user show --id user@example.com --query '{name:displayName,upn:userPrincipalName,enabled:accountEnabled,last:signInActivity}'
+# AD: user details
+powershell -Command "Get-ADUser -Identity user -Properties LastLogonDate,MemberOf,Enabled | Select Name,LastLogonDate,MemberOf"
+# Okta
+curl "https://<org>.okta.com/api/v1/users/<id>" -H "Authorization: SSWS $OKTA_TOKEN" | jq '{profile, status, lastLogin}'
 ```
 
 ## Verification

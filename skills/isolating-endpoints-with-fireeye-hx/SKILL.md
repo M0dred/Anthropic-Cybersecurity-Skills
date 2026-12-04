@@ -63,7 +63,15 @@ Write the change, operator, ticket, timestamp, rollback, and expiry into the inc
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
+```bash
+# HX: contain endpoint
+curl -X POST "https://<hx>/hx/api/v3/hosts/<host_id>/containment" \
+  -H "Authorization: Bearer $HX_TOKEN" -H "Content-Type: application/json" \
+  -d '{"action":"contain"}'
+# Verify
+curl "https://<hx>/hx/api/v3/hosts/<host_id>" \
+  -H "Authorization: Bearer $HX_TOKEN" | jq '.containment_state'
+```
 
 ## Verification
 

@@ -61,15 +61,12 @@ Record the queries, the hit counts, the false positives, and the coverage gaps.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# Microsoft Defender for Endpoint
-curl -X POST "https://api.securitycenter.microsoft.com/api/machines/<id>/isolate" \
-  -H "Authorization: Bearer $MDE_TOKEN" -H "Content-Type: application/json" \
-  -d '{"Comment":"INC-1234","IsolationType":"Full"}'
-curl "https://api.securitycenter.microsoft.com/api/machines?\$filter=computerDnsName eq 'WEB-01'" \
-  -H "Authorization: Bearer $MDE_TOKEN"
+```kql
+DeviceProcessEvents
+| where Timestamp > ago(24h)
+| where FileName has_any ("powershell.exe","cmd.exe","wscript.exe")
+| summarize Count=count() by DeviceName, FileName, AccountName
+| where Count > 10
 ```
 
 ## Verification

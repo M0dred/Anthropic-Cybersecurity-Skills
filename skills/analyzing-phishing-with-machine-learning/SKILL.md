@@ -61,20 +61,16 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# Microsoft 365
-Get-MessageTrace -SenderAddress attacker@evil.example -StartDate (Get-Date).AddDays(-7)
-New-ComplianceSearch -Name "INC-1234" -ExchangeLocation all -ContentMatchQuery 'from:attacker@evil.example'
-Start-ComplianceSearch -Identity "INC-1234"
-New-ComplianceSearchAction -SearchName "INC-1234" -Purge -PurgeType SoftDelete
-```
-
-```bash
-# Proofpoint TAP / mail gateway
-curl "https://tap.proofpoint.com/v2/siem/messages/blocked?interval=2026-08-30T00:00:00Z/2026-08-31T00:00:00Z" \
-  -H "Authorization: Basic $PP_AUTH"
+```python
+# Score phishing likelihood using header features
+features = {
+  'reply_to_mismatch': 1 if msg.get('Reply-To') != msg.get('From') else 0,
+  'urgency_words': sum(1 for w in ['urgent','immediate','act now'] if w in body.lower()),
+  'has_attachment': 1 if any(p.get_filename() for p in msg.walk()) else 0,
+  'external_sender': 1 if 'example.com' not in msg.get('From','') else 0,
+}
+score = sum(features.values()) / len(features)
+print(f'phishing_score: {score:.2f} features={features}')
 ```
 
 ## Verification

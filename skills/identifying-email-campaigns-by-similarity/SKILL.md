@@ -61,20 +61,15 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# Microsoft 365
-Get-MessageTrace -SenderAddress attacker@evil.example -StartDate (Get-Date).AddDays(-7)
-New-ComplianceSearch -Name "INC-1234" -ExchangeLocation all -ContentMatchQuery 'from:attacker@evil.example'
-Start-ComplianceSearch -Identity "INC-1234"
-New-ComplianceSearchAction -SearchName "INC-1234" -Purge -PurgeType SoftDelete
-```
-
-```bash
-# Proofpoint TAP / mail gateway
-curl "https://tap.proofpoint.com/v2/siem/messages/blocked?interval=2026-08-30T00:00:00Z/2026-08-31T00:00:00Z" \
-  -H "Authorization: Basic $PP_AUTH"
+```python
+# Cluster emails by sender domain and subject similarity
+import email, collections
+from difflib import SequenceMatcher
+msgs = [email.message_from_bytes(open(f,'rb').read()) for f in glob.glob('*.eml')]
+senders = [m.get('From','') for m in msgs]
+domains = [s.split('@')[-1].strip('>') for s in senders]
+clusters = collections.Counter(domains)
+for d,c in clusters.most_common(10): print(f'{c:3d}  {d}')
 ```
 
 ## Verification

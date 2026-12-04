@@ -61,13 +61,13 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Azure: inspect and fix the resource
-az storage account show -g rg-prod -n mystorage --query '{https:enableHttpsTrafficOnly,minTls:minimumTlsVersion,public:allowBlobPublicAccess}'
-az storage account update -g rg-prod -n mystorage --https-only true --min-tls-version TLS1_2 --allow-blob-public-access false
-az aks show -g rg-prod -n aks-prod --query '{rbac:enableRbac,net:networkProfile}'
+# Remove public IP, restrict NSG
+az network public-ip delete -g rg-prod -n public-ip-1
+az network nsg rule update -g rg-prod --nsg-name nsg-web -n allow-ssh \
+  --source-address-prefixes 10.0.0.0/8
+# Check
+az vm list-ip-addresses -g rg-prod --output table
 ```
 
 ## Verification

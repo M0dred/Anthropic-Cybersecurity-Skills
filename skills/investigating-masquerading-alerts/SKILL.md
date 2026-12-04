@@ -61,13 +61,12 @@ State the verdict, the confidence, and the recommended containment.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# Compare process trees across two hosts
-ps -eo pid,ppid,user,comm,args --sort=pid > hostA.txt
-ssh hostB 'ps -eo pid,ppid,user,comm,args --sort=pid' > hostB.txt
-diff -u hostA.txt hostB.txt
+```powershell
+# Detect process masquerading (name vs path mismatch)
+Get-CimInstance Win32_Process |
+  Where-Object { $_.Name -notmatch '\.exe$' -or $_.ExecutablePath -notmatch "\$($_.Name)" } |
+  Select ProcessId, Name, ExecutablePath |
+  Format-Table -AutoSize
 ```
 
 ## Verification

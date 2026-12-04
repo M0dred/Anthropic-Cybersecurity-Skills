@@ -61,13 +61,13 @@ Write the decision log and the exit criteria.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Rubrik Security Cloud
-curl -X POST "https://<rubrik>/api/v1/fileset/request" \
-  -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" \
-  -d '{"filesetId":"<id>","paths":["/data"]}'
+# Rubrik: list ransomware anomalies
+curl "https://<rubrik>/api/v1/anomaly?anomaly_type=RANSOMWARE" \
+  -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.data[] | {id, anomalyType, snapshotTime}'
+# Get affected filesets
+curl "https://<rubrik>/api/v1/fileset?snapshotTime=<ts>" \
+  -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.data[].name'
 ```
 
 ## Verification

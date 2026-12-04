@@ -61,34 +61,12 @@ Attach the record to the incident and pass the decision to the containment or es
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# PAN-OS: add the value to an External Dynamic List and deny it
-set external-list blocklist type ip
-set external-list blocklist url https://internal.example.com/blocklist.txt
-set rulebase security rules deny-blocklist source [ blocklist ]
-set rulebase security rules deny-blocklist action deny
-commit
-```
-
-```bash
-# Cloudflare: block at the edge
-curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/firewall/access_rules/rules" \
-  -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
-  --data '{"mode":"block","configuration":{"target":"ip","value":"203.0.113.10"},"notes":"INC-1234"}'
-```
-
-```bash
-# BIND RPZ: sinkhole the domain
-cat >> /etc/bind/db.rpz <<'EOF'
-evil.example.  IN  CNAME  .
-EOF
-rndc reload
-
-# Unbound: local block
-echo 'local-zone: "evil.example." always_nxdomain' >> /etc/unbound/unbound.conf
-unbound-control reload
+# URL reputation
+curl -sS "https://www.virustotal.com/api/v3/urls/base64/$(echo -n 'https://evil.example' | base64 -w0)" \
+  -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+# URL scan
+curl -sS "https://urlscan.io/api/v1/search/?q=url:evil.example" | jq '.results[0] | {task, page}'
 ```
 
 ## Verification

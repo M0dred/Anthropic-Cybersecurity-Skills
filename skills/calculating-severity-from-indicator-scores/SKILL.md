@@ -61,11 +61,15 @@ Write the per-factor breakdown and the final band.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# Score an incident from its factors
-python3 scripts/agent.py --input incident.json --out severity.json
+```python
+# Score severity from indicator reputation
+score = 0
+for ind in indicators:
+    if ind['reputation'] == 'malicious': score += 30
+    elif ind['reputation'] == 'suspicious': score += 15
+    elif ind['reputation'] == 'unknown': score += 5
+rating = 'Critical' if score >= 70 else 'High' if score >= 50 else 'Medium' if score >= 30 else 'Low'
+print(f'indicator_score={score} rating={rating}')
 ```
 
 ## Verification

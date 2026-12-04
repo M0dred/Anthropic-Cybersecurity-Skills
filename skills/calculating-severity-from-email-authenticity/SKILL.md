@@ -61,20 +61,16 @@ Write the per-factor breakdown and the final band.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# Microsoft 365
-Get-MessageTrace -SenderAddress attacker@evil.example -StartDate (Get-Date).AddDays(-7)
-New-ComplianceSearch -Name "INC-1234" -ExchangeLocation all -ContentMatchQuery 'from:attacker@evil.example'
-Start-ComplianceSearch -Identity "INC-1234"
-New-ComplianceSearchAction -SearchName "INC-1234" -Purge -PurgeType SoftDelete
-```
-
-```bash
-# Proofpoint TAP / mail gateway
-curl "https://tap.proofpoint.com/v2/siem/messages/blocked?interval=2026-08-30T00:00:00Z/2026-08-31T00:00:00Z" \
-  -H "Authorization: Basic $PP_AUTH"
+```python
+# Score severity based on SPF/DKIM/DMARC + content
+score = 0
+if spf == 'fail': score += 30
+if dkim == 'none': score += 20
+if dmarc == 'fail': score += 25
+if reply_to != from: score += 15
+if has_executable_attachment: score += 10
+rating = 'Critical' if score >= 70 else 'High' if score >= 50 else 'Medium' if score >= 30 else 'Low'
+print(f'score={score} rating={rating}')
 ```
 
 ## Verification

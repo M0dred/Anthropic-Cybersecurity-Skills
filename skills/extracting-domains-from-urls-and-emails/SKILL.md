@@ -61,48 +61,13 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# Microsoft 365
-Get-MessageTrace -SenderAddress attacker@evil.example -StartDate (Get-Date).AddDays(-7)
-New-ComplianceSearch -Name "INC-1234" -ExchangeLocation all -ContentMatchQuery 'from:attacker@evil.example'
-Start-ComplianceSearch -Identity "INC-1234"
-New-ComplianceSearchAction -SearchName "INC-1234" -Purge -PurgeType SoftDelete
-```
-
-```bash
-# Proofpoint TAP / mail gateway
-curl "https://tap.proofpoint.com/v2/siem/messages/blocked?interval=2026-08-30T00:00:00Z/2026-08-31T00:00:00Z" \
-  -H "Authorization: Basic $PP_AUTH"
-```
-
-```bash
-# PAN-OS: add the value to an External Dynamic List and deny it
-set external-list blocklist type ip
-set external-list blocklist url https://internal.example.com/blocklist.txt
-set rulebase security rules deny-blocklist source [ blocklist ]
-set rulebase security rules deny-blocklist action deny
-commit
-```
-
-```bash
-# Cloudflare: block at the edge
-curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/firewall/access_rules/rules" \
-  -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
-  --data '{"mode":"block","configuration":{"target":"ip","value":"203.0.113.10"},"notes":"INC-1234"}'
-```
-
-```bash
-# BIND RPZ: sinkhole the domain
-cat >> /etc/bind/db.rpz <<'EOF'
-evil.example.  IN  CNAME  .
-EOF
-rndc reload
-
-# Unbound: local block
-echo 'local-zone: "evil.example." always_nxdomain' >> /etc/unbound/unbound.conf
-unbound-control reload
+```python
+import re
+text = open('sample.txt').read()
+urls = re.findall(r'https?://([^/\s]+)', text)
+emails = re.findall(r'[^@\s]+@([^\s]+)', text)
+domains = set(u.split('/')[0] for u in urls) | set(emails)
+for d in sorted(domains): print(d)
 ```
 
 ## Verification

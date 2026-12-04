@@ -63,15 +63,14 @@ Write the change, operator, ticket, timestamp, rollback, and expiry into the inc
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# CrowdStrike Falcon
+# Contain
 curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" \
   -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" \
   -d '{"ids":["<device_id>"]}'
-curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WEB-01'" \
-  -H "Authorization: Bearer $CS_TOKEN"
+# Verify status
+curl "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<device_id>" \
+  -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[0].status'
 ```
 
 ## Verification

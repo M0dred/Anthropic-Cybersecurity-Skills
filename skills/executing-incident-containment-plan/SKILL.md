@@ -61,11 +61,14 @@ Write the decision log and the exit criteria.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Track the phase checklist
+# Track the containment phase
 python3 scripts/agent.py --incident INC-1234 --phase contain
+# Isolate endpoint
+curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" \
+  -H "Authorization: Bearer $CS_TOKEN" -d '{"ids":["<id>"]}'
+# Block indicator
+python3 scripts/agent.py --action block --target iptables --value 203.0.113.10 --dry-run
 ```
 
 ## Verification

@@ -63,11 +63,16 @@ Write the change, operator, ticket, timestamp, rollback, and expiry into the inc
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Intune / MDM device lookup
-az rest --method GET --url "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices?\$filter=userPrincipalName eq 'user@example.com'"
+# Intune: isolate device
+az rest --method POST --url "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices/<id>/wipe" \
+  --body '{"keepUserData":false}'
+# Or just mark as non-compliant
+az rest --method PATCH --url "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices/<id>" \
+  --body '{"complianceState":"nonCompliant"}'
+# CrowdStrike: contain
+curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" \
+  -H "Authorization: Bearer $CS_TOKEN" -d '{"ids":["<device_id>"]}'
 ```
 
 ## Verification

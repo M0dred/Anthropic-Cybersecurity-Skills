@@ -57,11 +57,16 @@ Produce the inventory with provenance and gaps.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Intune / MDM device lookup
-az rest --method GET --url "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices?\$filter=userPrincipalName eq 'user@example.com'"
+# Intune: list devices for a user
+az rest --method GET --url "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices?\$filter=userPrincipalName eq 'user@example.com'" \
+  | jq '.value[] | {deviceName, operatingSystem, complianceState, lastSyncDateTime}'
+# Entra: registered devices
+az ad user registered-devices list --id user@example.com \
+  --query '[].{name:displayName,os:deviceId}' -o table
+# Okta
+curl "https://<org>.okta.com/api/v1/users/<id>/devices" \
+  -H "Authorization: SSWS $OKTA_TOKEN" | jq '.data[] | {deviceType, platform}'
 ```
 
 ## Verification

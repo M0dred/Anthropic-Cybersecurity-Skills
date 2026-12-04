@@ -61,13 +61,11 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```powershell
-# Veeam Backup & Replication
 Connect-VBRServer -Server vbr.example.com
-Start-VBRInstantRecovery -RestorePoint (Get-VBRRestorePoint -Name "VM-01") -VMName "VM-01-restored"
-Start-VBRScanBackup -RestorePoint (Get-VBRRestorePoint -Name "VM-01")
+$rp = Get-VBRRestorePoint -Name "VM-01" | Sort-Object CreationTime -Descending | Select-Object -First 1
+Start-VBRScanBackup -RestorePoint $rp
+Get-VBRScanBackupTask | Select Status, Progress
 ```
 
 ## Verification

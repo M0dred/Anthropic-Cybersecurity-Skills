@@ -61,13 +61,11 @@ State the verdict, the confidence, and the recommended containment.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# Compare process trees across two hosts
-ps -eo pid,ppid,user,comm,args --sort=pid > hostA.txt
-ssh hostB 'ps -eo pid,ppid,user,comm,args --sort=pid' > hostB.txt
-diff -u hostA.txt hostB.txt
+```powershell
+# Investigate alerts from on-host static analysis
+Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1001} -MaxEvents 50 |
+  Select-Object TimeCreated, @{n='App';e={$_.Properties[0].Value}}, @{n='Desc';e={$_.Properties[1].Value}} |
+  Sort-Object TimeCreated -Descending | Format-Table
 ```
 
 ## Verification

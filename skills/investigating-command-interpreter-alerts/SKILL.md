@@ -61,12 +61,15 @@ State the verdict, the confidence, and the recommended containment.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```powershell
-# Windows: decode and inspect a command line
-Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=1} -MaxEvents 50 |
-  Select-Object TimeCreated, @{n='Image';e={$_.Properties[4].Value}}, @{n='Cmd';e={$_.Properties[10].Value}}
+# Hunt for suspicious cmd.exe and powershell.exe executions
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4688} -MaxEvents 500 |
+  Where-Object { $_.Properties[5].Value -match 'cmd\.exe|powershell\.exe' } |
+  Select-Object TimeCreated,
+    @{n='Parent';e={$_.Properties[13].Value}},
+    @{n='Process';e={$_.Properties[5].Value}},
+    @{n='CmdLine';e={$_.Properties[8].Value}} |
+  Sort-Object TimeCreated -Descending | Format-Table -AutoSize
 ```
 
 ## Verification

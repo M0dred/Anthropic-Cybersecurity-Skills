@@ -61,20 +61,12 @@ Move to evidence storage, verify the hash after transfer, and restrict access.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```powershell
-# Microsoft 365
-Get-MessageTrace -SenderAddress attacker@evil.example -StartDate (Get-Date).AddDays(-7)
-New-ComplianceSearch -Name "INC-1234" -ExchangeLocation all -ContentMatchQuery 'from:attacker@evil.example'
-Start-ComplianceSearch -Identity "INC-1234"
-New-ComplianceSearchAction -SearchName "INC-1234" -Purge -PurgeType SoftDelete
-```
-
-```bash
-# Proofpoint TAP / mail gateway
-curl "https://tap.proofpoint.com/v2/siem/messages/blocked?interval=2026-08-30T00:00:00Z/2026-08-31T00:00:00Z" \
-  -H "Authorization: Basic $PP_AUTH"
+# Get the full email thread by Message-ID
+$mid = "<original@example.com>"
+Get-MessageTrace -StartDate (Get-Date).AddDays(-30) |
+  Where-Object { $_.MessageId -like "*$mid*" -or $_.Subject -like "*$($subject)*" } |
+  Sort-Object Received | Select-Object Received, SenderAddress, Subject
 ```
 
 ## Verification

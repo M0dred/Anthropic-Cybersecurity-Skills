@@ -61,15 +61,13 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# CrowdStrike Falcon
-curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" \
-  -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" \
-  -d '{"ids":["<device_id>"]}'
-curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WEB-01'" \
-  -H "Authorization: Bearer $CS_TOKEN"
+# Verify containment status
+curl "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<device_id>" \
+  -H "Authorization: Bearer $CS_TOKEN" | jq '{status: .resources[0].status, last_seen: .resources[0].last_seen}'
+# Check telemetry is still flowing
+curl "https://api.crowdstrike.com/detect/queries/detects/v1?filter=device.device_id:'<id>'&limit=1" \
+  -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[0].timestamp'
 ```
 
 ## Verification

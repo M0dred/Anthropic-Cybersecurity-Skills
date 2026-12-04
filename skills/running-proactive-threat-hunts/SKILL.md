@@ -61,11 +61,12 @@ Write the decision log and the exit criteria.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```spl
-index=* ("203.0.113.10" OR "evil.example")
-| stats count by host, user
+index=* earliest=-24h
+  (EventCode=4688 OR EventCode=4104)
+  (CommandLine="*powershell*encoded*" OR CommandLine="*frombase64*")
+| stats count by host, user, CommandLine
+| where count > 5
 | sort -count
 ```
 

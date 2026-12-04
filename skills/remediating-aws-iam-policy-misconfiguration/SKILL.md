@@ -61,14 +61,14 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# AWS: inspect and fix the resource
-aws cloudtrail describe-trails --query 'trailList[].{Name:Name,S3:S3BucketName,Multi:IsMultiRegionTrail}'
-aws cloudtrail update-trail --name management-trail --is-multi-region-trail --enable-log-file-validation
-aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0
-aws iam get-policy-version --policy-arn arn:aws:iam::123456789012:policy/Example --version-id v3
+# Find wildcard policies
+aws iam list-policies --scope Local --query 'Policies[].[PolicyName,Arn]' --output table
+# Check for inline policies with wildcards
+aws iam list-user-policies --user-name $USERNAME
+aws iam get-user-policy --user-name $USERNAME --policy-name $POLICY
+# Fix: create a least-privilege policy
+aws iam create-policy --policy-name least-privilege --policy-document file://policy.json
 ```
 
 ## Verification

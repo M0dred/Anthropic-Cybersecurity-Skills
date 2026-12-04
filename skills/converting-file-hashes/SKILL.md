@@ -61,24 +61,16 @@ Attach the record to the incident and pass the decision to the containment or es
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# CrowdStrike Falcon
-curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" \
-  -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" \
-  -d '{"ids":["<device_id>"]}'
-curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WEB-01'" \
-  -H "Authorization: Bearer $CS_TOKEN"
-```
-
-```bash
-# Microsoft Defender for Endpoint
-curl -X POST "https://api.securitycenter.microsoft.com/api/machines/<id>/isolate" \
-  -H "Authorization: Bearer $MDE_TOKEN" -H "Content-Type: application/json" \
-  -d '{"Comment":"INC-1234","IsolationType":"Full"}'
-curl "https://api.securitycenter.microsoft.com/api/machines?\$filter=computerDnsName eq 'WEB-01'" \
-  -H "Authorization: Bearer $MDE_TOKEN"
+```python
+# Convert between MD5, SHA-1, SHA-256
+import hashlib
+data = open('sample.bin','rb').read()
+print(f'md5:    {hashlib.md5(data).hexdigest()}')
+print(f'sha1:   {hashlib.sha1(data).hexdigest()}')
+print(f'sha256: {hashlib.sha256(data).hexdigest()}')
+# Or verify a known hash
+expected = 'd41d8cd98f00b204e9800998ecf8427e'
+print('match' if hashlib.md5(data).hexdigest() == expected else 'mismatch')
 ```
 
 ## Verification

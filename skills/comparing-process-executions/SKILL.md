@@ -61,13 +61,11 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
+```powershell
 # Compare process trees across two hosts
-ps -eo pid,ppid,user,comm,args --sort=pid > hostA.txt
-ssh hostB 'ps -eo pid,ppid,user,comm,args --sort=pid' > hostB.txt
-diff -u hostA.txt hostB.txt
+$s1 = Get-CimInstance Win32_Process -ComputerName HOST1 | Select ProcessId,ParentProcessId,Name,CommandLine
+$s2 = Get-CimInstance Win32_Process -ComputerName HOST2 | Select ProcessId,ParentProcessId,Name,CommandLine
+Compare-Object $s1 $s2 -Property Name,CommandLine | Format-Table -AutoSize
 ```
 
 ## Verification

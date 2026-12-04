@@ -61,11 +61,11 @@ Write the decision log and the exit criteria.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# Track the phase checklist
-python3 scripts/agent.py --incident INC-1234 --phase contain
+```text
+1. Preparation: IR plan, team, tools, communication templates
+2. Detection & Analysis: confirm, scope, prioritize
+3. Containment, Eradication & Recovery: contain, remove, restore
+4. Post-Incident Activity: lessons learned, report, improve
 ```
 
 ## Verification

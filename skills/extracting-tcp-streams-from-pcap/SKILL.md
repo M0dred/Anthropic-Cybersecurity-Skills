@@ -61,13 +61,12 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-tshark -r capture.pcapng -Y 'dns' -T fields -e dns.qry.name | sort | uniq -c | sort -rn
-tshark -r capture.pcapng -Y 'http.request' -T fields -e http.host -e http.request.uri
-tshark -r capture.pcapng -Y 'tls.handshake.extensions_server_name' \
-  -T fields -e tls.handshake.extensions_server_name
+# Reassemble TCP streams
+tshark -r capture.pcapng -z "follow,tcp,ascii,0" > stream_0.txt
+tshark -r capture.pcapng -z "follow,tcp,ascii,1" > stream_1.txt
+# List all streams
+tshark -r capture.pcapng -q -z conv,tcp
 ```
 
 ## Verification

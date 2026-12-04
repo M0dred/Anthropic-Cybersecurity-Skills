@@ -61,21 +61,12 @@ Move to evidence storage, verify the hash after transfer, and restrict access.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# WinRM collection
-$s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
-Invoke-Command -Session $s -ScriptBlock { Get-Process | Export-Csv C:\evidence\processes.csv }
-Copy-Item -FromSession $s -Path C:\evidence\processes.csv -Destination .\evidence\
-```
-
 ```bash
-# Linux collection
-ps auxf > /evidence/ps.txt
+# Collect memory, processes, and network from a host
+sudo dd if=/proc/kcore of=/evidence/memory.raw bs=1M status=progress
+ps auxf > /evidence/processes.txt
 ss -tunap > /evidence/sockets.txt
-sudo dd if=/proc/kcore of=/evidence/memory.raw bs=1M
-sudo tar czf /evidence/etc.tar.gz /etc
+sha256sum /evidence/* > /evidence/manifest.sha256
 ```
 
 ## Verification

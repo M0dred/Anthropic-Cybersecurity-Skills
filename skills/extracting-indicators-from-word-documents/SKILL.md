@@ -61,13 +61,14 @@ Write findings with the evidence path, the commands used, and the limits of the 
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```python
+# Extract IOC from DOCX
 import zipfile, re
-with zipfile.ZipFile("sample.docx") as z:
-    xml = z.read("word/document.xml").decode("utf-8", "replace")
-print(re.findall(r"https?://[^<\s]+", xml))
+with zipfile.ZipFile('doc.docx') as z:
+    xml = z.read('word/document.xml').decode('utf-8','replace')
+urls = re.findall(r'https?://[^<\s]+', xml)
+domains = re.findall(r'\b[a-z0-9-]+\.[a-z]{2,}\b', xml)
+print(f'urls={len(urls)} domains={len(domains)}')
 ```
 
 ## Verification

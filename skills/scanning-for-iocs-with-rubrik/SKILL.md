@@ -61,13 +61,14 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Rubrik Security Cloud
+# Rubrik: scan fileset for IOC
 curl -X POST "https://<rubrik>/api/v1/fileset/request" \
   -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" \
-  -d '{"filesetId":"<id>","paths":["/data"]}'
+  -d '{"filesetId":"<id>","paths":["/data"],"iocs":["<sha256>"]}'
+# Get results
+curl "https://<rubrik>/api/v1/fileset/request/<request_id>" \
+  -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.result.matches'
 ```
 
 ## Verification

@@ -61,28 +61,10 @@ Record the queries, the hit counts, the false positives, and the coverage gaps.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```spl
-index=windows EventCode=4625
-| stats count by src_ip, user
-| where count > 10
-```
-
-```kql
-SecurityEvent
-| where EventID == 4625
-| summarize FailedLogons = count() by IpAddress, Account
-| where FailedLogons > 10
-```
-
-```sql
-SELECT sourceip, username, COUNT(*) AS failures
-FROM events
-WHERE eventid = 4625
-GROUP BY sourceip, username
-HAVING COUNT(*) > 10
-LAST 24 HOURS
+index=* ("203.0.113.10" OR "evil.example" OR "<sha256>")
+| stats count by index, sourcetype, host
+| sort -count
 ```
 
 ## Verification

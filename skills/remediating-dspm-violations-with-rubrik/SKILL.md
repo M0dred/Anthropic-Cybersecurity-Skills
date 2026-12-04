@@ -61,13 +61,14 @@ Write the change, the approver, the verification, and the rollback.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
 ```bash
-# Rubrik Security Cloud
-curl -X POST "https://<rubrik>/api/v1/fileset/request" \
+# Rubrik: list DSPM violations
+curl "https://<rubrik>/api/v1/dspm/violations?status=OPEN" \
+  -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.violations[] | {id, policyName, resourceType}'
+# Mark as remediated
+curl -X PATCH "https://<rubrik>/api/v1/dspm/violations/<id>" \
   -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" \
-  -d '{"filesetId":"<id>","paths":["/data"]}'
+  -d '{"status":"REMEDIATED"}'
 ```
 
 ## Verification

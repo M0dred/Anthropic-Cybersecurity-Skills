@@ -61,20 +61,14 @@ Record the queries, the hit counts, the false positives, and the coverage gaps.
 
 ## Platform Commands
 
-The commands below are the platform-native equivalents for this procedure.
-
-```powershell
-# Microsoft 365
-Get-MessageTrace -SenderAddress attacker@evil.example -StartDate (Get-Date).AddDays(-7)
-New-ComplianceSearch -Name "INC-1234" -ExchangeLocation all -ContentMatchQuery 'from:attacker@evil.example'
-Start-ComplianceSearch -Identity "INC-1234"
-New-ComplianceSearchAction -SearchName "INC-1234" -Purge -PurgeType SoftDelete
-```
-
-```bash
-# Proofpoint TAP / mail gateway
-curl "https://tap.proofpoint.com/v2/siem/messages/blocked?interval=2026-08-30T00:00:00Z/2026-08-31T00:00:00Z" \
-  -H "Authorization: Basic $PP_AUTH"
+```kql
+// Hunt for NOBELIUM spearphishing indicators
+EmailEvents
+| where Timestamp > ago(30d)
+| where SenderFromAddress has_any ("solarwinds","microsoft.com") or
+        Subject has_any ("invoice","password","update")
+| project Timestamp, SenderFromAddress, Subject, RecipientEmailAddress
+| join kind=inner (DeviceNetworkEvents | where RemoteIP in ("13.64.190.132","18.220.85.42")) on RemoteIP
 ```
 
 ## Verification
