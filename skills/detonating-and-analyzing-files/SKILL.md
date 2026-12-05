@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Multi-engine sandbox.
 
-Hash it before analysis and work on a copy.
+### Step 1: Submit for analysis
+Upload to sandbox.
 
-### Step 2: Parse
+```bash
+curl -X POST "https://www.virustotal.com/api/v3/files" -H "x-apikey: $VT_KEY" -F "file=@sample.bin"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Get full report
+Pull behavior analysis.
 
-### Step 3: Extract
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>/behaviour_summary" -H "x-apikey: $VT_KEY" | jq '.data.attributes'
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract IOCs
+Pull domains, IPs, mutexes.
 
-### Step 4: Normalize
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>/behaviour_summary" -H "x-apikey: $VT_KEY" | jq '.data.attributes | {dns_lookups, http_requests, mutexes}'
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Cross-reference
+Check if hash is known.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>" -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+```
+Platform Commands
 
 ```bash
 # Submit to sandbox and get full analysis
@@ -78,12 +87,9 @@ curl "https://www.virustotal.com/api/v3/files/<sha256>/behaviour_summary" \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not extracting IOCs from behavior.
+- Trusting single engine verdict.
+- Not cross-referencing with other sources.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

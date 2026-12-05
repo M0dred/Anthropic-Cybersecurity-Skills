@@ -40,38 +40,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Post-quantum crypto.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Inventory crypto assets
+Find all crypto usage.
 
-### Step 2: Execute the procedure
+```bash
+nmap --script ssl-enum-ciphers -p 443 10.0.0.0/24
+grep -rE "RSA|ECDSA|DH|sha1|md5" --include="*.yaml" --include="*.json" .
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Identify long-lived data
+Classify by required secrecy duration.
 
-### Step 3: Verify
+```bash
+grep -rE "(PHI|PII|cardholder|SSN)" --include="*.json" . | head -20
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Plan hybrid migration
+Implement PQC alongside classical.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
+```bash
+openssl s_client -groups X25519MLKEM768 -connect host:443
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not inventorying all crypto assets.
+- Ignoring data classification.
+- Not planning for hybrid transition.
+- Not testing PQC compatibility.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

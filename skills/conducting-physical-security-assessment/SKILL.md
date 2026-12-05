@@ -40,38 +40,58 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Physical security.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Verify authorization
+Confirm scope and authorization.
 
-### Step 2: Execute the procedure
+```text
+[ ] Written authorization
+[ ] Scope defined
+[ ] Contact list
+[ ] Safety briefing
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Test badge access
+Attempt unauthorized entry.
 
-### Step 3: Verify
+```text
+1. Tailgating test at main entrance
+2. Badge cloning with Proxmark3
+3. Door prop test at fire exit
+4. Visitor badge scope check
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Test surveillance
+Check camera coverage.
 
-### Step 4: Record
+```text
+1. Verify cameras cover all entrances
+2. Check blind spots
+3. Verify recording is active
+4. Test alarm triggers
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Report findings
+Document gaps with evidence.
 
-## Verification
+```text
+1. Timestamped photos
+2. Access logs
+3. Camera coverage map
+4. Remediation recommendations
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Testing without authorization.
+- Not documenting with evidence.
+- Ignoring safety - physical tests have risks.
+- Not checking for social engineering vectors.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

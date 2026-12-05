@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Digital Defense Frontline.
 
-Hash it before analysis and work on a copy.
+### Step 1: List assets
+Get asset inventory.
 
-### Step 2: Parse
+```bash
+curl -sS "https://api.digitaldefense.com/v1/assets?ip=203.0.113.10" -H "Authorization: Bearer $DD_TOKEN" | jq '.assets[] | {id, hostname, vulnerabilities}'
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Trigger scan
+Start vulnerability scan.
 
-### Step 3: Extract
+```bash
+curl -X POST "https://api.digitaldefense.com/v1/scans" -H "Authorization: Bearer $DD_TOKEN" -H "Content-Type: application/json" -d '{"targets":["203.0.113.10"],"profile":"standard"}'
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Get results
+Fetch scan findings.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
+```bash
+curl -sS "https://api.digitaldefense.com/v1/scans/$SCAN_ID" -H "Authorization: Bearer $DD_TOKEN" | jq '.results[]'
+```
+Vendor Variants
 
 ### Digital Defense FrontlineVM - Scan Asset Not Recently Scanned
 
@@ -88,12 +90,9 @@ curl -sS -X POST "https://api.digitaldefense.com/v1/scans" \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not waiting for scan completion.
+- Not checking scan coverage.
+- Ignoring scan credentials security.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

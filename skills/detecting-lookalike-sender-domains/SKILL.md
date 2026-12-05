@@ -39,27 +39,37 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Domain analysis.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Generate lookalikes
+Create similar domain list.
 
-### Step 2: Translate to queries
+```bash
+dnstwist --registered example.com | head -30
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Check registration date
+Newly registered = high risk.
 
-### Step 3: Run and triage
+```bash
+whois rnicrosoft.com | grep -i creation
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Check string similarity
+Measure visual similarity.
 
-### Step 4: Pivot
+```bash
+python3 -c "from difflib import SequenceMatcher; print(SequenceMatcher(None,'microsoft.com','rnicrosoft.com').ratio())"
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
+### Step 4: Check DNS records
+Verify MX and SPF.
 
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+```bash
+dig +short lookalike.example MX
+dig +short lookalike.example TXT
+```
+Platform Commands
 
 ```bash
 dnstwist --registered example.com | head -30
@@ -75,12 +85,10 @@ python3 -c "from difflib import SequenceMatcher; print(SequenceMatcher(None,'mic
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Not checking registration date.
+- Ignoring homoglyph attacks - visual similarity matters.
+- Not checking DNS for email infrastructure.
+- Not recording the similarity score.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

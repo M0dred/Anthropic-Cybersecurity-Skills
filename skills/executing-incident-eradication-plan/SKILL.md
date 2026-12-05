@@ -39,27 +39,48 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to IR framework.
 
-Verify the facts that justify this phase.
+### Step 1: Identify persistence
+Find all persistence mechanisms.
 
-### Step 2: Plan
+```text
+[ ] Scheduled tasks
+[ ] Services
+[ ] Run keys
+[ ] WMI subscriptions
+[ ] Cron jobs
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Remove payload
+Delete malicious files.
 
-### Step 3: Execute
+```bash
+# Quarantine first, then delete
+# Use EDR file quarantine API
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Reset credentials
+Reset all compromised credentials.
 
-### Step 4: Verify
+```bash
+# Reset passwords, revoke sessions, rotate keys
+```
 
-Confirm the phase objective is met.
+### Step 4: Patch exploited path
+Apply the missing patch.
 
-### Step 5: Record
+```bash
+# Apply vendor patch or config fix
+```
 
-Write the decision log and the exit criteria.
+### Step 5: Rescan and confirm
+Verify clean state.
 
-## Platform Commands
+```bash
+# Full endpoint scan, check for IOCs
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +97,10 @@ python3 scripts/agent.py --incident INC-1234 --phase eradicate
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Removing files but not persistence - it restarts.
+- Not resetting credentials - attacker returns.
+- Not patching - same exploit works again.
+- No verification scan after eradication.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

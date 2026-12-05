@@ -40,38 +40,47 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Deepfake detection.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Run automated detection
+Submit to detector.
 
-### Step 2: Execute the procedure
+```bash
+curl -X POST "https://api.sensity.ai/v1/detect" -H "Authorization: Bearer $SENSITY_KEY" -F "media=@suspicious.mp4"
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Analyze metadata
+Check creation tools.
 
-### Step 3: Verify
+```bash
+exiftool suspicious.mp4 | grep -E "CreateDate|Software|Encoder"
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Analyze frames
+Extract and examine.
 
-### Step 4: Record
+```bash
+ffmpeg -i suspicious.mp4 -vf "select='gt(scene,0.3)'" -vsync vfr frames/%04d.png
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Analyze audio
+Check for synthesis artifacts.
 
-## Verification
+```bash
+ffmpeg -i suspicious.mp4 -vn -ac 1 audio.wav
+python3 -c "import librosa,numpy as np; y,sr=librosa.load('audio.wav'); print('rms',np.sqrt(np.mean(y**2)))"
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Only checking one detection method.
+- Not analyzing audio.
+- Ignoring metadata.
+- Not preserving original.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

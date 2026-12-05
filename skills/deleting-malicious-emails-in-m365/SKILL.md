@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Microsoft 365.
 
-Verify the facts that justify this phase.
+### Step 1: Create compliance search
+Search for malicious messages.
 
-### Step 2: Plan
+```powershell
+New-ComplianceSearch -Name "INC-1234" -ExchangeLocation all -ContentMatchQuery 'from:attacker@evil.example'
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Run search
+Start the search.
 
-### Step 3: Execute
+```powershell
+Start-ComplianceSearch -Identity "INC-1234"
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Purge messages
+Delete found messages.
 
-### Step 4: Verify
+```powershell
+New-ComplianceSearchAction -SearchName "INC-1234" -Purge -PurgeType SoftDelete
+```
 
-Confirm the phase objective is met.
+### Step 4: Verify purge
+Confirm messages are gone.
 
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Vendor Variants
+```powershell
+Get-ComplianceSearch -Identity "INC-1234" | Select Status, ItemCount
+```
+Vendor Variants
 
 ### Exchange 2016 Search and Delete
 
@@ -195,12 +204,10 @@ Get-ComplianceSearch -Identity "INC-1234" | Select Status, ItemCount
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not waiting for search to complete.
+- Purging without checking results.
+- Not notifying affected users.
+- Not checking for auto-forwarding rules.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

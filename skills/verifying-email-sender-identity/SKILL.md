@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Email authentication.
 
-Hash it before analysis and work on a copy.
+### Step 1: Check SPF
+Verify sender IP authorization.
 
-### Step 2: Parse
+```bash
+dig +short evil.example TXT | grep spf
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Check DKIM
+Verify signature.
 
-### Step 3: Extract
+```bash
+dig +short <selector>._domainkey.evil.example TXT
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Check DMARC
+Verify alignment policy.
 
-### Step 4: Normalize
+```bash
+dig +short _dmarc.evil.example TXT
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Check headers
+Read Authentication-Results.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+grep -i "Authentication-Results" message.eml
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -98,12 +107,9 @@ curl "https://tap.proofpoint.com/v2/siem/messages/blocked?interval=2026-08-30T00
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all three records.
+- Ignoring alignment between SPF and From domain.
+- Not checking DKIM selector validity.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

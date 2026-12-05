@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Tor network.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Check Tor exit nodes
+Query bulk exit list.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://check.torproject.org/torbulkexitlist" | grep -c "203.0.113.10"
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Check .onion domains
+Query onion service.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://onion.ws/api/v1/domain/evil.onion" 2>/dev/null | head -5
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check reputation
+Combine with other sources.
 
-### Step 4: Score confidence
-
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+python3 scripts/agent.py --type ip --value 203.0.113.10
+```
+Platform Commands
 
 ```bash
 # Check if IP is a Tor exit node
@@ -76,12 +78,9 @@ curl -sS "https://onion.ws/api/v1/domain/evil.onion" 2>/dev/null | head -5
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not checking both exit nodes and onion services.
+- Ignoring that Tor exit nodes change frequently.
+- Not recording lookup time.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

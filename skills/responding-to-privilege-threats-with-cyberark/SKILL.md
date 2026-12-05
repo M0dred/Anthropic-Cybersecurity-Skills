@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to CyberArk EPM.
 
-Verify the facts that justify this phase.
+### Step 1: Get agent status
+Check endpoint state.
 
-### Step 2: Plan
+```bash
+curl -sS "https://<epm>/api/agents?filter=computerName:WEB-01" -H "Authorization: Bearer $EPM_TOKEN" | jq '.agents[] | {id, name, status}'
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: List policy violations
+Find privilege abuse.
 
-### Step 3: Execute
+```bash
+curl -sS "https://<epm>/api/policyviolations?severity=high" -H "Authorization: Bearer $EPM_TOKEN"
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Check session recording
+Review recorded privileged sessions.
 
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Vendor Variants
+```bash
+curl -sS "https://<epm>/api/sessions?user=$USER" -H "Authorization: Bearer $EPM_TOKEN" | jq '.sessions[] | {startTime, commands}'
+```
+Vendor Variants
 
 ### CyberArk Deactivate EPM SOC Response
 
@@ -104,12 +106,9 @@ curl -sS "https://<epm>/api/policyviolations?severity=high" \
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not checking session recordings.
+- Not correlating with SIEM data.
+- Ignoring policy violation context.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

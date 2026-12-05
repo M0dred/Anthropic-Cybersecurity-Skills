@@ -39,27 +39,43 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Cloud provider.
 
-Verify the facts that justify this phase.
+### Step 1: Identify exfiltration path
+Find how data left.
 
-### Step 2: Plan
+```bash
+# S3
+aws s3api get-bucket-logging --bucket $BUCKET
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=GetObject --max-results 50
 
-List the actions, the owner, and the expected effect.
+# Azure
+az storage blob list --account-name $ACCOUNT --query '[].{name:name,properties:properties}'
+```
 
-### Step 3: Execute
+### Step 2: Check for presigned URLs
+Look for temporary access grants.
 
-Perform the actions, capturing output and timestamps.
+```bash
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=GeneratePresignedUrl --max-results 20
+```
 
-### Step 4: Verify
+### Step 3: Block egress
+Stop further exfiltration.
 
-Confirm the phase objective is met.
+```bash
+# AWS: revoke IAM keys, disable access
+aws iam update-access-key --access-key-id $KEY --user-name $USER --status Inactive
+```
 
-### Step 5: Record
+### Step 4: Preserve evidence
+Snapshot before remediation.
 
-Write the decision log and the exit criteria.
-
-## Platform Commands
+```bash
+aws s3api create-bucket --bucket forensics-$ACCOUNT
+aws s3 sync s3://$BUCKET s3://forensics-$BUCKET
+```
+Platform Commands
 
 ```bash
 # Find large S3 GET/PUT events
@@ -77,12 +93,10 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,Attribut
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Blocking before preserving evidence.
+- Not checking for presigned URLs.
+- Ignoring insider threat - legitimate user may be exfiltrating.
+- Not notifying data owner.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

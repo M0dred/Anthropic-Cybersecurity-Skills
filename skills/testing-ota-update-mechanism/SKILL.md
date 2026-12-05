@@ -40,38 +40,51 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to IoT OTA.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Intercept update traffic
+Capture update URL and signature.
 
-### Step 2: Execute the procedure
+```bash
+tshark -i eth0 -Y "http.request or tls.handshake" -T fields -e http.host -e http.request.uri
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Verify signature enforcement
+Test tampered update rejection.
 
-### Step 3: Verify
+```text
+1. Download firmware update
+2. Tamper one byte
+3. Re-sign with untrusted key
+4. Attempt update - device must reject
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Check rollback protection
+Test downgrade rejection.
 
-### Step 4: Record
+```text
+1. Install newer version
+2. Attempt older signed version
+3. Device must reject downgrade
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Verify TLS
+Check encrypted transport.
 
-## Verification
+```bash
+openssl s_client -connect device:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not testing signature enforcement.
+- Not checking rollback protection.
+- Ignoring certificate validation.
+- Not testing with real device.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Kubernetes.
 
-Verify the facts that justify this phase.
+### Step 1: Identify malicious pod
+Find suspicious pods.
 
-### Step 2: Plan
+```bash
+kubectl get pods -A -o wide | grep -iE "suspicious|malicious|crypto"
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Get pod details
+Inspect the pod.
 
-### Step 3: Execute
+```bash
+kubectl describe pod $POD_NAME -n $NAMESPACE
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Capture evidence
+Get logs and exec output.
 
-### Step 4: Verify
+```bash
+kubectl logs $POD_NAME -n $NAMESPACE --previous > pod-logs.txt
+kubectl exec $POD_NAME -n $NAMESPACE -- ps aux > pod-processes.txt
+```
 
-Confirm the phase objective is met.
+### Step 4: Isolate and delete
+Cordon node and delete pod.
 
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Platform Commands
+```bash
+kubectl cordon $NODE_NAME
+kubectl delete pod $POD_NAME -n $NAMESPACE --grace-period=0
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -79,12 +90,10 @@ kubectl cordon node-01
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Deleting without capturing evidence.
+- Not checking for other malicious pods.
+- Ignoring node-level compromise.
+- Not scanning the container image.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

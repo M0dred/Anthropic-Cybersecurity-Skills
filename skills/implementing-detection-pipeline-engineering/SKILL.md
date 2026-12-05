@@ -40,38 +40,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Security data pipeline.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Design pipeline stages
+Define the flow.
 
-### Step 2: Execute the procedure
+```text
+sources -> collectors -> normalization -> enrichment -> routing -> SIEM/lake
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Implement normalization
+Map to OCSF/ECS.
 
-### Step 3: Verify
+```python
+event = {"src_ip":"203.0.113.10","action":"blocked"}
+ecs = {"source":{"ip":event["src_ip"]},"event":{"action":event["action"]}}
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Monitor health
+Track lag and drop rates.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
+```bash
+curl -sS "$PIPELINE_API/health" | jq '.sources[] | {name, lag_seconds, drop_rate}'
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not defining stages clearly.
+- Ignoring data quality at source.
+- Not monitoring pipeline health.
+- Not planning for scale.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

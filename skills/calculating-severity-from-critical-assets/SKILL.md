@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Collect inputs
+The steps below are specific to Asset criticality.
 
-Gather each factor from its authoritative source.
+### Step 1: Identify affected assets
+Find which assets are impacted.
 
-### Step 2: Normalize
+```bash
+# Query CMDB for criticality
+jq '.assets[] | select(.criticality=="high" or .criticality=="crown-jewel")' affected.json
+```
 
-Map raw values to the model's scale.
+### Step 2: Score by criticality
+Weight score by asset importance.
 
-### Step 3: Weight and sum
+```python
+weights = {"crown-jewel": 1.0, "high": 0.8, "medium": 0.5, "low": 0.2}
+score = sum(weights.get(a["criticality"], 0.5) for a in affected) / len(affected)
+```
 
-Apply the weights and compute the total.
+### Step 3: Map to severity band
+Determine final severity.
 
-### Step 4: Apply modifiers
-
-Adjust for active status, data class, repeat, and confidence.
-
-### Step 5: Explain
-
-Write the per-factor breakdown and the final band.
-
-## Platform Commands
+```python
+rating = "Critical" if score >= 0.8 else "High" if score >= 0.6 else "Medium" if score >= 0.4 else "Low"
+print(f"asset_score={score:.2f} rating={rating}")
+```
+Platform Commands
 
 ```python
 # Score severity weighted by asset criticality
@@ -77,12 +82,9 @@ print(f'asset_score={score:.2f} rating={rating}')
 - The rationale is attached to the record.
 
 ## Common Pitfalls
-
-- Scoring without a model.
-- Letting confidence inflate the score.
-- Never recalculating after facts change.
-- Hiding the rationale behind a single number.
-
+- Not identifying all affected assets.
+- Ignoring asset ownership - who is impacted?
+- Not checking business impact of the asset.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,30 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Process analysis.
 
-Hash it before analysis and work on a copy.
+### Step 1: Collect process trees
+Get process list from both hosts.
 
-### Step 2: Parse
+```powershell
+$s1 = Get-CimInstance Win32_Process -ComputerName HOST1 | Select ProcessId,ParentProcessId,Name,CommandLine
+$s2 = Get-CimInstance Win32_Process -ComputerName HOST2 | Select ProcessId,ParentProcessId,Name,CommandLine
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Compare outputs
+Find differences.
 
-### Step 3: Extract
+```powershell
+Compare-Object $s1 $s2 -Property Name,CommandLine | Format-Table -AutoSize
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Identify anomalies
+Focus on processes only on one host.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```powershell
+Compare-Object $s1 $s2 -Property Name,CommandLine | Where-Object SideIndicator -eq "=>"
+```
+Platform Commands
 
 ```powershell
 # Compare process trees across two hosts
@@ -76,12 +79,9 @@ Compare-Object $s1 $s2 -Property Name,CommandLine | Format-Table -AutoSize
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not collecting from the right hosts.
+- Ignoring timing - order matters.
+- Not checking parent processes.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

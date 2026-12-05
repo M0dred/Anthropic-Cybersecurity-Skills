@@ -40,38 +40,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Zoom.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Check meeting settings
+Verify security configuration.
 
-### Step 2: Execute the procedure
+```bash
+curl -sS "https://api.zoom.us/v2/users/me/settings" -H "Authorization: Bearer $ZOOM_TOKEN" | jq '{waiting_room, require_password_for_scheduling_new_meetings, embed_password_in_join_link}'
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Enable waiting room
+Prevent Zoom bombing.
 
-### Step 3: Verify
+```bash
+curl -X PATCH "https://api.zoom.us/v2/users/me/settings" -H "Authorization: Bearer $ZOOM_TOKEN" -H "Content-Type: application/json" -d '{"waiting_room":true}'
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Check recordings
+Review cloud recordings for sensitive data.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
+```bash
+curl -sS "https://api.zoom.us/v2/users/me/recordings?from=2026-08-01&to=2026-08-31" -H "Authorization: Bearer $ZOOM_TOKEN"
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not checking meeting passwords.
+- Ignoring cloud recordings - they contain sensitive data.
+- Not restricting screen sharing.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

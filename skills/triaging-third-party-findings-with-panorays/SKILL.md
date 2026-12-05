@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Panorays.
 
-Verify the facts that justify this phase.
+### Step 1: List findings
+Get open third-party findings.
 
-### Step 2: Plan
+```bash
+curl -sS "https://api.panorays.com/v1/findings?status=open&severity=high" -H "Authorization: Bearer $PANORAYS_TOKEN" | jq '.findings[] | {id, title, severity, company}'
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Review finding details
+Understand the exposure.
 
-### Step 3: Execute
+```bash
+curl -sS "https://api.panorays.com/v1/findings/$FINDING_ID" -H "Authorization: Bearer $PANORAYS_TOKEN" | jq '{title, description, severity, remediation}'
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Update status
+Mark as remediated or accepted.
 
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Vendor Variants
+```bash
+curl -X PATCH "https://api.panorays.com/v1/findings/$FINDING_ID" -H "Authorization: Bearer $PANORAYS_TOKEN" -H "Content-Type: application/json" -d '{"status":"resolved","notes":"Fixed"}'
+```
+Vendor Variants
 
 ### Panorays Finding - Triage and Response
 
@@ -96,12 +98,9 @@ curl -sS -X PATCH "https://api.panorays.com/v1/findings/<id>" \
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not checking finding severity before triaging.
+- Not verifying remediation.
+- Ignoring third-party risk context.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

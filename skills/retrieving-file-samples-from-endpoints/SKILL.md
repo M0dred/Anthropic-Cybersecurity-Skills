@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Authorize and scope
+The steps below are specific to EDR platforms.
 
-Record who approved the acquisition and what is in scope.
+### Step 1: Search for file
+Find endpoints with the file.
 
-### Step 2: Capture volatile data first
+```bash
+curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=sha256:'<hash>'" -H "Authorization: Bearer $CS_TOKEN"
+```
 
-Memory, processes, sockets, and logged-on users before anything changes.
+### Step 2: Pull from endpoint
+Retrieve the file.
 
-### Step 3: Capture persistent data
+```bash
+curl -X POST "https://api.crowdstrike.com/real-time-response/entities/file-contents/v1" -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" -d '{"device_id":"<id>","file_path":"C:\\path\\to\\file.exe"}'
+```
 
-Registry, MFT, event logs, and file system metadata.
+### Step 3: Hash and verify
+Confirm match.
 
-### Step 4: Hash and record
-
-SHA-256 every artifact and record the tool, version, and time.
-
-### Step 5: Transfer and store
-
-Move to evidence storage, verify the hash after transfer, and restrict access.
-
-## Platform Commands
+```bash
+sha256sum sample.bin
+```
+Platform Commands
 
 ```bash
 # CrowdStrike RTR: pull file from endpoint
@@ -76,12 +78,9 @@ curl -X POST "https://api.crowdstrike.com/real-time-response/entities/file-conte
 - The evidence is stored with access controls.
 
 ## Common Pitfalls
-
-- Rebooting before memory capture.
-- Writing to the evidence disk.
-- Missing the hash after transfer.
-- Acquiring beyond the authorized scope.
-
+- Not verifying hash after retrieval.
+- Wrong endpoint - file may not exist.
+- Not checking file size.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

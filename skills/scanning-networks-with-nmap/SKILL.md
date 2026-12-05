@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Nmap.
 
-Hash it before analysis and work on a copy.
+### Step 1: Full port scan
+Scan all ports.
 
-### Step 2: Parse
+```bash
+nmap -Pn -sS -p- --min-rate 1000 -oA scan-203.0.113.10 203.0.113.10
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Service detection
+Identify services and versions.
 
-### Step 3: Extract
+```bash
+nmap -Pn -sV -p 22,80,443 -oA scan-services 203.0.113.10
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Vulnerability scan
+Run NSE scripts.
 
-### Step 4: Normalize
+```bash
+nmap --script vuln -p 80,443 203.0.113.10
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Parse results
+Extract findings.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
+```bash
+grep -E "open|filtered" scan-203.0.113.10.nmap
+```
+Vendor Variants
 
 ### NMAP - Single Port Scan
 
@@ -94,12 +103,10 @@ nmap --script vuln -p 80,443 203.0.113.10
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not scanning all ports - services hide on unusual ports.
+- Ignoring UDP - many services run on UDP.
+- Not running vuln scripts - open port is not enough.
+- Not scanning from multiple vantage points.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

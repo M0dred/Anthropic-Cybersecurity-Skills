@@ -40,38 +40,41 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Network discovery.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Passive discovery
+DHCP, ARP, mDNS.
 
-### Step 2: Execute the procedure
+```bash
+cat /var/lib/dhcp/dhcpd.leases | grep -E "lease|hardware ethernet|hostname"
+ip neigh show
+avahi-browse -a -t
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Active discovery
+Scan IoT protocols.
 
-### Step 3: Verify
+```bash
+nmap -sn 192.168.1.0/24 -oG hosts.gnmap
+nmap -sV -p 23,80,443,554,1883,8883,5683 192.168.1.0/24
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Classify devices
+Identify device types.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
+```bash
+curl -sS "https://api.macvendors.com/$MAC"
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not scanning all protocols - IoT uses many ports.
+- Ignoring mDNS/SSDP - they reveal device names.
+- Not classifying by OUI - vendor reveals device type.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

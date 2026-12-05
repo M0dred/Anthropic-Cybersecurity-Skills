@@ -39,27 +39,44 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to IR framework.
 
-Verify the facts that justify this phase.
+### Step 1: Restore from clean source
+Use verified clean backup.
 
-### Step 2: Plan
+```powershell
+Connect-VBRServer -Server vbr.example.com
+$rp = Get-VBRRestorePoint -Name "VM-01" | Sort-Object CreationTime -Descending | Select-Object -First 1
+Start-VBRInstantRecovery -RestorePoint $rp -VMName "VM-01-restored"
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Validate integrity
+Confirm restored data is clean.
 
-### Step 3: Execute
+```bash
+# Scan restored files against IOC list
+yara rules.yar /restored/data/
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Reconnect in stages
+Restore service incrementally.
 
-### Step 4: Verify
+```text
+1. Internal systems first
+2. External services
+3. User access
+4. Monitoring
+```
 
-Confirm the phase objective is met.
+### Step 4: Monitor for recurrence
+Watch for re-compromise.
 
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Platform Commands
+```text
+- [ ] Monitor for 30 days
+- [ ] Watch for same IOCs
+- [ ] Review access logs daily
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +93,10 @@ python3 scripts/agent.py --incident INC-1234 --phase recover
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Restoring without verifying integrity.
+- Reconnecting all at once - blast radius.
+- Not monitoring for recurrence.
+- Forgetting to rotate credentials after restore.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

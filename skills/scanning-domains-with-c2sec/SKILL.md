@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to C2SEC.
 
-Hash it before analysis and work on a copy.
+### Step 1: Scan domain
+Run security scan.
 
-### Step 2: Parse
+```bash
+curl -sS "https://api.c2sec.com/v1/scan" -H "Authorization: Bearer $C2SEC_TOKEN" -H "Content-Type: application/json" -d '{"domain":"evil.example"}'
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Get findings
+Fetch scan results.
 
-### Step 3: Extract
+```bash
+curl -sS "https://api.c2sec.com/v1/findings?domain=evil.example" -H "Authorization: Bearer $C2SEC_TOKEN" | jq '.findings[] | {severity, title, detail}'
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Prioritize by risk
+Focus on critical findings.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
+```bash
+curl -sS "https://api.c2sec.com/v1/findings?domain=evil.example" -H "Authorization: Bearer $C2SEC_TOKEN" | jq '.findings[] | select(.severity=="critical")'
+```
+Vendor Variants
 
 ### C2SEC-Domain Scan
 
@@ -111,12 +113,9 @@ unbound-control reload
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not waiting for scan completion.
+- Not checking scan coverage.
+- Ignoring historical scan data.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

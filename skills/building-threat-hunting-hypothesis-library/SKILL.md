@@ -40,38 +40,44 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Threat hunting.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Structure hypotheses
+Define with ATT&CK mapping.
 
-### Step 2: Execute the procedure
+```yaml
+id: H-0042
+tactic: TA0003
+statement: >
+  If persistence via Run keys, we will see reg add to HKCU Run
+hypothesis: adversary uses Run keys for persistence
+data_sources: [sysmon, edr_process, registry]
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Track status
+Record hunt outcomes.
 
-### Step 3: Verify
+```bash
+grep -h "^status:" hypotheses/*.yaml | sort | uniq -c
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Measure coverage
+Map hypotheses to ATT&CK tactics.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
+```bash
+grep -h "^tactic:" hypotheses/*.yaml | sort | uniq -c
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not defining falsifiable hypotheses.
+- Not recording outcomes.
+- Not measuring ATT&CK coverage.
+- Letting the library become stale.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

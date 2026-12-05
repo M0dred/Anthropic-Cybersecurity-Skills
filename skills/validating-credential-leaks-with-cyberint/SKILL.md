@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Cyberint.
 
-Hash it before analysis and work on a copy.
+### Step 1: Search for leaks
+Query for exposed credentials.
 
-### Step 2: Parse
+```bash
+curl -X POST "https://api.cyberint.io/v1/credentials/search" -H "Authorization: Bearer $CYBERINT_TOKEN" -H "Content-Type: application/json" -d '{"query":"user@example.com","source":"all"}' | jq '.results[] | {email, source, date}'
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Validate specific leak
+Confirm the leak is real.
 
-### Step 3: Extract
+```bash
+curl -sS "https://api.cyberint.io/v1/credentials/validate/$LEAK_ID" -H "Authorization: Bearer $CYBERINT_TOKEN"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Assess exposure
+Determine scope and recency.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
+```bash
+curl -X POST "https://api.cyberint.io/v1/credentials/search" -H "Authorization: Bearer $CYBERINT_TOKEN" -H "Content-Type: application/json" -d '{"query":"domain:example.com"}' | jq '.results | length'
+```
+Vendor Variants
 
 ### Check Point - Credential Leak Validation and Response
 
@@ -109,12 +111,10 @@ curl -sS "https://api.cyberint.io/v1/credentials/validate/<leak_id>" \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not validating the leak - results may be stale.
+- Not forcing password reset for real leaks.
+- Ignoring password reuse.
+- Not checking for session tokens.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

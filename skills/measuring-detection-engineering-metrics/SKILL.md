@@ -40,38 +40,45 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Detection engineering.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Define metrics
+Select KPIs.
 
-### Step 2: Execute the procedure
+```python
+metrics = {
+  "coverage": "rules_with_tests / total_rules",
+  "accuracy": "true_positives / (true_positives + false_positives)",
+  "mttd": "mean(alert_time - event_time)",
+  "churn": "rules_changed / week",
+  "pass_rate": "passing_tests / total_tests",
+}
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Collect data
+Pull from CI and SIEM.
 
-### Step 3: Verify
+```spl
+index=detection_tests | stats count(eval(result="pass")) as passed, count as total by rule | eval pass_rate=round(passed/total*100,1)
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Report and iterate
+Share with stakeholders, improve.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
+```bash
+python3 scripts/agent.py --input metrics.json --format dashboard --out report.html
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not measuring the right things.
+- Collecting but not acting on data.
+- Reporting vanity metrics.
+- Not iterating on results.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

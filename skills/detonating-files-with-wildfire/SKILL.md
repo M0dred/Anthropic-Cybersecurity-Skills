@@ -35,27 +35,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Palo Alto WildFire.
 
-Hash it before analysis and work on a copy.
+### Step 1: Submit file
+Upload for analysis.
 
-### Step 2: Parse
+```bash
+curl -X POST "https://wildfire.paloaltonetworks.com/submission" -H "X-API-KEY: $WF_KEY" -F "file=@sample.bin"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Get report
+Fetch analysis results.
 
-### Step 3: Extract
+```bash
+curl "https://wildfire.paloaltonetworks.com/report?hash=<sha256>" -H "X-API-KEY: $WF_KEY"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract IOCs
+Pull indicators from report.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
+```bash
+curl "https://wildfire.paloaltonetworks.com/report?hash=<sha256>" -H "X-API-KEY: $WF_KEY" | jq '.urls, .domains'
+```
+Vendor Variants
 
 ### Wildfire Detonate and Analyze File
 
@@ -86,12 +88,9 @@ curl "https://wildfire.paloaltonetworks.com/report?hash=<sha256>" \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not waiting for full analysis.
+- Not extracting IOCs.
+- Ignoring WildFire verdict confidence.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

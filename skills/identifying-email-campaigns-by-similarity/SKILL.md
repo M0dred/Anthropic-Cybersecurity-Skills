@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Email analysis.
 
-Hash it before analysis and work on a copy.
+### Step 1: Cluster by sender domain
+Group emails by originating domain.
 
-### Step 2: Parse
+```bash
+python3 -c "import collections; domains=[m.get('From','').split('@')[-1].strip('>') for m in msgs]; [print(d,c) for d,c in collections.Counter(domains).most_common(10)]"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Compare subjects
+Find similar subject lines.
 
-### Step 3: Extract
+```bash
+python3 -c "from difflib import SequenceMatcher; print(SequenceMatcher(None, s1, s2).ratio())"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Check attachment hashes
+Identify shared attachments.
 
-### Step 4: Normalize
+```bash
+sha256sum attachments/* | sort | uniq -c | sort -rn
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Map campaign scope
+Determine all recipients.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+python3 scripts/agent.py collect --campaign-id <id> --out recipients.csv
+```
+Platform Commands
 
 ```python
 # Cluster emails by sender domain and subject similarity
@@ -80,12 +89,9 @@ for d,c in clusters.most_common(10): print(f'{c:3d}  {d}')
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking attachment hashes - campaigns share files.
+- Ignoring time distribution - campaigns have patterns.
+- Not mapping full campaign scope.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

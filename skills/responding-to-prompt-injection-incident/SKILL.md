@@ -40,38 +40,46 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to LLM security.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Identify injection vector
+Find how the prompt was injected.
 
-### Step 2: Execute the procedure
+```bash
+python3 -m garak --model_type rest --model_name $ENDPOINT --probes promptinject
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Assess blast radius
+Determine what the agent could access.
 
-### Step 3: Verify
+```text
+1. Review tool invocation logs
+2. Check what data the model had access to
+3. Identify any actions taken
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Contain
+Disable affected tools/functions.
 
-### Step 4: Record
+```text
+1. Disable tool/function calling
+2. Rotate credentials the model accessed
+3. Review all tool invocations
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
+### Step 4: Implement guardrails
+Add input validation and output filtering.
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not identifying the injection vector.
+- Ignoring tool invocation logs.
+- Not rotating credentials the model accessed.
+- Not implementing guardrails after the incident.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure
