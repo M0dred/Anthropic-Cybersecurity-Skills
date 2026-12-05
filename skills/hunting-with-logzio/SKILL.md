@@ -39,27 +39,33 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Logz.io.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Search for IOC
+Query across log sources.
 
-### Step 2: Translate to queries
+```bash
+curl -sS -X POST "https://api.logz.io/v1/search" \
+  -H "X-API-TOKEN: $LOGZIO_TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"evil.example","timeRange":{"from":"now-24h","to":"now"}}' | jq '.results[] | {timestamp, message}'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Filter by severity
+Focus on critical and high events.
 
-### Step 3: Run and triage
+```bash
+curl -sS -X POST "https://api.logz.io/v1/search" \
+  -H "X-API-TOKEN: $LOGZIO_TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"severity:critical OR severity:high","timeRange":{"from":"now-24h","to":"now"}}'
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Aggregate results
+Count and rank hits.
 
-### Step 4: Pivot
-
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Vendor Variants
+```bash
+| stats count by source, severity | sort -count
+```
+Vendor Variants
 
 ### Logz.Io Handle Alert
 
@@ -105,12 +111,9 @@ curl -sS -X POST "https://api.logz.io/v1/search" \
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Querying only one log source.
+- Not checking retention limits.
+- Reporting raw alerts without triage.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

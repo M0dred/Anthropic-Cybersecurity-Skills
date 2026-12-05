@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to EDR platforms.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Search by hash
+Query the fleet for endpoints with the file.
 
-### Step 2: Translate to queries
+```bash
+curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=sha256:'<hash>'" -H "Authorization: Bearer $CS_TOKEN"
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Get device details
+For each hit, pull device info.
 
-### Step 3: Run and triage
+```bash
+curl "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<id>" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[0] | {hostname, status, last_seen}'
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Check for detections
+Look for related alerts.
 
-### Step 4: Pivot
+```bash
+curl "https://api.crowdstrike.com/detect/queries/detects/v1?filter=device.device_id:'<id>'" -H "Authorization: Bearer $CS_TOKEN"
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Isolate confirmed devices.
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -77,12 +82,9 @@ curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=sha256:'<has
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Searching only one EDR - multiple agents may exist.
+- Ignoring offline devices.
+- Not checking for false positives from security tools.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to CyberTotal.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Enrich IP
+Query reputation for IP addresses.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://api.cybertotal.com/v1/ip/203.0.113.10" \
+  -H "Authorization: Bearer $CYBERTOTAL_TOKEN" | jq '{reputation, asn, country, threats}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Enrich domain
+Query reputation for domains.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://api.cybertotal.com/v1/domain/evil.example" \
+  -H "Authorization: Bearer $CYBERTOTAL_TOKEN" | jq '{reputation, registrar, created, threats}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Enrich hash
+Query reputation for file hashes.
 
-### Step 4: Score confidence
-
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+curl -sS "https://api.cybertotal.com/v1/file/<sha256>" \
+  -H "Authorization: Bearer $CYBERTOTAL_TOKEN" | jq '{reputation, malware_family, size}'
+```
+Vendor Variants
 
 ### CyberTotal Auto Enrichment - CyCraft
 
@@ -97,12 +102,9 @@ curl -sS "https://api.cybertotal.com/v1/domain/evil.example" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Trusting a single source.
+- Not checking all entity types - IP, domain, and hash.
+- Not recording lookup time.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

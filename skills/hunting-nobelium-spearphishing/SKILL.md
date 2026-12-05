@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Email and endpoint.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Load NOBELIUM indicators
+Get known C2 IPs and TTPs.
 
-### Step 2: Translate to queries
+```bash
+curl -sS "https://raw.githubusercontent.com/microsoft/mstic/master/indicators/nobelium.csv"
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Search for C2 traffic
+Look for connections to known infrastructure.
 
-### Step 3: Run and triage
+```bash
+index=* (dest_ip="13.64.190.132" OR dest_ip="18.220.85.42") | stats count by host, dest_ip
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Search for spearphishing
+Look for emails with known lures.
 
-### Step 4: Pivot
+```bash
+index=email (subject="*invoice*" OR subject="*password*") sender="*solarwinds*" | stats count by sender, subject
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
+### Step 4: Check for lateral movement
+Look for subsequent activity from infected hosts.
 
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+```bash
+index=* (host="infected-host") earliest=-24h | stats count by action, destination
+```
+Platform Commands
 
 ```kql
 // Hunt for NOBELIUM spearphishing indicators
@@ -79,12 +88,10 @@ EmailEvents
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Only checking current indicators.
+- Not checking for living-off-the-land techniques.
+- Ignoring encrypted C2 traffic.
+- Not correlating with patch status.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

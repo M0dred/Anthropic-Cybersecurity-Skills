@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to DataBee.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Search for entity context
+Query DataBee for the incident entities.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://api.databee.io/v1/entities/search?q=evil.example" \
+  -H "Authorization: Bearer $DATABEE_TOKEN" | jq '.results[] | {type, value, confidence}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Get entity details
+Pull full context for each entity.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://api.databee.io/v1/entities/$ENTITY_ID" \
+  -H "Authorization: Bearer $DATABEE_TOKEN" | jq '{type, value, relationships, tags}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check relationships
+Find connected entities.
 
-### Step 4: Score confidence
-
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+curl -sS "https://api.databee.io/v1/entities/$ENTITY_ID/relationships" \
+  -H "Authorization: Bearer $DATABEE_TOKEN" | jq '.relationships[] | {type, target}'
+```
+Vendor Variants
 
 ### DataBee Enrichment
 
@@ -87,12 +92,9 @@ curl -sS "https://api.databee.io/v1/entities/search?q=evil.example" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Trusting a single source.
+- Not checking entity relationships - misses connected infrastructure.
+- Ignoring confidence scores.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,33 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Securonix.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: List open violations
+Get active security violations.
 
-### Step 2: Translate to queries
+```bash
+curl -sS "https://<securonix>/api/v1/violations?status=open" \
+  -H "Authorization: Bearer $SECURONIX_TOKEN" | jq '.violations[] | {id, policy, risk_score}'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Search entity activity
+Query for specific entity behavior.
 
-### Step 3: Run and triage
+```bash
+curl -X POST "https://<securonix>/api/v1/search/activity" \
+  -H "Authorization: Bearer $SECURONIX_TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"user@example.com","timeRange":"last_24_hours"}'
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Get violation details
+Pull full context for each violation.
 
-### Step 4: Pivot
-
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Vendor Variants
+```bash
+curl -sS "https://<securonix>/api/v1/violations/$VIOLATION_ID" \
+  -H "Authorization: Bearer $SECURONIX_TOKEN" | jq '{policy, entity, events, risk_score}'
+```
+Vendor Variants
 
 ### Fetch All Violations - Securonix
 
@@ -106,12 +112,9 @@ curl -sS -X POST "https://<securonix>/api/v1/search/activity" \
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Not checking all policies - some may be disabled.
+- Ignoring entity context - who is the user?
+- Not correlating with endpoint activity.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

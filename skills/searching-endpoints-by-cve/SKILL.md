@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Vulnerability scanners.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Search for affected assets
+Query vulnerability scanner for the CVE.
 
-### Step 2: Translate to queries
+```bash
+curl -sS "https://cloud.tenable.com/assets?filters=asset_cve:2024-3400" -H "X-ApiKeys: accessKey=$TIO_ACCESS;secretKey=$TIO_SECRET" | jq '.assets[] | {hostname, ipv4}'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Check severity and EPSS
+Prioritize by actual risk.
 
-### Step 3: Run and triage
+```bash
+curl -sS "https://api.first.org/data/v1/epss?cve=CVE-2024-3400" | jq '.data[0].epss'
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Verify patch status
+Check if the asset is actually patched.
 
-### Step 4: Pivot
-
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+```bash
+curl -sS "https://cloud.tenable.com/assets/$ASSET_ID" -H "X-ApiKeys: accessKey=$TIO_ACCESS;secretKey=$TIO_SECRET" | jq '.vulnerabilities[] | select(.plugin_id==$PLUGIN_ID)'
+```
+Platform Commands
 
 ```bash
 # Tenable: find assets with a CVE
@@ -78,12 +80,9 @@ curl -sS "https://qualysapi.qualys.com/api/2.0/fo/asset/host?vuln_title=CVE-2024
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Not checking if the CVE applies to your version.
+- Ignoring EPSS - low CVSS with high EPSS is dangerous.
+- Not verifying patch status after remediation.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

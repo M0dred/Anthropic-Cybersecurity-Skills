@@ -39,27 +39,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Email and endpoint.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Search for phishing emails
+Query mail logs for suspicious messages.
 
-### Step 2: Translate to queries
+```bash
+# Splunk
+index=email (subject="*invoice*" OR subject="*urgent*" OR subject="*password*") | stats count by sender, subject | sort -count
 
-Write one query per telemetry source, with the fields and time window explicit.
+# Sentinel
+EmailEvents | where Subject has_any ("invoice","urgent","password") | project Timestamp,SenderFromAddress,Subject
+```
 
-### Step 3: Run and triage
+### Step 2: Check sender reputation
+Enrich sender domains and IPs.
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+```bash
+python3 scripts/agent.py --type domain --value evil.example
+```
 
-### Step 4: Pivot
+### Step 3: Extract IOCs
+Pull URLs, attachments, and sender info.
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
+```bash
+index=email (subject="*invoice*") | rex field=_raw "(?i)(https?://[^\s]+)" | stats count by url
+```
 
-### Step 5: Document
+### Step 4: Correlate with endpoint activity
+Check if recipients clicked or opened attachments.
 
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+```bash
+index=endpoints user="recipient@example.com" earliest=-24h | stats count by action, process_name
+```
+Platform Commands
 
 ```kql
 EmailEvents
@@ -77,12 +90,10 @@ EmailEvents
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Only checking email - not endpoint activity.
+- Not extracting IOCs from URLs and attachments.
+- Ignoring campaign scope - other users may be targeted.
+- Not enriching sender before blocking.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

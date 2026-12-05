@@ -41,27 +41,41 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Identity provider.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Identify active sessions
+Find all sessions for the compromised user.
 
-### Step 2: Choose the enforcement point
+```bash
+# Okta
+curl "https://<org>.okta.com/api/v1/users/<id>/sessions" -H "Authorization: SSWS $OKTA_TOKEN"
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+# Entra ID
+az monitor log-analytics query -w "$WS" --analytics-query "SigninLogs | where UserPrincipalName=='user@example.com' | project TimeGenerated,IPAddress,AppDisplayName"
+```
 
-### Step 3: Apply the change
+### Step 2: Revoke all sessions
+Kill existing tokens and sessions.
 
-Use the platform-native command or API. Capture the exact request and response.
+```bash
+# Okta
+curl -X DELETE "https://<org>.okta.com/api/v1/users/<id>/sessions" -H "Authorization: SSWS $OKTA_TOKEN"
 
-### Step 4: Verify the effect
+# Entra ID
+az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
+```
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+### Step 3: Verify sessions are gone
+Confirm no active sessions remain.
 
-### Step 5: Record and schedule review
+```bash
+curl "https://<org>.okta.com/api/v1/users/<id>/sessions" -H "Authorization: SSWS $OKTA_TOKEN" | jq '.data | length'
+# Expected: 0
+```
 
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+### Step 4: Notify the user
+Tell the user sessions were revoked and they need to re-authenticate.
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -80,12 +94,10 @@ curl -X DELETE "https://<org>.okta.com/api/v1/users/<id>/sessions" -H "Authoriza
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Forgetting to revoke sessions - tokens remain valid.
+- Only revoking one session - others persist.
+- Not notifying the user - they think they were hacked.
+- Not forcing password reset after session revocation.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to ASM platform.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Query assets by risk
+Find high-risk exposed assets.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://api.example-asm.com/v1/assets?risk_score:>70" \
+  -H "Authorization: Bearer $ASM_TOKEN" | jq '.assets[] | {name, risk_score, owner, exposure}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Get asset details
+Pull full exposure data for each asset.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://api.example-asm.com/v1/assets/$ASSET_ID" \
+  -H "Authorization: Bearer $ASM_TOKEN" | jq '{name, ip, ports, services, findings}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check remediation path
+Find the recommended fix.
 
-### Step 4: Score confidence
-
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+curl -sS "https://api.example-asm.com/v1/assets/$ASSET_ID/remediation" \
+  -H "Authorization: Bearer $ASM_TOKEN" | jq '.recommendations[]'
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -77,12 +82,10 @@ curl -sS "https://$ASM_BASE_URL/v1/assets?query=203.0.113.10" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Only checking current exposure - missing historical changes.
+- Not checking for shadow IT assets.
+- Ignoring owner attribution - who owns the asset?
+- Not correlating with vulnerability scan data.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

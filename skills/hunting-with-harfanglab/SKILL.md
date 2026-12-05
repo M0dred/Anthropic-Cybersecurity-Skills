@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to HarfangLab EDR.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Search for IOC
+Query the fleet for indicators.
 
-### Step 2: Translate to queries
+```bash
+curl -X POST "https://<harfanglab>/api/v1/endpoint/agents/search" \
+  -H "Authorization: Token $HL_TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":{"bool":{"must":[{"match":{"hostname":"WEB-01"}}]}}}'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Get process list
+Review running processes on matched hosts.
 
-### Step 3: Run and triage
+```bash
+curl "https://<harfanglab>/api/v1/endpoint/agents/$AGENT_ID/processes" \
+  -H "Authorization: Token $HL_TOKEN" | jq '.processes[] | {name, command_line, parent}'
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Check network connections
+Review active connections.
 
-### Step 4: Pivot
+```bash
+curl "https://<harfanglab>/api/v1/endpoint/agents/$AGENT_ID/connections" \
+  -H "Authorization: Token $HL_TOKEN" | jq '.connections[] | {dst_ip, dst_port, protocol}'
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Vendor Variants
+### Step 4: Contain if malicious
+Isolate hosts with confirmed activity.
+Vendor Variants
 
 ### Hurukai - Hunt IOCs
 
@@ -92,12 +101,9 @@ curl -sS "https://<hl>/api/v1/endpoint/agents/<agent_id>/processes" \
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Searching only one indicator type.
+- Not checking offline hosts.
+- Ignoring false positives from security tools.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

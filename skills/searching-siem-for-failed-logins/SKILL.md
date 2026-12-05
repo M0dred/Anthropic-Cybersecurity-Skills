@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to SIEM platforms.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Query failed logins
+Search for authentication failures.
 
-### Step 2: Translate to queries
+```bash
+# Splunk
+index=windows EventCode=4625 | stats count by src_ip, user | where count > 10 | sort -count
 
-Write one query per telemetry source, with the fields and time window explicit.
+# Sentinel
+SecurityEvent | where EventID==4625 | summarize count() by IpAddress, Account | where count_ > 10
+```
 
-### Step 3: Run and triage
+### Step 2: Identify patterns
+Look for brute force, password spray, or credential stuffing.
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+```bash
+index=windows EventCode=4625 | stats dc(user) as distinct_users, count as total_failures by src_ip | where distinct_users > 5
+```
 
-### Step 4: Pivot
+### Step 3: Enrich source IPs
+Check if sources are known malicious.
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
+```bash
+python3 scripts/agent.py --type ip --value 203.0.113.10
+```
 
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Block source IPs and disable compromised accounts.
+Platform Commands
 
 ```spl
 index=windows EventCode=4625
@@ -76,12 +85,10 @@ index=windows EventCode=4625
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Only checking one log source.
+- Not distinguishing brute force from credential stuffing.
+- Ignoring successful logons after failures - password was guessed.
+- Not enriching source IPs before blocking.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

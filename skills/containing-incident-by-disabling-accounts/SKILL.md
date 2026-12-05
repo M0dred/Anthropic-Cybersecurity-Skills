@@ -41,27 +41,44 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Identity provider.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Confirm compromise
+Verify the account is actually compromised.
 
-### Step 2: Choose the enforcement point
+```bash
+curl "https://<org>.okta.com/api/v1/logs?filter=user.id eq \"<id>\"" -H "Authorization: SSWS $OKTA_TOKEN" | jq '.[] | {published, outcome}'
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Disable account
+Suspend/deactivate immediately.
 
-### Step 3: Apply the change
+```bash
+# Okta
+curl -X POST "https://<org>.okta.com/api/v1/users/<id>/lifecycle/suspend" -H "Authorization: SSWS $OKTA_TOKEN"
 
-Use the platform-native command or API. Capture the exact request and response.
+# Entra ID
+az ad user update --id user@example.com --account-enabled false
 
-### Step 4: Verify the effect
+# AD
+powershell -Command "Disable-ADAccount -Identity user"
+```
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+### Step 3: Revoke sessions and tokens
+Kill all active sessions.
 
-### Step 5: Record and schedule review
+```bash
+curl -X DELETE "https://<org>.okta.com/api/v1/users/<id>/sessions" -H "Authorization: SSWS $OKTA_TOKEN"
+az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
+```
 
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
+### Step 4: Verify
+Confirm disabled and sessions revoked.
 
-## Platform Commands
+```bash
+curl "https://<org>.okta.com/api/v1/users/<id>" -H "Authorization: SSWS $OKTA_TOKEN" | jq '.status'
+```
+Platform Commands
 
 ```bash
 # Okta: deactivate
@@ -82,12 +99,10 @@ powershell -Command "Disable-ADAccount -Identity user"
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Disabling without verifying compromise.
+- Forgetting to revoke sessions.
+- Not checking for password reuse across services.
+- Disabling a service account that breaks systems.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

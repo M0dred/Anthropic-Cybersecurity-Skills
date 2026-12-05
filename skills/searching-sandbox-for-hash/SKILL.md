@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Multiple sandboxes.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Query VirusTotal
+Check if the hash has been analyzed.
 
-### Step 2: Translate to queries
+```bash
+curl -sS "https://www.virustotal.com/api/v3/files/<sha256>" -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Query other sandboxes
+Check ANY.RUN, Joe Sandbox, Hybrid Analysis.
 
-### Step 3: Run and triage
+```bash
+curl -sS "https://hybrid-analysis.com/api/v2/search/hash" -H "x-apikey: $HA_KEY" -H "User-Agent: FIDDLE" -F "hash=<sha256>"
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Get behavioral report
+If available, pull the full behavior analysis.
 
-### Step 4: Pivot
+```bash
+curl -sS "https://www.virustotal.com/api/v3/files/<sha256>/behaviour_summary" -H "x-apikey: $VT_KEY" | jq '.data.attributes'
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
+### Step 4: Extract IOCs from report
+Pull domains, IPs, and mutexes from the analysis.
 
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+```bash
+curl -sS "https://www.virustotal.com/api/v3/files/<sha256>/behaviour_summary" -H "x-apikey: $VT_KEY" | jq '.data.attributes | {dns_lookups, http_requests, mutexes}'
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +85,10 @@ curl -X POST "https://www.virustotal.com/api/v3/files" -H "x-apikey: $VT_API_KEY
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Checking only one sandbox - different engines have different coverage.
+- Not extracting IOCs from behavioral reports.
+- Trusting a single engine verdict.
+- Not checking if the hash was submitted recently.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

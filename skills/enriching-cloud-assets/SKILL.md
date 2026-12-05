@@ -39,27 +39,44 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to AWS / Azure / GCP.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Enumerate all assets
+List compute, storage, and network resources.
 
-### Step 2: Query the sources
+```bash
+# AWS
+aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,PublicIpAddress]' --output table
+aws s3api list-buckets --query 'Buckets[].Name'
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+# Azure
+az resource list --output table
 
-### Step 3: Normalize
+# GCP
+gcloud compute instances list --format='table(name,zone)'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 2: Check for exposure
+Find public IPs, open ports, and unencrypted storage.
 
-### Step 4: Score confidence
+```bash
+aws ec2 describe-security-groups --query 'SecurityGroups[].[GroupId,IpPermissions]' --output json | jq '.[] | select(.IpPermissions[].IpRanges[].CidrIp == "0.0.0.0/0")'
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 3: Tag and track
+Ensure all resources have ownership tags.
 
-### Step 5: Hand off
+```bash
+aws resourcegroupstaggingapi get-resources --tag-filters 'Key=Environment,Values=Production'
+```
 
-Attach the record to the incident and pass the decision to the containment or escalation skill.
+### Step 4: Correlate with vulnerability scan
+Cross-reference with scan results.
 
-## Platform Commands
+```bash
+curl -sS "https://cloud.tenable.com/assets?ipv4=203.0.113.10" -H "X-ApiKeys: accessKey=$TIO_ACCESS;secretKey=$TIO_SECRET"
+```
+Platform Commands
 
 ```bash
 # Tag all untitled resources
@@ -77,12 +94,10 @@ aws ec2 describe-volumes --query 'Volumes[].[VolumeId,Encrypted,State]' --output
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Only checking current state.
+- Not checking for untagged resources.
+- Ignoring cross-account access.
+- Not correlating with vulnerability data.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

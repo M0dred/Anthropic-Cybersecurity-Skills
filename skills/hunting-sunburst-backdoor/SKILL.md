@@ -39,27 +39,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to SIEM and EDR.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Load SUNBURST indicators
+Get known C2 IPs and hashes from public sources.
 
-### Step 2: Translate to queries
+```bash
+curl -sS "https://raw.githubusercontent.com/fireeye/sunburst_countermeasures/master/indicators.json" | jq '.[]'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Search for C2 traffic
+Look for connections to known C2 infrastructure.
 
-### Step 3: Run and triage
+```bash
+index=* (dest_ip="13.64.190.132" OR dest_ip="18.220.85.42") | stats count by host, user, dest_ip | sort -count
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Search for backdoor artifacts
+Look for known file paths and registry keys.
 
-### Step 4: Pivot
+```bash
+# File paths
+index=* file_path:"*SolarWinds*" OR file_path:"*Orion*" | stats count by host, file_path
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
+# Registry
+index=* registry_path:"*SolarWinds*" | stats count by host
+```
 
-### Step 5: Document
+### Step 4: Check for lateral movement
+Look for subsequent activity from infected hosts.
 
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+```bash
+index=* (host="infected-host") earliest=-24h | stats count by action, destination | sort -count
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +89,10 @@ index=* (SUNBURST OR "SolarWinds.Orion.Core.BusinessLayer.dll")
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Only checking current indicators - SUNBURST evolved.
+- Not checking for living-off-the-land techniques.
+- Ignoring encrypted C2 traffic - metadata may be enough.
+- Not correlating with patch status.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to EDR and application control.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Search for the software
+Find endpoints running the target software.
 
-### Step 2: Translate to queries
+```bash
+curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WEB-01'" -H "Authorization: Bearer $CS_TOKEN"
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Verify it is malicious
+Confirm the software is actually malicious before blocking.
 
-### Step 3: Run and triage
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>" -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Block the software
+Add to application control blocklist.
 
-### Step 4: Pivot
+```powershell
+New-CIPolicyRule -DriverFilePath "C:\\path\\to\\software.exe" -Level FileName
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
+### Step 4: Verify block
+Test on a canary endpoint.
 
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+```bash
+curl "https://api.crowdstrike.com/policy/queries/rules/v1?filter=name:'INC-1234'" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[0].enabled'
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +85,9 @@ New-CIPolicyRule -DriverFilePath "C:\Windows\System32\cmd.exe" -Level FileName
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Blocking without confirming malicious.
+- Blocking legitimate software - breaks operations.
+- No canary test before fleet deployment.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,33 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Illusive Networks.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Get incident forensics
+Pull forensic data for the incident.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://<illusive>/api/v1/incidents/$INCIDENT_ID/forensics" \
+  -H "Authorization: Bearer $ILLUSIVE_TOKEN" | jq '{timeline, artifacts}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Run forensics on-demand
+Collect data from a specific host.
 
-### Step 3: Normalize
+```bash
+curl -X POST "https://<illusive>/api/v1/forensics/run" \
+  -H "Authorization: Bearer $ILLUSIVE_TOKEN" -H "Content-Type: application/json" \
+  -d '{"host":"<hostname>","artifacts":["processes","network"]}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Get timeline
+Review the forensic timeline.
 
-### Step 4: Score confidence
-
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+curl -sS "https://<illusive>/api/v1/incidents/$INCIDENT_ID/timeline" \
+  -H "Authorization: Bearer $ILLUSIVE_TOKEN" | jq '.events[] | {timestamp, type, detail}'
+```
+Vendor Variants
 
 ### Illusive - Data Enrichment
 
@@ -95,12 +101,9 @@ curl -sS -X POST "https://<illusive>/api/v1/forensics/run" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not running forensics on all affected hosts.
+- Ignoring the timeline - it reveals the attack sequence.
+- Not correlating with SIEM data.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

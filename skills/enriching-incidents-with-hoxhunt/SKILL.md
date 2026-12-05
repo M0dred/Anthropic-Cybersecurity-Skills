@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Hoxhunt.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Get incident details
+Pull phishing incident information.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://api.hoxhunt.com/v1/incidents/$INCIDENT_ID" \
+  -H "Authorization: Bearer $HOXHUNT_TOKEN" | jq '{subject, sender, verdict, attachments}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Check user behavior
+Did the user click, report, or ignore?
 
-### Step 3: Normalize
+```bash
+curl -sS "https://api.hoxhunt.com/v1/incidents/$INCIDENT_ID/behavior" \
+  -H "Authorization: Bearer $HOXHUNT_TOKEN" | jq '{clicked, reported, time_to_report}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Extract IOCs
+Pull URLs, attachments, and sender info.
 
-### Step 4: Score confidence
-
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+curl -sS "https://api.hoxhunt.com/v1/incidents/$INCIDENT_ID" \
+  -H "Authorization: Bearer $HOXHUNT_TOKEN" | jq -r '.urls[], .attachments[] | {name, sha256}'
+```
+Vendor Variants
 
 ### Hoxhunt - Enrich Incident
 
@@ -87,12 +92,9 @@ curl -sS "https://api.hoxhunt.com/v1/incidents?status=open" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not checking user behavior - click-through matters.
+- Not extracting IOCs for blocking.
+- Ignoring campaign scope - other users may be targeted.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage
