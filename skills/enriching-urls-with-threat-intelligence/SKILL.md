@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to URL reputation services.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: URL reputation lookup
+Check URL against multi-engine scanners.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://www.virustotal.com/api/v3/urls/base64/$(echo -n 'https://evil.example' | base64 -w0)" \
+  -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: URL scan
+Submit to URL scanner for behavioral analysis.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://urlscan.io/api/v1/search/?q=url:evil.example" \
+  | jq '.results[0] | {task, page, verdicts}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Redirect chain
+Follow redirects to find the final destination.
 
-### Step 4: Score confidence
+```bash
+curl -sSL -o /dev/null -w "%{url_effective}\n%{http_code}" "https://evil.example/redirect"
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Normalize
+One record with confidence.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+jq '{url, reputation, confidence}' enrichment.json
+```
+Platform Commands
 
 ```bash
 # URL reputation
@@ -77,12 +88,10 @@ curl -sS "https://urlscan.io/api/v1/search/?q=url:evil.example" | jq '.results[0
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not following redirects - final destination may differ.
+- Trusting a single scanner.
+- Not checking the final domain after redirects.
+- Ignoring URL encoding tricks.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

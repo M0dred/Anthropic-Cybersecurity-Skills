@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Cloud audit logs.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Pull user activity
+Get recent API calls for the user.
 
-### Step 2: Collect evidence
+```bash
+# AWS
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=$USERNAME --max-results 50
 
-Pull authentication, process, network, and cloud audit events for the window.
+# Azure
+az monitor log-analytics query -w "$WS" --analytics-query "AzureActivity | where Caller == '$USERNAME' | project TimeGenerated, OperationName, ResourceId"
+```
 
-### Step 3: Build the timeline
+### Step 2: Identify anomalies
+Look for unusual locations, times, or API calls.
 
-Order events, resolve time zones, and mark the first and last malicious action.
+```bash
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=$USERNAME \
+  --query 'Events[].[CloudTrailEvent]' --output text | jq -r '.sourceIPAddress' | sort | uniq -c
+```
 
-### Step 4: Test hypotheses
+### Step 3: Check for privilege escalation
+Look for policy attachments, role creations, and key generations.
 
-Distinguish the observed facts from the inference, and check alternative explanations.
+```bash
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AttachUserPolicy --max-results 10
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=CreateAccessKey --max-results 10
+```
 
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Disable account, revoke keys, investigate scope.
+Platform Commands
 
 ```bash
 # Recent console logins
@@ -80,12 +91,10 @@ done
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Only checking current state - misses historical activity.
+- Not checking for unusual locations.
+- Ignoring API call patterns - bulk operations indicate compromise.
+- Not correlating with on-prem AD activity.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Azure AKS.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Check current state
+Verify what is misconfigured.
 
-### Step 2: Plan the change
+```bash
+az aks show -g rg-prod -n aks-prod --query '{rbac:enableRbac,net:networkProfile,audit:auditSettings}'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Apply fix
+Enable RBAC and network policy.
 
-### Step 3: Apply
+```bash
+az aks update -g rg-prod -n aks-prod --enable-azure-rbac --network-policy calico
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Verify
+Confirm settings applied.
 
-### Step 4: Verify
-
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+az aks show -g rg-prod -n aks-prod --query '{rbac:enableRbac,net:networkProfile}'
+```
+Platform Commands
 
 ```bash
 # Enable RBAC and network policy
@@ -76,12 +78,9 @@ az aks show -g rg-prod -n aks-prod --query '{rbac:enableRbac,net:networkProfile,
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Enabling RBAC without auditing existing roles.
+- Changing network policy without testing pod connectivity.
+- Not checking for existing misconfigurations before applying.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

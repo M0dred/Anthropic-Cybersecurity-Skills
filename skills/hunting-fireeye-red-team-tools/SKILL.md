@@ -39,27 +39,35 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to FireEye Red Team.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Load published indicators
+Get FireEye red-team tool hashes and C2 indicators.
 
-### Step 2: Translate to queries
+```bash
+curl -sS "https://raw.githubusercontent.com/fireeye/red_team_tool_countermeasures/master/indicators.json" \
+  | jq '.indicators[] | {type, value}'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Search endpoints
+Look for tool artifacts on managed endpoints.
 
-### Step 3: Run and triage
+```bash
+curl -X POST "https://<hx>/hx/api/v3/searches" \
+  -H "Authorization: Bearer $HX_TOKEN" -H "Content-Type: application/json" \
+  -d '{"type":"ioc","ioc_type":"sha256","ioc_value":"<hash>","limit":50}'
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Check for C2 traffic
+Look for known C2 infrastructure in network logs.
 
-### Step 4: Pivot
+```bash
+index=* (dest_ip="203.0.113.10" OR dest_ip="198.51.100.7") | stats count by host, user | sort -count
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+### Step 4: Contain if found
+Isolate endpoints with tool artifacts.
+Platform Commands
 
 ```bash
 # Search for FireEye red-team tool indicators
@@ -79,12 +87,9 @@ Get-ChildItem -Path C:\ -Recurse -Include *.exe,*.dll,*.ps1 -ErrorAction Silentl
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Not loading the latest indicators - tools change.
+- Only checking endpoints - C2 traffic may be on the network.
+- Not checking for living-off-the-land techniques used alongside tools.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Azure Storage.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Check current state
+Verify public access, TLS, and encryption.
 
-### Step 2: Plan the change
+```bash
+az storage account show -g rg-prod -n mystorage --query '{https:enableHttpsTrafficOnly,minTls:minimumTlsVersion,public:allowBlobPublicAccess}'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Apply fix
+Disable public access, enforce HTTPS, require TLS 1.2.
 
-### Step 3: Apply
+```bash
+az storage account update -g rg-prod -n mystorage --https-only true --min-tls-version TLS1_2 --allow-blob-public-access false
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Verify
+Confirm settings.
 
-### Step 4: Verify
-
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+az storage account show -g rg-prod -n mystorage --query '{https:enableHttpsTrafficOnly,minTls:minimumTlsVersion,public:allowBlobPublicAccess}'
+```
+Platform Commands
 
 ```bash
 # Disable public access, enforce HTTPS, require TLS 1.2
@@ -77,12 +79,9 @@ az storage account show -g rg-prod -n mystorage --query '{https:enableHttpsTraff
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Disabling public access without checking dependencies.
+- Not checking for existing public blobs before blocking.
+- Enabling HTTPS but not verifying existing connections.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

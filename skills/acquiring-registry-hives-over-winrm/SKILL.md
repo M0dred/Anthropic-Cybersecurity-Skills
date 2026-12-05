@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Authorize and scope
+The steps below are specific to Windows WinRM.
 
-Record who approved the acquisition and what is in scope.
+### Step 1: Connect and export hives
+Export SYSTEM, SOFTWARE, SAM, and NTUSER.DAT.
 
-### Step 2: Capture volatile data first
+```powershell
+$s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
+Invoke-Command -Session $s -ScriptBlock {
+    reg export HKLM\SYSTEM C:\evidence\SYSTEM.reg /y
+    reg export HKLM\SOFTWARE C:\evidence\SOFTWARE.reg /y
+    reg export HKU\.DEFAULT C:\evidence\DEFAULT.reg /y
+}
+```
 
-Memory, processes, sockets, and logged-on users before anything changes.
+### Step 2: Copy back and hash
+Transfer and verify.
 
-### Step 3: Capture persistent data
+```powershell
+Copy-Item -FromSession $s -Path C:\evidence\*.reg -Destination .\evidence\
+Get-FileHash .\evidence\*.reg -Algorithm SHA256
+Remove-PSSession $session
+```
 
-Registry, MFT, event logs, and file system metadata.
+### Step 3: Parse with regipy
+Extract forensic artifacts from hives.
 
-### Step 4: Hash and record
-
-SHA-256 every artifact and record the tool, version, and time.
-
-### Step 5: Transfer and store
-
-Move to evidence storage, verify the hash after transfer, and restrict access.
-
-## Platform Commands
+```bash
+regipy-dump -f SYSTEM --json > system.json
+```
+Platform Commands
 
 ```powershell
 $s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
@@ -80,12 +89,9 @@ Remove-PSSession $s
 - The evidence is stored with access controls.
 
 ## Common Pitfalls
-
-- Rebooting before memory capture.
-- Writing to the evidence disk.
-- Missing the hash after transfer.
-- Acquiring beyond the authorized scope.
-
+- Exporting only SYSTEM - missing SOFTWARE and SAM.
+- Not capturing NTUSER.DAT for user artifacts.
+- No hash after transfer.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

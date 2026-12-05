@@ -41,27 +41,42 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to FireEye HX.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Confirm host is enrolled
+Check HX agent is connected before containment.
 
-### Step 2: Choose the enforcement point
+```bash
+curl "https://<hx>/hx/api/v3/hosts?hostname=WEB-01" \
+  -H "Authorization: Bearer $HX_TOKEN" | jq '.[].{id, hostname, containment_state}'
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Collect triage data
+Pull forensic data before isolation for analysis.
 
-### Step 3: Apply the change
+```bash
+curl -X POST "https://<hx>/hx/api/v3/hosts/<host_id>/triage" \
+  -H "Authorization: Bearer $HX_TOKEN" -H "Content-Type: application/json" \
+  -d '{"modules":["basictriage","triage"}]'
+```
 
-Use the platform-native command or API. Capture the exact request and response.
+### Step 3: Contain the host
+HX containment blocks all traffic except HX communication.
 
-### Step 4: Verify the effect
+```bash
+curl -X POST "https://<hx>/hx/api/v3/hosts/<host_id>/containment" \
+  -H "Authorization: Bearer $HX_TOKEN" -H "Content-Type: application/json" \
+  -d '{"action":"contain"}'
+```
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+### Step 4: Verify containment
+Confirm containment state is active.
 
-### Step 5: Record and schedule review
-
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+```bash
+curl "https://<hx>/hx/api/v3/hosts/<host_id>" \
+  -H "Authorization: Bearer $HX_TOKEN" | jq '.containment_state'
+```
+Platform Commands
 
 ```bash
 # HX: contain endpoint
@@ -81,12 +96,9 @@ curl "https://<hx>/hx/api/v3/hosts/<host_id>" \
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Isolating before triage - evidence may be lost.
+- Not checking if host is critical server.
+- Forgetting to unisolate after remediation.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

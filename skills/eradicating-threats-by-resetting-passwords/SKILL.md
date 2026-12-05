@@ -41,27 +41,47 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Identity Provider.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Identify compromised accounts
+Find all accounts that used the compromised credentials.
 
-### Step 2: Choose the enforcement point
+```bash
+# Check for reuse across accounts
+powershell -Command "Get-ADUser -Filter * -Properties PasswordLastSet | Where-Object {$_.PasswordLastSet -lt (Get-Date).AddDays(-90)} | Select Name,PasswordLastSet"
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Reset passwords
+Force reset for all affected accounts.
 
-### Step 3: Apply the change
+```bash
+# AD
+powershell -Command "Set-ADAccountPassword -Identity user -Reset -NewPassword (Read-Host -AsSecureString)"
+powershell -Command "Set-ADUser -Identity user -ChangePasswordAtLogon $true"
 
-Use the platform-native command or API. Capture the exact request and response.
+# Entra ID
+az ad user update --id user@example.com --password $TEMP_PASSWORD --force-change-password-next-sign-in true
+```
 
-### Step 4: Verify the effect
+### Step 3: Revoke all sessions
+Kill existing tokens after password change.
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+```bash
+az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
+curl -X DELETE "https://<org>.okta.com/api/v1/users/<id>/sessions" -H "Authorization: SSWS $OKTA_TOKEN"
+```
 
-### Step 5: Record and schedule review
+### Step 4: Verify
+Confirm password changed and sessions revoked.
 
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+```bash
+# Try login with old password - should fail
+curl -X POST "https://<org>.okta.com/api/v1/authn" \
+  -H "Content-Type: application/json" \
+  -d '{"username":"user@example.com","password":"old_password"}'
+# Expected: 401
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -79,12 +99,10 @@ Set-ADUser -Identity jdoe -ChangePasswordAtLogon $true
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Resetting password but not revoking sessions - tokens remain valid.
+- Not checking for password reuse across services.
+- Using a weak temporary password.
+- Not forcing password change on next logon.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

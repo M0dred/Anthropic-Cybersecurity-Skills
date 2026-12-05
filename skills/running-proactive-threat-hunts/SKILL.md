@@ -39,27 +39,43 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to SIEM platforms.
 
-Verify the facts that justify this phase.
+### Step 1: Select a hypothesis
+Choose a falsifiable hypothesis from the hunt backlog.
 
-### Step 2: Plan
+```yaml
+id: H-0042
+tactic: TA0003
+statement: >
+  If an adversary establishes persistence via Run keys, we will see
+  reg add commands writing to HKCU\\Software\\...\\Run
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Build queries
+Translate hypothesis into platform-specific queries.
 
-### Step 3: Execute
+```bash
+# Splunk
+event.code=13 registry.path:*CurrentVersion\\Run* | stats count by host, user
 
-Perform the actions, capturing output and timestamps.
+# Sentinel
+DeviceRegistryEvents | where RegistryValueData has "Run" | project Timestamp,DeviceName,RegistryKey
+```
 
-### Step 4: Verify
+### Step 3: Execute and collect
+Run queries, collect results, and document.
 
-Confirm the phase objective is met.
+```bash
+index=* event.code=13 registry.path:*Run* | stats count by host | sort -count
+```
 
-### Step 5: Record
+### Step 4: Triage hits
+Rank by confidence and asset criticality.
 
-Write the decision log and the exit criteria.
-
-## Platform Commands
+### Step 5: Document coverage and gaps
+Record queries, hit counts, FPs, and what was NOT searched.
+Platform Commands
 
 ```spl
 index=* earliest=-24h
@@ -78,12 +94,10 @@ index=* earliest=-24h
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Hunting without a falsifiable hypothesis.
+- Querying only one telemetry source.
+- Ignoring retention limits.
+- Reporting hits without triage.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

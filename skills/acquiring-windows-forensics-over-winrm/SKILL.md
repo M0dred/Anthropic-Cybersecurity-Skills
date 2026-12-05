@@ -39,27 +39,44 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Authorize and scope
+The steps below are specific to Windows WinRM.
 
-Record who approved the acquisition and what is in scope.
+### Step 1: Connect
+Establish WinRM session.
 
-### Step 2: Capture volatile data first
+```powershell
+$s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
+```
 
-Memory, processes, sockets, and logged-on users before anything changes.
+### Step 2: Collect volatile
+Processes, connections, users.
 
-### Step 3: Capture persistent data
+```powershell
+Invoke-Command -Session $s -ScriptBlock {
+    Get-Process | Export-Csv C:\evidence\processes.csv -NoTypeInformation
+    Get-NetTCPConnection | Export-Csv C:\evidence\sockets.csv -NoTypeInformation
+}
+```
 
-Registry, MFT, event logs, and file system metadata.
+### Step 3: Collect persistent
+Event logs, registry, MFT.
 
-### Step 4: Hash and record
+```powershell
+Invoke-Command -Session $s -ScriptBlock {
+    wevtutil epl Security C:\evidence\Security.evtx
+    reg export HKLM\SYSTEM C:\evidence\SYSTEM.reg /y
+}
+```
 
-SHA-256 every artifact and record the tool, version, and time.
+### Step 4: Transfer and hash
+Copy back and verify integrity.
 
-### Step 5: Transfer and store
-
-Move to evidence storage, verify the hash after transfer, and restrict access.
-
-## Platform Commands
+```powershell
+Copy-Item -FromSession $s -Path C:\evidence\* -Destination .\evidence\
+Get-FileHash .\evidence\* -Algorithm SHA256
+Remove-PSSession $s
+```
+Platform Commands
 
 ```powershell
 $s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
@@ -79,12 +96,10 @@ Remove-PSSession $s
 - The evidence is stored with access controls.
 
 ## Common Pitfalls
-
-- Rebooting before memory capture.
-- Writing to the evidence disk.
-- Missing the hash after transfer.
-- Acquiring beyond the authorized scope.
-
+- Reboot before volatile capture.
+- Writing to target disk without cleanup.
+- No hash after transfer.
+- Using domain admin for collection.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

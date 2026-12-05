@@ -41,27 +41,43 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Endpoint EDR.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Identify all malicious files
+Find every copy of the malicious file across endpoints.
 
-### Step 2: Choose the enforcement point
+```bash
+curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=sha256:'<hash>'" \
+  -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[]'
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Quarantine before deleting
+Quarantine first to preserve evidence, then delete after analysis.
 
-### Step 3: Apply the change
+```bash
+curl -X POST "https://api.securitycenter.microsoft.com/api/machines/<id>/file" \
+  -H "Authorization: Bearer $MDE_TOKEN" -H "Content-Type: application/json" \
+  -d '{"Action":"Quarantine","Sha256":"<hash>"}'
+```
 
-Use the platform-native command or API. Capture the exact request and response.
+### Step 3: Delete from all endpoints
+Remove the file from every affected endpoint.
 
-### Step 4: Verify the effect
+```bash
+curl -X POST "https://api.crowdstrike.com/real-time-response/entities/file-contents/v1/delete" \
+  -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" \
+  -d '{"device_id":"<id>","file_path":"C:\\path\\to\\malware.exe"}'
+```
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+### Step 4: Verify deletion
+Confirm the file is gone and no new copies appear.
 
-### Step 5: Record and schedule review
-
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+```bash
+curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=sha256:'<hash>'" \
+  -H "Authorization: Bearer $CS_TOKEN" | jq '.resources | length'
+# Expected: 0
+```
+Platform Commands
 
 ```bash
 # CrowdStrike: delete file from endpoint
@@ -82,12 +98,10 @@ curl -X POST "https://api.securitycenter.microsoft.com/api/machines/<id>/file" \
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Deleting before quarantining - evidence lost.
+- Missing a copy on a different endpoint.
+- Not checking for file recreation by persistence mechanism.
+- Deleting from a critical application directory - service breaks.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -41,27 +41,44 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to EDR and MDM.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Identify affected devices
+Find all devices linked to the incident.
 
-### Step 2: Choose the enforcement point
+```bash
+# Defender: find devices by user
+curl "https://api.securitycenter.microsoft.com/api/machines?$filter=computerDnsName eq 'WEB-01'" \
+  -H "Authorization: Bearer $MDE_TOKEN" | jq '.value[] | {id, lastSeen}'
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Prioritize by criticality
+Isolate critical servers first, then workstations.
 
-### Step 3: Apply the change
+```bash
+# Check device criticality from CMDB or tags
+jq '.value[] | {id, computerDnsName, healthStatus}'
+```
 
-Use the platform-native command or API. Capture the exact request and response.
+### Step 3: Isolate each device
+Apply isolation in priority order.
 
-### Step 4: Verify the effect
+```bash
+curl -X POST "https://api.securitycenter.microsoft.com/api/machines/<id>/isolate" \
+  -H "Authorization: Bearer $MDE_TOKEN" -H "Content-Type: application/json" \
+  -d '{"Comment":"INC-1234 containment","IsolationType":"Full"}'
+```
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+### Step 4: Verify all are contained
+Confirm each device shows isolated status.
 
-### Step 5: Record and schedule review
-
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+```bash
+for id in <device_ids>; do
+  curl "https://api.securitycenter.microsoft.com/api/machines/$id" \
+    -H "Authorization: Bearer $MDE_TOKEN" | jq -r '.status'
+done
+```
+Platform Commands
 
 ```bash
 # Intune: isolate device
@@ -83,12 +100,10 @@ curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?ac
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Isolating in random order - critical servers may be missed.
+- Not verifying each device after isolation.
+- Isolating too many devices at once - operational disruption.
+- Forgetting to track which devices were isolated for rollback.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

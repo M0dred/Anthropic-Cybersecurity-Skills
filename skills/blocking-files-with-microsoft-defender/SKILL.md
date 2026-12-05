@@ -41,27 +41,33 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Microsoft Defender for Endpoint.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Confirm the hash is malicious
+Check reputation before blocking.
 
-### Step 2: Choose the enforcement point
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>" \
+  -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Add to blocklist
+Create a Defender indicator to block the hash.
 
-### Step 3: Apply the change
+```bash
+curl -X POST "https://api.securitycenter.microsoft.com/api/indicators" \
+  -H "Authorization: Bearer $MDE_TOKEN" -H "Content-Type: application/json" \
+  -d '{"@odata.type":"#microsoft.graph.security.indicator","title":"<sha256>","description":"blocked by INC-1234","action":"alert"}'
+```
 
-Use the platform-native command or API. Capture the exact request and response.
+### Step 3: Verify block is active
+Check the indicator exists and is enabled.
 
-### Step 4: Verify the effect
-
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
-
-### Step 5: Record and schedule review
-
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+```bash
+curl "https://api.securitycenter.microsoft.com/api/indicators?$filter=title eq '<sha256>'" \
+  -H "Authorization: Bearer $MDE_TOKEN" | jq '.value[0] | {title, action, createdDateTime}'
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -91,12 +97,9 @@ curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WE
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Blocking without confirming malicious first.
+- Blocking a shared library hash - breaks software.
+- Not testing on a canary endpoint.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

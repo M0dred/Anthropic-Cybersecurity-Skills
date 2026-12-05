@@ -39,27 +39,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to RiskIQ PassiveTotal.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Passive DNS
+Historical DNS for the domain.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://api.passivetotal.org/v2/dns/passive?query=evil.example" \
+  -u "$RISKIQ_USER:$RISKIQ_KEY" | jq '.results[] | {value, firstSeen, lastSeen}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: WHOIS
+Registration details.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://api.passivetotal.org/v2/whois/search?query=evil.example" \
+  -u "$RISKIQ_USER:$RISKIQ_KEY"
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Host pair components
+Subdomains and related infrastructure.
 
-### Step 4: Score confidence
+```bash
+curl -sS "https://api.passivetotal.org/v2/hosting/history?host=evil.example" \
+  -u "$RISKIQ_USER:$RISKIQ_KEY" | jq '.results[]'
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: SSL certificates
+Historical certificates for the domain.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+curl -sS "https://api.passivetotal.org/v2/ssl/certificate-history?field=subject&query=evil.example" \
+  -u "$RISKIQ_USER:$RISKIQ_KEY" | jq '.results[]'
+```
+Vendor Variants
 
 ### RiskIQAsset Basic Information Enrichment - RiskIQ Digital Footprint
 
@@ -109,12 +122,9 @@ curl -sS "https://api.passivetotal.org/v2/whois/search?query=evil.example" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not checking historical data - only current state.
+- Ignoring SSL certificate history - reveals infrastructure.
+- Not recording firstSeen/lastSeen - timeline matters.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

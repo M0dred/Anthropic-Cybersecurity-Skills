@@ -41,27 +41,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Proxy and Secure Web Gateway.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Validate the URL
+Parse the URL and confirm it is not on an allowlist.
 
-### Step 2: Choose the enforcement point
+```bash
+python3 -c "from urllib.parse import urlparse; u=urlparse('https://evil.example/path'); print(u.scheme, u.netloc, u.path)"
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Block at proxy
+Add to URL category or deny list.
 
-### Step 3: Apply the change
+```bash
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/firewall/access_rules/rules" \
+  -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+  -d '{"mode":"block","configuration":{"target":"url","value":"https://evil.example/path"}}'
+```
 
-Use the platform-native command or API. Capture the exact request and response.
+### Step 3: Block at DNS if domain-level
+If the whole domain is malicious, also sinkhole it.
 
-### Step 4: Verify the effect
+```bash
+echo "evil.example.  IN  CNAME  ." >> /etc/bind/db.rpz
+rndc reload
+```
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+### Step 4: Verify
+Test URL is blocked from an internal and external vantage point.
 
-### Step 5: Record and schedule review
-
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+```bash
+curl -m 5 -o /dev/null -w "%{http_code}" "https://evil.example/path"
+# Expected: connection refused or blocked page
+```
+Platform Commands
 
 ```bash
 # Cloudflare: block URL
@@ -78,12 +91,10 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/firewall
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Blocking only the exact URL when the whole domain is malicious.
+- Forgetting to block at DNS - direct IP access bypasses.
+- Not testing from the actual user network segment.
+- No expiry - URLs become stale.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

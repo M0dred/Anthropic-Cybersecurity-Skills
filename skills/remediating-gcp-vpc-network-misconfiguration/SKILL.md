@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to GCP VPC.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Find overly broad rules
+Identify firewall rules open to 0.0.0.0/0.
 
-### Step 2: Plan the change
+```bash
+gcloud compute firewall-rules list --format='table(name,sourceRanges,allowed)' | grep '0.0.0.0/0'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Tighten rules
+Restrict source ranges to internal networks.
 
-### Step 3: Apply
+```bash
+gcloud compute firewall-rules update allow-ssh --source-ranges 10.0.0.0/8
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Verify
+Confirm no rules are open to the world.
 
-### Step 4: Verify
-
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+gcloud compute firewall-rules list --format='table(name,sourceRanges)' | grep '0.0.0.0/0' || echo "clean"
+```
+Platform Commands
 
 ```bash
 # Remove overly broad firewall rules
@@ -78,12 +80,9 @@ gcloud compute firewall-rules create allow-ssh-from-corp \
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Removing rules without checking dependencies.
+- Not testing connectivity after tightening.
+- Leaving some rules open while fixing others.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

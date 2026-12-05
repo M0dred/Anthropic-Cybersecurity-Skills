@@ -39,27 +39,37 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to FireEye HX.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Search for IOC across endpoints
+Use HX IOC sweep to find indicators on all managed endpoints.
 
-### Step 2: Translate to queries
+```bash
+curl -X POST "https://<hx>/hx/api/v3/searches" \
+  -H "Authorization: Bearer $HX_TOKEN" -H "Content-Type: application/json" \
+  -d '{"type":"ioc","ioc_type":"sha256","ioc_value":"<hash>","limit":100}'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Review matched hosts
+For each hit, get host details and recent activity.
 
-### Step 3: Run and triage
+```bash
+curl "https://<hx>/hx/api/v3/hosts/<host_id>" \
+  -H "Authorization: Bearer $HX_TOKEN" | jq '{hostname, ip, last_checkin}'
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Collect triage data
+Pull forensic artifacts from matched hosts.
 
-### Step 4: Pivot
+```bash
+curl -X POST "https://<hx>/hx/api/v3/hosts/<host_id>/triage" \
+  -H "Authorization: Bearer $HX_TOKEN" -H "Content-Type: application/json" \
+  -d '{"modules":["basictriage"]}'
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Isolate hosts with confirmed malicious activity.
+Platform Commands
 
 ```bash
 # HX: search for IOC across endpoints
@@ -76,12 +86,9 @@ curl -X POST "https://<hx>/hx/api/v3/searches" \
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Searching only one IOC type - pivot across hash, IP, and domain.
+- Not checking offline hosts.
+- Ignoring false positives from security tools.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

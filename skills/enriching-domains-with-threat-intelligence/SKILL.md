@@ -39,27 +39,46 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Passive DNS and WHOIS.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Passive DNS lookup
+Historical DNS records show infrastructure changes.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://api.passivetotal.org/v2/dns/passive?query=evil.example" \
+  -u "$RISKIQ_USER:$RISKIQ_KEY" | jq '.results[] | {value, firstSeen, lastSeen}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: WHOIS and registration
+Newly registered domains are high risk.
 
-### Step 3: Normalize
+```bash
+whois evil.example | grep -iE 'creation|registrar|registrant'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Certificate transparency
+Check for issued certificates.
 
-### Step 4: Score confidence
+```bash
+curl -sS "https://crt.sh/?q=evil.example&output=json" | jq '.[].name_value' | sort -u
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: DNS records
+MX, NS, TXT records reveal email and hosting.
 
-### Step 5: Hand off
+```bash
+dig +short evil.example MX
+dig +short evil.example NS
+dig +short evil.example TXT
+```
 
-Attach the record to the incident and pass the decision to the containment or escalation skill.
+### Step 5: Normalize and score
+Combine sources into one record.
 
-## Platform Commands
+```bash
+jq '{domain, firstSeen, lastSeen, registrar}' enrichment.json
+```
+Platform Commands
 
 ```bash
 # Passive DNS lookup
@@ -77,12 +96,10 @@ whois evil.example | grep -iE 'creation|registrar|registrant'
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Trusting a single source.
+- Not checking registration date - new domains are high risk.
+- Ignoring passive DNS history - reveals infrastructure changes.
+- Not recording lookup time.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

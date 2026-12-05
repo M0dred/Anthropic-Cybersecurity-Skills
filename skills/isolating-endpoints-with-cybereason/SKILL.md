@@ -41,27 +41,43 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Cybereason.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Confirm machine is online
+Check Cybereason can reach the machine.
 
-### Step 2: Choose the enforcement point
+```bash
+curl -X POST "https://<cybereason>/visualsearch/query/simple" \
+  -H "Content-Type: application/json" \
+  -d '{"queryPath":[{"requestedType":"Machine","filters":[{"filters":[{"fieldName":"name","values":["WEB-01"]}]}]}]}'
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Collect process tree
+Get running processes and connections before isolation.
 
-### Step 3: Apply the change
+```bash
+curl -X POST "https://<cybereason>/visualsearch/query/simple" \
+  -H "Content-Type: application/json" \
+  -d '{"queryPath":[{"requestedType":"Process","filters":[{"filters":[{"fieldName":"machine.name","values":["WEB-01"]}]}]}]}'
+```
 
-Use the platform-native command or API. Capture the exact request and response.
+### Step 3: Isolate machine
+Cybereason isolation blocks network except management.
 
-### Step 4: Verify the effect
+```bash
+curl -X POST "https://<cybereason>/api/v1/machine/isolate" \
+  -H "Authorization: Bearer $CYBEREASON_TOKEN" -H "Content-Type: application/json" \
+  -d '{"machineId":"<id>"}'
+```
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+### Step 4: Verify
+Check machine status.
 
-### Step 5: Record and schedule review
-
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+```bash
+curl "https://<cybereason>/api/v1/machine/<id>" \
+  -H "Authorization: Bearer $CYBEREASON_TOKEN" | jq '.isolation'
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -80,12 +96,9 @@ curl -X POST "https://<tenant>.cybereason.net/rest/visualsearch/query/simple" \
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Not collecting process tree first.
+- Isolating without confirming machine is online.
+- Not scheduling unisolation.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

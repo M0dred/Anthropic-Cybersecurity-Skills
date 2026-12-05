@@ -41,27 +41,51 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Multi-layer blocklist.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Classify indicator types
+Separate IPs, domains, URLs, and hashes for different enforcement points.
 
-### Step 2: Choose the enforcement point
+```bash
+python3 scripts/agent.py --input indicators.json --classify
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Block IPs at network layer
+Firewall and cloud perimeter.
 
-### Step 3: Apply the change
+```bash
+python3 scripts/agent.py --action block --target iptables --value 203.0.113.10 --dry-run
+```
 
-Use the platform-native command or API. Capture the exact request and response.
+### Step 3: Block domains at DNS and SWG
+DNS sinkhole plus web proxy category.
 
-### Step 4: Verify the effect
+```bash
+echo "evil.example.  IN  CNAME  ." >> /etc/bind/db.rpz
+rndc reload
+```
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+### Step 4: Block hashes at endpoint
+EDR blocklist for file hashes.
 
-### Step 5: Record and schedule review
+```bash
+curl -X POST "https://api.crowdstrike.com/policy/entities/rules/v1" \
+  -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" \
+  -d '{"name":"INC-1234","action":"block","patterns":["<sha256>"]}'
+```
 
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
+### Step 5: Verify all blocks active
+Test each layer from external vantage point.
 
-## Platform Commands
+```bash
+# DNS
+dig +short evil.example
+# IP
+curl -m 5 http://203.0.113.10/ ; echo "exit=$?"
+# File hash
+curl "https://api.crowdstrike.com/policy/queries/rules/v1?filter=name:'INC-1234'" -H "Authorization: Bearer $CS_TOKEN"
+```
+Platform Commands
 
 ```spl
 index=firewall OR index=proxy
@@ -78,12 +102,10 @@ index=firewall OR index=proxy
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Blocking only one indicator type - others bypass.
+- No expiry - blocklists grow unbounded.
+- Not verifying each layer independently.
+- Blocking shared infrastructure.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

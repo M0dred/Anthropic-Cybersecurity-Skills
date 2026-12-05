@@ -39,27 +39,33 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Authorize and scope
+The steps below are specific to Windows WinRM.
 
-Record who approved the acquisition and what is in scope.
+### Step 1: Connect to target
+Establish WinRM session with collection credentials.
 
-### Step 2: Capture volatile data first
+```powershell
+$s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
+```
 
-Memory, processes, sockets, and logged-on users before anything changes.
+### Step 2: Collect MFT
+Copy the Master File Table for file system analysis.
 
-### Step 3: Capture persistent data
+```powershell
+Invoke-Command -Session $s -ScriptBlock {
+    fsutil usn readjournal C: csv > C:\evidence\usn.csv
+}
+```
 
-Registry, MFT, event logs, and file system metadata.
+### Step 3: Copy back and hash
+Transfer evidence and verify integrity.
 
-### Step 4: Hash and record
-
-SHA-256 every artifact and record the tool, version, and time.
-
-### Step 5: Transfer and store
-
-Move to evidence storage, verify the hash after transfer, and restrict access.
-
-## Platform Commands
+```powershell
+Copy-Item -FromSession $s -Path C:\evidence\usn.csv -Destination .\evidence\
+Get-FileHash .\evidence\usn.csv -Algorithm SHA256
+Remove-PSSession $s
+```
+Platform Commands
 
 ```powershell
 $s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
@@ -78,12 +84,9 @@ Remove-PSSession $s
 - The evidence is stored with access controls.
 
 ## Common Pitfalls
-
-- Rebooting before memory capture.
-- Writing to the evidence disk.
-- Missing the hash after transfer.
-- Acquiring beyond the authorized scope.
-
+- Not capturing volatile data first.
+- Writing to the target disk without cleanup.
+- No hash after transfer.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

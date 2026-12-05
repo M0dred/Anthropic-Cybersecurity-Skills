@@ -39,27 +39,34 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to UEBA platform.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Review the alert
+Get the UEBA detection details and contributing factors.
 
-### Step 2: Collect evidence
+```bash
+curl "https://<ueba>/api/v1/alerts/$ALERT_ID" \
+  -H "Authorization: Bearer $UEBA_TOKEN" | jq '{type, severity, factors, entity}'
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check baseline deviation
+Compare current behavior against the entity baseline.
 
-### Step 3: Build the timeline
+```bash
+curl "https://<ueba>/api/v1/entities/$ENTITY_ID/baseline" \
+  -H "Authorization: Bearer $UEBA_TOKEN" | jq '.behavior[]'
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Correlate with other logs
+Cross-reference with SIEM and EDR data.
 
-### Step 4: Test hypotheses
+```bash
+index=* user="$USER" earliest=-7d | stats count by action, source | sort -count
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Disable account, revoke sessions, reset password.
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -84,12 +91,9 @@ Revoke-AzureADUserAllRefreshToken -ObjectId jdoe@example.com
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Trusting UEBA score without correlation.
+- Not checking baseline context - deviation may be legitimate.
+- Ignoring the entity type - user vs service account vs device.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

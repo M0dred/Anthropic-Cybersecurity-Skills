@@ -41,27 +41,44 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to Endpoint EDR.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
+### Step 1: Identify the process tree
+Find the malicious process and all its children.
 
-### Step 2: Choose the enforcement point
+```bash
+curl "https://api.crowdstrike.com/processes/entities/processes/v1?filter=device_id:'<id>'" \
+  -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[] | {filename, command_line, parent, process_id}'
+```
 
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
+### Step 2: Kill the process tree
+Terminate parent and all children - not just the leaf.
 
-### Step 3: Apply the change
+```bash
+# Windows
+powershell -Command "Stop-Process -Id <parent_pid> -Force; Get-CimInstance Win32_Process -Filter \"ParentProcessId=<parent_pid>\" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"
 
-Use the platform-native command or API. Capture the exact request and response.
+# Linux
+pkill -P <parent_pid> ; kill <parent_pid>
+```
 
-### Step 4: Verify the effect
+### Step 3: Verify no respawn
+Wait and confirm the process does not restart.
 
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
+```bash
+sleep 30
+ps aux | grep -v grep | grep "<process_name>" || echo "process terminated"
+```
 
-### Step 5: Record and schedule review
+### Step 4: Check for persistence
+Find and remove the persistence mechanism that would restart it.
 
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+```bash
+# Check scheduled tasks, services, run keys
+schtasks /query /fo csv | findstr /i "<process>"
+reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -80,12 +97,10 @@ Get-Process -Id 4242 -ErrorAction SilentlyContinue
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Killing only the leaf process - parent respawns it.
+- Not removing persistence - process restarts on reboot.
+- Killing a critical system process - causes outage.
+- No verification that the process stayed dead.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

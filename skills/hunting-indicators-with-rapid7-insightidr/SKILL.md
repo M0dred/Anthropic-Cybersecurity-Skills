@@ -39,27 +39,30 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Rapid7 InsightIDR.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Build LEQL query
+Search for indicators across log sources.
 
-### Step 2: Translate to queries
+```bash
+curl -sS "https://<insightidr>/api/v1/log_events/search" \
+  -H "x-api-key: $R7_TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"SELECT * FROM log_events WHERE message LIKE '%203.0.113.10%'","start":"now-7d","end":"now"}'
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Review matched events
+Rank by severity and asset criticality.
 
-### Step 3: Run and triage
+```bash
+| stats count by r7_message, r7_device_name | sort -count
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Pivot on confirmed hits
+For each hit, search for related activity on the same host.
 
-### Step 4: Pivot
-
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+### Step 4: Document coverage
+Record queries, hit counts, and gaps.
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -84,12 +87,9 @@ SecurityEvent
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Querying only one log source.
+- Not checking retention limits.
+- Reporting raw alerts without triage.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,35 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Identity provider.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Verify the alert
+Confirm the two logins are truly impossible (different countries in short time).
 
-### Step 2: Collect evidence
+```bash
+# Entra ID
+az monitor log-analytics query -w "$WS" --analytics-query \
+  "SigninLogs | where UserPrincipalName=='user@example.com' | project TimeGenerated,IPAddress,Location,ResultType"
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check for VPN or travel
+Rule out legitimate VPN or travel before escalating.
 
-### Step 3: Build the timeline
+```bash
+# Check if source IPs belong to known VPN providers
+python3 scripts/agent.py --type ip --value 203.0.113.10
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Investigate the source
+Enrich the suspicious login source.
 
-### Step 4: Test hypotheses
+```bash
+python3 scripts/agent.py --type ip --value 203.0.113.10 --collect
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain if compromised
+Disable account, revoke sessions, reset password.
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -77,12 +85,9 @@ az monitor log-analytics query -w "$WORKSPACE" --analytics-query \
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Escalating without ruling out VPN or travel.
+- Not checking for known VPN provider IPs.
+- Not verifying the user is actually where they claim to be.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

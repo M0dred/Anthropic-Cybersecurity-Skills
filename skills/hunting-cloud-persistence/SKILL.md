@@ -39,27 +39,39 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to AWS / Azure / GCP.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Enumerate recent resource creation
+Find new IAM users, roles, Lambda functions, and storage buckets.
 
-### Step 2: Translate to queries
+```bash
+# AWS
+aws iam list-users --query 'Users[].[UserName,CreateDate]' --output table
+aws lambda list-functions --query 'Functions[].[FunctionName,LastModified]' --output table
 
-Write one query per telemetry source, with the fields and time window explicit.
+# Azure
+az ad user list --query '[].{name:displayName,created:createdDateTime}' -o table
+```
 
-### Step 3: Run and triage
+### Step 2: Check for backdoor patterns
+Look for wildcard policies, new access keys, and unusual API calls.
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+```bash
+aws iam list-policies --scope Local --query 'Policies[].[PolicyName,Arn]' --output table
+aws iam list-access-keys --user-name $USERNAME --query 'AccessKeys[].[AccessKeyId,Status,CreateDate]'
+```
 
-### Step 4: Pivot
+### Step 3: Review CloudTrail for suspicious activity
+Look for privilege escalation and persistence actions.
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
+```bash
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AttachUserPolicy --max-results 20
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=CreateUser --max-results 20
+```
 
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+### Step 4: Contain if found
+Disable accounts, delete keys, remove backdoors.
+Platform Commands
 
 ```bash
 # Hunt for persistence: new users, roles, or keys
@@ -78,12 +90,10 @@ aws lambda list-functions --query 'Functions[].[FunctionName,LastModified]' --ou
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Only checking current state - misses historical persistence.
+- Not reviewing CloudTrail for privilege escalation.
+- Ignoring service account changes.
+- Not checking for new IAM roles with excessive permissions.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,35 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to AWS / Azure / GCP.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Find GPU instances with high CPU
+Look for crypto mining patterns.
 
-### Step 2: Collect evidence
+```bash
+aws cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name CPUUtilization \
+  --dimensions Name=InstanceId,Value=$INSTANCE_ID --statistics Average --period 300 --start-time 2026-08-01
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check for mining pool connections
+Look for outbound connections to known mining pools.
 
-### Step 3: Build the timeline
+```bash
+# Check security groups for unusual outbound
+aws ec2 describe-security-groups --group-ids sg-123 --query 'SecurityGroups[0].IpPermissions'
+# Check VPC flow logs for mining pool IPs
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Inspect instance user-data
+Look for cryptominer installation scripts.
 
-### Step 4: Test hypotheses
+```bash
+aws ec2 describe-instance-attribute --instance-id $INSTANCE_ID --attribute userData
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain
+Terminate or isolate the instance, then investigate the IAM role.
+Platform Commands
 
 ```bash
 # Find GPU instances with high CPU
@@ -79,12 +87,10 @@ aws ec2 describe-instance-attribute --instance-id $INSTANCE_ID --attribute userD
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Only checking CPU - miners can be throttled.
+- Not checking user-data for installation scripts.
+- Ignoring IAM role abuse - the role may have been used to launch the instance.
+- Not checking for crypto wallet addresses in logs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage
