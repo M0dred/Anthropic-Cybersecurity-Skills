@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Multi-engine sandbox.
 
-Hash it before analysis and work on a copy.
+### Step 1: Validate file
+Hash and check not known-benign.
 
-### Step 2: Parse
+```bash
+sha256sum sample.bin
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Submit
+Upload and poll.
 
-### Step 3: Extract
+```bash
+curl -X POST "https://www.virustotal.com/api/v3/files" -H "x-apikey: $VT_KEY" -F "file=@sample.bin"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Analyze verdict
+Detection ratio, behavior, IOCs.
 
-### Step 4: Normalize
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>" -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+### Step 4: Extract IOCs
+Hashes, domains, IPs for blocking.
+Platform Commands
 
 ```bash
 # Submit to ANY.RUN
@@ -78,12 +83,9 @@ curl "https://api.any.run/v1/analysis/<id>" \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Air-gapped sandbox - no C2 callbacks.
+- Single engine verdict.
+- Not extracting IOCs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,30 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to AWS CloudTrail.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Check state
+What is misconfigured.
 
-### Step 2: Plan the change
+```bash
+aws cloudtrail describe-trails --query 'trailList[].{Name:Name,Multi:IsMultiRegionTrail,Validation:LogFileValidationEnabled}'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Apply fix
+Enable multi-region and validation.
 
-### Step 3: Apply
+```bash
+aws cloudtrail update-trail --name management-trail --is-multi-region-trail --enable-log-file-validation
+aws cloudtrail start-logging --name management-trail
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Verify
+Confirm active.
 
-### Step 4: Verify
-
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+aws cloudtrail get-trail-status --name management-trail --query 'IsLogging'
+```
+Platform Commands
 
 ```bash
 # Enable CloudTrail
@@ -79,12 +82,9 @@ aws cloudtrail get-trail-status --name management-trail
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Fixing one trail while others unmonitored.
+- Not checking S3 bucket policy.
+- No log retention expiry.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

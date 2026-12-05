@@ -39,27 +39,46 @@ mitre_attack:
 
 ## Workflow
 
+The steps below are specific to Windows/Linux host.
+
 ### Step 1: Authorize and scope
+Confirm authorization and artifacts in scope.
 
-Record who approved the acquisition and what is in scope.
+### Step 2: Capture volatile first
+Memory, processes, sockets.
 
-### Step 2: Capture volatile data first
+```bash
+# Linux
+sudo dd if=/proc/kcore of=/evidence/memory.raw bs=1M
+ps auxf > /evidence/processes.txt
+ss -tunap > /evidence/sockets.txt
 
-Memory, processes, sockets, and logged-on users before anything changes.
+# Windows
+Get-Process | Export-Csv C:\evidence\processes.csv
+```
 
-### Step 3: Capture persistent data
+### Step 3: Capture persistent
+Registry, MFT, logs.
 
-Registry, MFT, event logs, and file system metadata.
+```bash
+# Windows
+reg export HKLM\SYSTEM C:\evidence\SYSTEM.reg /y
+fsutil usn readjournal C: csv > C:\evidence\usn.csv
+
+# Linux
+tar czf /evidence/var-log.tar.gz /var/log
+```
 
 ### Step 4: Hash and record
+SHA-256 every artifact.
 
-SHA-256 every artifact and record the tool, version, and time.
+```bash
+sha256sum /evidence/* > /evidence/manifest.sha256
+```
 
 ### Step 5: Transfer and store
-
-Move to evidence storage, verify the hash after transfer, and restrict access.
-
-## Platform Commands
+Verify hash after transfer, restrict access.
+Platform Commands
 
 ```bash
 # Collect memory, processes, and network from a host
@@ -77,12 +96,10 @@ sha256sum /evidence/* > /evidence/manifest.sha256
 - The evidence is stored with access controls.
 
 ## Common Pitfalls
-
-- Rebooting before memory capture.
-- Writing to the evidence disk.
-- Missing the hash after transfer.
-- Acquiring beyond the authorized scope.
-
+- Reboot before memory capture.
+- Writing to evidence disk.
+- No hash after transfer.
+- Beyond authorized scope.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

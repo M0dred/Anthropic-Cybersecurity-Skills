@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Identity and SIEM.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Correlate auth events
+Failed and successful logons.
 
-### Step 2: Collect evidence
+```bash
+az monitor log-analytics query -w "$WS" --analytics-query "SigninLogs | where UserPrincipalName=='user@example.com' | where ResultType!='0'"
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Identify the source
+Enrich source IP.
 
-### Step 3: Build the timeline
+```bash
+python3 scripts/agent.py --type ip --value 203.0.113.10
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Check lateral movement
+Same source across hosts.
 
-### Step 4: Test hypotheses
+```bash
+index=* src_ip="203.0.113.10" | stats count by host, user | sort -count
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Vendor Variants
+### Step 4: Build timeline
+Order events, facts vs inference.
+Vendor Variants
 
 ### Access Investigation - Generic - NIST
 
@@ -117,12 +122,9 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 500 |
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Stopping at first failed logon.
+- Trusting internal IPs.
+- Not checking VPN logs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

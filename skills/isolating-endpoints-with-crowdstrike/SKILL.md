@@ -41,39 +41,39 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to CrowdStrike Falcon.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
-
-### Step 2: Choose the enforcement point
-
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
-
-### Step 3: Apply the change
-
-Use the platform-native command or API. Capture the exact request and response.
-
-### Step 4: Verify the effect
-
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
-
-### Step 5: Record and schedule review
-
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
+### Step 1: Confirm the device is online and healthy
+Query the device status before isolating. An offline device cannot be contained.
 
 ```bash
-# Contain
-curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" \
-  -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" \
-  -d '{"ids":["<device_id>"]}'
-# Verify status
-curl "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<device_id>" \
-  -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[0].status'
+curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WEB-01'" -H "Authorization: Bearer $CS_TOKEN"
 ```
 
-## Verification
+### Step 2: Capture volatile evidence
+Collect process list, network connections, and recent detections.
+
+```bash
+curl "https://api.crowdstrike.com/processes/entities/processes/v1?filter=device_id:'<id>'" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[] | {filename, command_line, parent}'
+```
+
+### Step 3: Isolate the endpoint
+Use contain. Blocks all network except Falcon control channel.
+
+```bash
+curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" -d '{"ids":["<device_id>"]}'
+```
+
+### Step 4: Verify containment
+Confirm status changed to contained and telemetry flows.
+
+```bash
+curl "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<device_id>" -H "Authorization: Bearer $CS_TOKEN" | jq '{status: .resources[0].status}'
+```
+
+### Step 5: Record and schedule unisolation
+Document containment time, reason, rollback. Schedule unisolation after remediation.
+Verification
 
 - The platform reports the object in the contained state.
 - An independent test confirms the blocked path fails while a control path succeeds.
@@ -81,12 +81,10 @@ curl "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<device_id>" \
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Verifying only API response without checking telemetry.
+- Not capturing evidence before isolation.
+- Not scheduling unisolation.
+- Isolating an offline device.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

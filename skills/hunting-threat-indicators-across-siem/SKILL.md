@@ -39,27 +39,27 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Splunk / Sentinel / QRadar.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: State hypothesis
+Falsifiable expectation.
 
-### Step 2: Translate to queries
+### Step 2: Build query
+Platform-specific.
 
-Write one query per telemetry source, with the fields and time window explicit.
+```bash
+index=* ("203.0.113.10") earliest=-30d | stats count by host | sort -count
+```
 
 ### Step 3: Run and triage
+Execute, dedup, rank.
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 4: Pivot on hits
+Entity, technique, infrastructure.
 
-### Step 4: Pivot
-
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+### Step 5: Document coverage
+Queries, counts, FPs, gaps.
+Platform Commands
 
 ```spl
 index=* ("203.0.113.10" OR "evil.example" OR "<sha256>")
@@ -75,12 +75,10 @@ index=* ("203.0.113.10" OR "evil.example" OR "<sha256>")
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- No hypothesis.
+- One source only.
+- Retention limits.
+- Raw alerts are not findings.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

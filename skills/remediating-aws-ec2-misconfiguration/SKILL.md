@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to AWS EC2.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Find exposed
+Public IPs, open SGs, unencrypted volumes.
 
-### Step 2: Plan the change
+```bash
+aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,PublicIpAddress]' --output table
+aws ec2 describe-security-groups --query 'SecurityGroups[].[GroupId,IpPermissions]' --output table
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Remove public access
+Disassociate IPs, tighten SGs.
 
-### Step 3: Apply
+```bash
+aws ec2 disassociate-address --association-id <id>
+aws ec2 revoke-security-group-ingress --group-id sg-123 --ip-permissions 'IpProtocol=-1,IpRanges=[{CidrIp=0.0.0.0/0}]'
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Enable encryption
+Snapshot and re-encrypt.
+
+```bash
+aws ec2 create-snapshot --volume-id vol-123 --description "pre-encryption"
+```
 
 ### Step 4: Verify
+No public IPs, volumes encrypted.
 
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+aws ec2 describe-instances --query 'Reservations[].Instances[].PublicIpAddress' --output text | grep -v None || echo "clean"
+```
+Platform Commands
 
 ```bash
 # Find instances with public IPs
@@ -80,12 +91,9 @@ aws ec2 create-snapshot --volume-id $VOLUME_ID --description "pre-encryption"
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Fixing one instance while others exposed.
+- Not checking S3 buckets.
+- Enabling logging without retention.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

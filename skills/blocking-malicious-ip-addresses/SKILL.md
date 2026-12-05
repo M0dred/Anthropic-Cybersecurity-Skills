@@ -61,117 +61,45 @@ keeps the host reachable by the responder.
 
 ## Workflow
 
-### Step 1: Validate the IP list before touching a firewall
+The steps below are specific to Firewall and Cloud Controls.
 
-Reject anything that is not a routable unicast address:
+### Step 1: Validate the IP
+Reject private, reserved, allowlisted.
 
 ```bash
-# Normalize and de-duplicate; drop private, loopback, multicast, and invalid entries
-python3 scripts/agent.py validate --ip 203.0.113.10 --ip 198.51.100.7 --ip 10.0.0.5
+python3 scripts/agent.py validate --ip 203.0.113.10
 ```
 
-Check each address against the environment's own ranges. Blocking an internal
-address at the perimeter does nothing, and blocking a corporate egress address
-breaks every user behind it.
+### Step 2: Block at host
+iptables/nftables.
 
 ```bash
-# Confirm the address is not one of yours
-whois 203.0.113.10 | grep -iE 'orgname|netname|country'
+iptables -I INPUT 1 -s 203.0.113.10 -j DROP
+iptables -I OUTPUT 1 -d 203.0.113.10 -j DROP
 ```
 
-### Step 2: Decide direction and scope
-
-| Question | Consequence |
-|---|---|
-| Is the IP the source of inbound traffic? | Block inbound at the perimeter and at the host. |
-| Is the IP the destination of outbound traffic? | Block outbound at the host, proxy, and egress firewall. |
-| Is it a single host or a /24? | Single host unless the whole range is attributed. |
-| Is it shared infrastructure (CDN, cloud, mail)? | Block the specific path or port, not the whole address. |
-| Does the business depend on it? | Get written approval before a production block. |
-
-### Step 3: Apply at the narrowest effective point
-
-Host firewall (fastest, survives only on that host):
+### Step 3: Block at cloud perimeter
+NACL/NSG.
 
 ```bash
-# iptables: drop inbound and outbound, log before dropping
-sudo iptables -I INPUT 1 -s 203.0.113.10 -j DROP
-sudo iptables -I OUTPUT 1 -d 203.0.113.10 -j DROP
-sudo iptables -I INPUT 1 -s 203.0.113.10 -j LOG --log-prefix "BLOCKED-IP: "
-
-# nftables equivalent
-sudo nft add rule inet filter input ip saddr 203.0.113.10 drop
-sudo nft add rule inet filter output ip daddr 203.0.113.10 drop
-
-# Persist across reboot
-sudo iptables-save | sudo tee /etc/iptables/rules.v4
+aws ec2 create-network-acl-entry --network-acl-id acl-123 --rule-number 90 --protocol -1 --cidr-block 203.0.113.10/32 --rule-action deny --egress
 ```
 
-Cloud security group or firewall:
+### Step 4: Block at edge
+Cloudflare/Zscaler.
 
 ```bash
-# AWS: deny by removing the allow path, then add an explicit deny in a NACL
-aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0 \
-  --query 'SecurityGroups[0].IpPermissions'
-aws ec2 revoke-security-group-ingress --group-id sg-0123456789abcdef0 \
-  --ip-permissions 'IpProtocol=-1,IpRanges=[{CidrIp=203.0.113.10/32}]'
-aws ec2 create-network-acl-entry --network-acl-id acl-0123456789abcdef0 \
-  --rule-number 90 --protocol -1 --cidr-block 203.0.113.10/32 --rule-action deny --egress
-
-# Azure: deny rule in the NSG, lower priority number wins
-az network nsg rule create -g rg-prod -n deny-203-0-113-10 \
-  --nsg-name nsg-web --priority 100 --direction Inbound \
-  --access Deny --protocol '*' --source-address-prefixes 203.0.113.10/32 \
-  --source-port-ranges '*' --destination-address-prefixes '*' --destination-port-ranges '*'
-
-# GCP: VPC firewall rules are allow-only; remove the allow and use a
-# hierarchical firewall policy or a deny rule at the edge
-gcloud compute firewall-rules list --filter="sourceRanges:203.0.113.10"
-gcloud compute firewall-rules create deny-203-0-113-10 \
-  --action DENY --direction INGRESS --rules all \
-  --source-ranges 203.0.113.10/32 --priority 100
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/firewall/access_rules/rules" -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data '{"mode":"block","configuration":{"target":"ip","value":"203.0.113.10"}}'
 ```
 
-Perimeter device:
+### Step 5: Verify all layers
+External test.
 
 ```bash
-# PAN-OS: add to an External Dynamic List, then reference it in a deny rule
-set external-list blocklist type ip
-set external-list blocklist url https://internal.example.com/blocklist.txt
-set rulebase security rules deny-blocklist source [ blocklist ]
-set rulebase security rules deny-blocklist action deny
-
-# Cloudflare: block at the edge
-curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/firewall/access_rules/rules" \
-  -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
-  --data '{"mode":"block","configuration":{"target":"ip","value":"203.0.113.10"},"notes":"incident INC-1234"}'
-```
-
-### Step 4: Verify the block is actually in the path
-
-```bash
-# Host: rule present and counters incrementing
-sudo iptables -L INPUT -n -v | grep 203.0.113.10
-sudo nft list ruleset | grep 203.0.113.10
-
-# AWS: confirm the deny entry exists in the NACL
-aws ec2 describe-network-acls --network-acl-ids acl-0123456789abcdef0 \
-  --query 'NetworkAcls[0].Entries[?CidrBlock==`203.0.113.10/32`]'
-
-# Azure: confirm the rule and its priority
-az network nsg rule show -g rg-prod --nsg-name nsg-web -n deny-203-0-113-10
-
-# Active test from an external vantage point (authorized only)
+iptables -L INPUT -n -v | grep 203.0.113.10
 curl -m 5 --connect-timeout 3 http://203.0.113.10/ ; echo "exit=$?"
 ```
-
-### Step 5: Record the change
-
-Capture, per enforcement point: the rule text, the operator, the ticket, the
-timestamp, and the rollback command. Attach it to the incident. A block nobody
-can find later becomes an outage nobody can explain.
-
-## Verification
+Verification
 
 - The rule exists in the running configuration, not only in a saved file.
 - A test connection from the blocked source fails while a control connection
@@ -182,21 +110,11 @@ can find later becomes an outage nobody can explain.
 - The rollback command has been tested in a lab or on a canary host.
 
 ## Common Pitfalls
-
-- **Wrong direction.** Blocking inbound when the beacon is outbound leaves C2
-  alive; check both directions when the role is unclear.
-- **Blocking shared infrastructure.** A CDN or cloud egress address can front
-  thousands of legitimate customers; block the URI or port instead.
-- **Rule order.** In iptables and NSGs the first match wins; an ACCEPT above
-  your DROP makes the block invisible.
-- **Forgetting IPv6.** The same host often has an AAAA record; block both
-  families.
-- **No expiry.** Every block needs an owner and a review date, or the ruleset
-  grows into an unmaintainable deny-all.
-- **Silent cloud behavior.** AWS security groups have no deny rule; you must
-  remove the allow or use a NACL. GCP VPC rules are allow-only at the project
-  level.
-
+- Blocking only one layer.
+- Wrong direction rule.
+- Rule order issue.
+- No expiry.
+- Forgetting IPv6.
 ## References
 
 - `references/api-reference.md` - commands per enforcement point
