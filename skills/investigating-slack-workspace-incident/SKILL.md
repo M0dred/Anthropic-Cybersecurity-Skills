@@ -40,38 +40,46 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Slack.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Get audit log
+Pull activity.
 
-### Step 2: Execute the procedure
+```bash
+curl -sS "https://api.slack.com/audit/v1/logs?limit=200" -H "Authorization: Bearer $SLACK_AUDIT_TOKEN"
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Check file downloads
+Look for exfiltration.
 
-### Step 3: Verify
+```bash
+curl -sS "https://api.slack.com/audit/v1/logs?action=file_downloaded&limit=200" -H "Authorization: Bearer $SLACK_AUDIT_TOKEN"
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Check external sharing
+Review external channels.
 
-### Step 4: Record
+```bash
+curl -sS "https://slack.com/api/admin.conversations.list?limit=200" -H "Authorization: Bearer $SLACK_ADMIN_TOKEN" | jq '.conversations[] | select(.is_external)'
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Check API tokens
+Find suspicious usage.
 
-## Verification
+```bash
+curl -sS "https://slack.com/api/team.billableInfo" -H "Authorization: Bearer $SLACK_ADMIN_TOKEN"
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Only checking current state.
+- Not checking external sharing.
+- Ignoring API token abuse.
+- Not checking guest activity.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Arcanna AI.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Get AI analysis
+Pull verdict.
 
-### Step 2: Collect evidence
+```bash
+curl -sS "https://<arcanna>/api/v1/alerts/$ALERT_ID/analysis" -H "Authorization: Bearer $ARCANNA_TOKEN" | jq '{verdict, confidence, reasoning}'
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check factors
+Review contributing factors.
 
-### Step 3: Build the timeline
+```bash
+curl -sS "https://<arcanna>/api/v1/alerts/$ALERT_ID/analysis" -H "Authorization: Bearer $ARCANNA_TOKEN" | jq '.factors[]'
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Provide feedback
+Correct if wrong.
 
-### Step 4: Test hypotheses
-
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Vendor Variants
+```bash
+curl -X POST "https://<arcanna>/api/v1/alerts/$ALERT_ID/feedback" -H "Authorization: Bearer $ARCANNA_TOKEN" -H "Content-Type: application/json" -d '{"correct":true}'
+```
+Vendor Variants
 
 ### Arcanna-Generic-Investigation-V2-With-Feedback
 
@@ -102,12 +104,9 @@ curl -sS -X POST "https://<arcanna>/api/v1/alerts/<alert_id>/feedback" \
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Trusting AI without verification.
+- Not reviewing factors.
+- Not providing feedback.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

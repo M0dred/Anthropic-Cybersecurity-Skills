@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to SpyCloud.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Search breached credentials
+Query SpyCloud.
 
-### Step 2: Collect evidence
+```bash
+curl -sS "https://api.spycloud.io/v2/search?query=domain:example.com" -H "Authorization: Bearer $SPYCLOUD_TOKEN"
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check specific email
+Look for user exposure.
 
-### Step 3: Build the timeline
+```bash
+curl -sS "https://api.spycloud.io/v2/search?query=email:user@example.com" -H "Authorization: Bearer $SPYCLOUD_TOKEN"
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Assess exposure
+Check if plaintext.
 
-### Step 4: Test hypotheses
+```bash
+curl -sS "https://api.spycloud.io/v2/search?query=email:user@example.com" -H "Authorization: Bearer $SPYCLOUD_TOKEN" | jq '.results[].password_type'
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
+### Step 4: Force reset
+Reset and revoke.
 
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Vendor Variants
+```bash
+az ad user update --id user@example.com --password $TEMP --force-change-password-next-sign-in true
+```
+Vendor Variants
 
 ### SpyCloud - Breach Investigation
 
@@ -100,12 +109,10 @@ curl -sS "https://api.spycloud.io/v2/search?query=email:user@example.com" \
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Not checking password_type.
+- Not revoking sessions.
+- Ignoring breach date.
+- Not checking reuse.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

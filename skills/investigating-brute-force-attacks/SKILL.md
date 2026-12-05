@@ -39,27 +39,39 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to SIEM and firewall.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Identify source
+Find attacking IP.
 
-### Step 2: Collect evidence
+```bash
+index=windows EventCode=4625 | stats count by src_ip, user | where count > 10 | sort -count
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Distinguish type
+Brute force vs stuffing.
 
-### Step 3: Build the timeline
+```bash
+index=windows EventCode=4625 | stats dc(user) as distinct_users, count by src_ip | where distinct_users > 5
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Enrich source
+Check if malicious.
 
-### Step 4: Test hypotheses
+```bash
+python3 scripts/agent.py --type ip --value 203.0.113.10
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
+### Step 4: Check success
+Look for 4624.
 
-### Step 5: Conclude
+```bash
+index=windows EventCode=4624 src_ip="203.0.113.10" | stats count by user
+```
 
-State the verdict, the confidence, and the recommended containment.
-
-## Vendor Variants
+### Step 5: Contain
+Block and disable.
+Vendor Variants
 
 ### Brute Force Investigation - Generic - SANS
 
@@ -127,12 +139,10 @@ ausearch -m USER_AUTH --success no -ts today | aureport --auth --summary
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Not checking successful logins.
+- Not distinguishing types.
+- Ignoring VPN logs.
+- Not enriching before blocking.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Windows events.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Find PsExec
+Look for PSEXESVC.
 
-### Step 2: Collect evidence
+```bash
+index=windows EventCode=7045 ServiceName="PSEXESVC" | stats count by host, user, source_ip
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check LOLBINs
+certutil, bitsadmin, mshta.
 
-### Step 3: Build the timeline
+```bash
+index=windows EventCode=4688 (CommandLine="*certutil*" OR CommandLine="*bitsadmin*" OR CommandLine="*mshta*") | stats count by host, CommandLine
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Trace parent
+Find launcher.
 
-### Step 4: Test hypotheses
+```bash
+index=windows EventCode=4688 (CommandLine="*certutil*") | stats count by parent_process, host
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Isolate and block.
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -77,12 +82,10 @@ index=windows (EventCode=7045 OR EventCode=4624)
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Only checking PsExec.
+- Not tracing parent.
+- Ignoring LOLBINS.
+- Not correlating network.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

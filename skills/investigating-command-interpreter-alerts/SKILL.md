@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Windows events.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Get events
+Pull suspicious commands.
 
-### Step 2: Collect evidence
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4688} -MaxEvents 500 | Where-Object { $_.Properties[5].Value -match 'cmd\.exe|powershell\.exe' }
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check encoded
+Look for Base64.
 
-### Step 3: Build the timeline
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=4104} -MaxEvents 200 | ForEach-Object { $_.Properties[2].Value } | Where-Object { $_ -match 'Invoke-|IEX|FromBase64' }
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Correlate parent
+Check parent.
 
-### Step 4: Test hypotheses
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4688} -MaxEvents 100 | Select-Object @{n='Parent';e={$_.Properties[13].Value}}, @{n='Child';e={$_.Properties[5].Value}}
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Isolate and block.
+Platform Commands
 
 ```powershell
 # Hunt for suspicious cmd.exe and powershell.exe executions
@@ -80,12 +85,10 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4688} -MaxEvents 500 |
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Only checking one source.
+- Not checking encoded commands.
+- Ignoring parent legitimacy.
+- Not correlating network.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

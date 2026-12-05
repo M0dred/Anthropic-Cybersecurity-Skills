@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Network monitoring.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Identify internal source
+Find scanning host.
 
-### Step 2: Collect evidence
+```bash
+tshark -r capture.pcapng -Y 'tcp.flags.syn==1 && tcp.flags.ack==0' -T fields -e ip.src | awk '$1 ~ /^10\./ || $1 ~ /^192\.168\./ {print $1}' | sort | uniq -c | sort -rn
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check authorization
+Determine if legitimate.
 
-### Step 3: Build the timeline
+```bash
+index=* src_ip="10.0.1.50" | stats count by user, action | sort -count
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Identify targets
+Find what is scanned.
 
-### Step 4: Test hypotheses
+```bash
+tshark -r capture.pcapng -Y 'tcp.flags.syn==1 && tcp.flags.ack==0' -T fields -e ip.src -e ip.dst | sort | uniq -c | sort -rn
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain if unauthorized
+Isolate and investigate.
+Platform Commands
 
 ```bash
 # Find internal hosts scanning
@@ -76,12 +81,10 @@ tshark -r capture.pcapng -Y 'tcp.flags.syn==1 && tcp.flags.ack==0' \
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Not checking authorization.
+- Not identifying tool.
+- Ignoring targets.
+- Not correlating auth.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

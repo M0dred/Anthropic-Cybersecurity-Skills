@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Windows events.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Detect name mismatch
+Find name vs path.
 
-### Step 2: Collect evidence
+```powershell
+Get-CimInstance Win32_Process | Where-Object { $_.Name -notmatch '\.exe$' -or $_.ExecutablePath -notmatch "\\$($_.Name)" } | Select ProcessId, Name, ExecutablePath
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check signatures
+Verify signature.
 
-### Step 3: Build the timeline
+```powershell
+Get-AuthenticodeSignature -FilePath $path | Select Status, SignerCertificate
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Check parent
+Find launcher.
 
-### Step 4: Test hypotheses
-
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4688} -MaxEvents 100 | Where-Object { $_.Properties[5].Value -match "suspicious" }
+```
+Platform Commands
 
 ```powershell
 # Detect process masquerading (name vs path mismatch)
@@ -77,12 +79,9 @@ Get-CimInstance Win32_Process |
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Only checking name mismatch.
+- Not checking parent process.
+- Ignoring LOLBINS.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

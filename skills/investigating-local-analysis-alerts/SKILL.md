@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Endpoint EDR.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Review results
+Get local analysis.
 
-### Step 2: Collect evidence
+```bash
+curl "https://api.crowdstrike.com/detect/queries/detects/v1?filter=device.device_id:'<id>'" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[] | {name, severity}'
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check reputation
+Verify with multiple sources.
 
-### Step 3: Build the timeline
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>" -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Get process context
+Review execution.
 
-### Step 4: Test hypotheses
+```bash
+curl "https://api.crowdstrike.com/processes/entities/processes/v1?filter=device_id:'<id>'" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[] | {filename, command_line}'
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Contain and block.
+Platform Commands
 
 ```powershell
 # Investigate alerts from on-host static analysis
@@ -76,12 +81,9 @@ Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1001} -MaxEvents 
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Only trusting local analysis.
+- Not checking process context.
+- Not extracting IOCs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

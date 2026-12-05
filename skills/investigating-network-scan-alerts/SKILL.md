@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Firewall and IDS.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Identify source and target
+Find scanning source and ports.
 
-### Step 2: Collect evidence
+```bash
+tcpdump -r capture.pcapng -nn 'tcp[tcpflags] & tcp-syn != 0' | awk '{print $3, $5}' | sort | uniq -c | sort -rn | head -20
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Determine scan type
+SYN, ACK, or full.
 
-### Step 3: Build the timeline
+```bash
+tshark -r capture.pcapng -Y 'tcp.flags.syn==1 && tcp.flags.ack==0' -T fields -e ip.src -e tcp.dstport | sort | uniq -c | sort -rn
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Enrich source
+Check if malicious.
 
-### Step 4: Test hypotheses
+```bash
+python3 scripts/agent.py --type ip --value 203.0.113.10
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Block if malicious
+Add to firewall blocklist.
+Platform Commands
 
 ```bash
 # Identify scan source and targeted ports
@@ -75,12 +80,10 @@ tcpdump -r capture.pcapng -nn 'tcp[tcpflags] & tcp-syn != 0' | \
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Not checking scan type.
+- Not enriching before blocking.
+- Ignoring internal scans.
+- Not correlating exploitation.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

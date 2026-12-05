@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Recorded Future Identity.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Search credentials
+Query for leaked credentials.
 
-### Step 2: Collect evidence
+```bash
+curl -sS "https://api.recordedfuture.com/v2/identity/search?query=user@example.com" -H "Authorization: Bearer $RF_TOKEN"
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check compromised accounts
+Look for takeover.
 
-### Step 3: Build the timeline
+```bash
+curl -sS "https://api.recordedfuture.com/v2/identity/search?query=$DOMAIN" -H "Authorization: Bearer $RF_TOKEN" | jq '.data[] | select(.type=="compromised_credentials")'
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Assess exposure
+Determine scope and recency.
 
-### Step 4: Test hypotheses
-
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Vendor Variants
+```bash
+curl -sS "https://api.recordedfuture.com/v2/identity/search?query=user@example.com" -H "Authorization: Bearer $RF_TOKEN"
+```
+Vendor Variants
 
 ### Recorded Future - Identity Exposure
 
@@ -90,12 +92,10 @@ Revoke-AzureADUserAllRefreshToken -ObjectId jdoe@example.com
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Not checking recency.
+- Not forcing password reset.
+- Ignoring password reuse.
+- Not checking session tokens.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

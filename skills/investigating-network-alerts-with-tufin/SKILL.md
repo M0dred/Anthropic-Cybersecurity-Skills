@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Tufin SecureTrack.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Check compliance
+Verify path.
 
-### Step 2: Collect evidence
+```bash
+curl -sS "https://<tufin>/securetrack/api/network_zones" -H "Authorization: Basic $TUFIN_AUTH"
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Search rules
+Find matching rules.
 
-### Step 3: Build the timeline
+```bash
+curl -sS "https://<tufin>/securetrack/api/rules/search?ip=203.0.113.10" -H "Authorization: Basic $TUFIN_AUTH"
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Check violations
+Identify violations.
 
-### Step 4: Test hypotheses
-
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Vendor Variants
+```bash
+curl -sS "https://<tufin>/securetrack/api/compliance?ip=203.0.113.10" -H "Authorization: Basic $TUFIN_AUTH"
+```
+Vendor Variants
 
 ### Tufin - Investigate Network Alert
 
@@ -87,12 +89,9 @@ curl -sS "https://<tufin>/securetrack/api/rules/search?ip=203.0.113.10" \
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Only checking current rules.
+- Not checking violations.
+- Ignoring topology.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

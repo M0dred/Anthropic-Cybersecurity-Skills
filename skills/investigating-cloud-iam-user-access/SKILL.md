@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Scope the entity
+The steps below are specific to Cloud audit logs.
 
-Resolve the identifier to all of its identities and assets.
+### Step 1: Pull user activity
+Get recent API calls.
 
-### Step 2: Collect evidence
+```bash
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=$USERNAME --max-results 50
+```
 
-Pull authentication, process, network, and cloud audit events for the window.
+### Step 2: Check privilege escalation
+Look for policy attachments.
 
-### Step 3: Build the timeline
+```bash
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AttachUserPolicy --max-results 10
+```
 
-Order events, resolve time zones, and mark the first and last malicious action.
+### Step 3: Check data access
+Look for S3/Blob/GCS.
 
-### Step 4: Test hypotheses
+```bash
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=GetObject --max-results 20
+```
 
-Distinguish the observed facts from the inference, and check alternative explanations.
-
-### Step 5: Conclude
-
-State the verdict, the confidence, and the recommended containment.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Disable, revoke, investigate.
+Platform Commands
 
 ```bash
 # Find recent sign-ins for a user
@@ -78,12 +83,10 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,Attribut
 - The evidence is attached to the case.
 
 ## Common Pitfalls
-
-- Confirmation bias toward the first alert.
-- Mixing time zones in the timeline.
-- Treating a single log line as proof.
-- Closing without checking lateral movement.
-
+- Only checking current state.
+- Not checking escalation.
+- Ignoring data access.
+- Not correlating AD.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage
