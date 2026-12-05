@@ -39,27 +39,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to EDR platforms.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Get endpoint details
+Pull device info from EDR.
 
-### Step 2: Query the sources
+```bash
+# CrowdStrike
+curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WEB-01'" -H "Authorization: Bearer $CS_TOKEN"
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+# Defender
+curl "https://api.securitycenter.microsoft.com/api/machines?$filter=computerDnsName eq 'WEB-01'" -H "Authorization: Bearer $MDE_TOKEN"
+```
 
-### Step 3: Normalize
+### Step 2: Check recent detections
+Look for alerts on this endpoint.
 
-Map each source's fields into one schema with the source name attached to every value.
+```bash
+curl "https://api.crowdstrike.com/detect/queries/detects/v1?filter=device.device_id:'<id>'" -H "Authorization: Bearer $CS_TOKEN"
+```
 
-### Step 4: Score confidence
+### Step 3: Get process tree
+Review running processes.
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+```bash
+curl "https://api.crowdstrike.com/processes/entities/processes/v1?filter=device_id:'<id>'" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[] | {filename, command_line}'
+```
 
-### Step 5: Hand off
+### Step 4: Check network connections
+Review active connections.
 
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+curl "https://api.crowdstrike.com/devices/entities/device-network/v1?filter=device_id:'<id>'" -H "Authorization: Bearer $CS_TOKEN"
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -77,12 +90,10 @@ curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=hostname:'WE
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Only checking current state - missing historical activity.
+- Not checking for lateral movement from this endpoint.
+- Ignoring process tree anomalies.
+- Not correlating with authentication logs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

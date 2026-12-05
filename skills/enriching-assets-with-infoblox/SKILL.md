@@ -39,27 +39,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Infoblox DDI.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Search host records
+Find the asset by hostname or IP.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://<infoblox>/wapi/v2.12/record:host?_return_fields=name,ipv4addrs" \
+  -H "Authorization: Basic $INFOBLOX_AUTH" | jq '.[] | {name, ip: .ipv4addrs[0].ipv4addr}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Search by IP
+Reverse lookup for an IP address.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://<infoblox>/wapi/v2.12/ipv4address?ip_address=10.0.1.50&_return_fields=names" \
+  -H "Authorization: Basic $INFOBLOX_AUTH"
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check DNS records
+Review associated DNS records.
 
-### Step 4: Score confidence
+```bash
+curl -sS "https://<infoblox>/wapi/v2.12/record:txt?name=evil.example" \
+  -H "Authorization: Basic $INFOBLOX_AUTH"
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Check DHCP lease
+Find when the IP was last assigned.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+curl -sS "https://<infoblox>/wapi/v2.12/lease?ipv4addr=10.0.1.50" \
+  -H "Authorization: Basic $INFOBLOX_AUTH" | jq '.[] | {mac, hostname, binding_time}'
+```
+Vendor Variants
 
 ### Incident Response - Infoblox Cloud
 
@@ -118,12 +131,9 @@ curl -sS "https://<infoblox>/wapi/v2.12/ipv4address?ip_address=203.0.113.10&_ret
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not checking DHCP history - IP may have changed hands.
+- Ignoring DNS record changes - may indicate compromise.
+- Not recording lookup time.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

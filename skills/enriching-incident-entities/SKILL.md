@@ -39,27 +39,34 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Multi-source enrichment.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Enumerate all entities
+Extract IPs, domains, hashes, emails from the incident.
 
-### Step 2: Query the sources
+```bash
+python3 scripts/agent.py --input incident.json --extract
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Enrich each entity type
+Use type-appropriate sources.
 
-### Step 3: Normalize
+```bash
+python3 scripts/agent.py --type ip --value 203.0.113.10
+python3 scripts/agent.py --type domain --value evil.example
+python3 scripts/agent.py --type hash --value <sha256>
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Normalize and score
+One record per entity with confidence.
 
-### Step 4: Score confidence
+```bash
+jq '.entities[] | {type, value, confidence}' enrichment.json
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+### Step 4: Prioritize by confidence
+Focus on high-confidence entities first.
+Platform Commands
 
 ```bash
 # Enrich all entities in an incident
@@ -79,12 +86,10 @@ done
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Enriching every entity equally - some are more important.
+- Not checking for shared infrastructure before blocking.
+- Ignoring enrichment failures - record them, do not hide them.
+- Not recording lookup time.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,41 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to AWS IAM.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Enumerate policies
+List all attached and inline policies for the user/role.
 
-### Step 2: Query the sources
+```bash
+aws iam list-attached-user-policies --user-name $USERNAME
+aws iam list-user-policies --user-name $USERNAME
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Check for wildcards
+Find overly permissive policies.
 
-### Step 3: Normalize
+```bash
+for p in $(aws iam list-user-policies --user-name $USERNAME --query "PolicyNames[]" --output text); do
+  aws iam get-user-policy --user-name $USERNAME --policy-name "$p" | grep -i '"Action":"*"' && echo "WILDCARD: $p"
+done
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check key age and last used
+Find stale credentials.
 
-### Step 4: Score confidence
+```bash
+aws iam list-access-keys --user-name $USERNAME --query 'AccessKeys[].[AccessKeyId,Status,CreateDate]' --output table
+aws iam get-access-key-last-used --access-key-id $KEY_ID --query 'AccessKeyLastUsed.LastUsedDate'
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Identify privilege escalation paths
+Look for policies that allow iam:CreatePolicy, iam:AttachUserPolicy, etc.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::$AWS_ACCOUNT_ID:user/$USERNAME \
+  --action-names iam:CreatePolicy iam:AttachUserPolicy iam:PutUserPolicy
+```
+Platform Commands
 
 ```bash
 # Enumerate IAM policies for a user
@@ -81,12 +95,10 @@ done
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Only checking current policies - not historical changes.
+- Not checking for unused access keys.
+- Ignoring permission boundary bypass.
+- Not simulating policies to find escalation paths.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

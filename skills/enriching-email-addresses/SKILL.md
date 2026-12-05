@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Breach and reputation services.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Breach check
+Check if email appears in known breaches.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://haveibeenpwned.com/api/v3/breachedaccount/user@example.com" \
+  -H "hibp-api-key: $HIBP_KEY" | jq '.[] | {Name, BreachDate, DataClasses}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Domain age and registration
+Newly registered domains are high risk.
 
-### Step 3: Normalize
+```bash
+whois $(echo user@example.com | cut -d@ -f2) | grep -i creation
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: MX and SPF records
+Check email infrastructure.
 
-### Step 4: Score confidence
+```bash
+dig +short $(echo user@example.com | cut -d@ -f2) MX
+dig +short $(echo user@example.com | cut -d@ -f2) TXT | grep spf
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Normalize
+One record with confidence.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+jq '{email, breaches, domain_age, confidence}' enrichment.json
+```
+Platform Commands
 
 ```bash
 # Enrich an email address: breach check + domain age
@@ -76,12 +87,10 @@ whois $(echo user@example.com | cut -d@ -f2) | grep -i creation
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Trusting HIBP alone - check multiple sources.
+- Not checking domain age - new domains are suspicious.
+- Ignoring breach data age - old breaches may not matter.
+- Not recording lookup time.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

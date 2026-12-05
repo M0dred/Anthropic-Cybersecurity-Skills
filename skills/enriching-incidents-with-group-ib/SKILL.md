@@ -39,27 +39,39 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Group-IB Threat Intelligence.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Search indicators
+Query Group-IB for the incident indicators.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://api.group-ib.com/v1/indicators?query=evil.example" \
+  -H "Authorization: Bearer $GROUPIB_TOKEN" | jq '.indicators[] | {type, value, confidence}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Get threat actor profile
+Pull attribution data if available.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://api.group-ib.com/v1/actors/$ACTOR_ID" \
+  -H "Authorization: Bearer $GROUPIB_TOKEN" | jq '{name, aliases, targets, ttps}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check related campaigns
+Find other incidents linked to the same actor.
 
-### Step 4: Score confidence
+```bash
+curl -sS "https://api.group-ib.com/v1/campaigns?actor=$ACTOR_ID" \
+  -H "Authorization: Bearer $GROUPIB_TOKEN" | jq '.campaigns[] | {name, startDate, endDate}'
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Normalize
+One record with confidence.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+jq '{indicator, confidence, actor, campaign}' enrichment.json
+```
+Vendor Variants
 
 ### Group-IB Digital Risk Protection - Violation Incident Postprocessing
 
@@ -93,12 +105,10 @@ curl -sS "https://api.group-ib.com/v1/actors/<actor_id>" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Trusting a single source.
+- Not checking for related campaigns.
+- Ignoring confidence scores.
+- Not recording lookup time.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

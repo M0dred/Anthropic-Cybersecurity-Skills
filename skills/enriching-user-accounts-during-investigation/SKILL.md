@@ -39,27 +39,43 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Directory and IdP.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Get user details
+Pull account info from directory and IdP.
 
-### Step 2: Query the sources
+```bash
+# Entra ID
+az ad user show --id user@example.com --query '{name:displayName,upn:userPrincipalName,enabled:accountEnabled,last:signInActivity}'
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+# AD
+powershell -Command "Get-ADUser -Identity user -Properties LastLogonDate,MemberOf,Enabled | Select Name,LastLogonDate,MemberOf"
+```
 
-### Step 3: Normalize
+### Step 2: Check recent authentication
+Review recent sign-in events for anomalies.
 
-Map each source's fields into one schema with the source name attached to every value.
+```bash
+# Entra ID
+az monitor log-analytics query -w "$WS" --analytics-query \
+  "SigninLogs | where UserPrincipalName=='user@example.com' | project TimeGenerated,IPAddress,ResultType,AppDisplayName"
+```
 
-### Step 4: Score confidence
+### Step 3: Check group memberships
+Verify user is in expected groups only.
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+```bash
+powershell -Command "Get-ADUser -Identity user -Properties MemberOf | Select -ExpandProperty MemberOf"
+```
 
-### Step 5: Hand off
+### Step 4: Check for suspicious activity
+Look for unusual API calls, mailbox rules, or forwarding.
 
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+# Check mailbox forwarding
+powershell -Command "Get-Mailbox user@example.com | Select ForwardingSmtpAddress,DeliverToMailboxAndForward"
+```
+Platform Commands
 
 ```bash
 # Entra ID: user details
@@ -78,12 +94,10 @@ curl "https://<org>.okta.com/api/v1/users/<id>" -H "Authorization: SSWS $OKTA_TO
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Only checking current state - missing historical compromise.
+- Not checking mailbox forwarding rules.
+- Ignoring group membership drift.
+- Not correlating with endpoint activity.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

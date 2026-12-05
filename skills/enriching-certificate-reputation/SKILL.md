@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Certificate Transparency.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Query crt.sh
+Find certificates issued for the domain.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://crt.sh/?q=evil.example&output=json" | jq '.[].name_value' | sort -u
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Check certificate details
+Review issuer, validity, and SAN.
 
-### Step 3: Normalize
+```bash
+openssl s_client -connect evil.example:443 -servername evil.example </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check for lookalike certificates
+Find certificates for similar domains.
 
-### Step 4: Score confidence
+```bash
+dnstwist --registered evil.example | head -20
+# Then check each for certificates
+curl -sS "https://crt.sh/?q=%25.lookalike.example&output=json" | jq '.[].name_value'
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Normalize and score
+Combine CT data with other sources.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+jq '{domain, certificates: [.[] | {issuer, notBefore, notAfter}]}' cert-data.json
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +87,10 @@ curl -sS "https://crt.sh/?q=evil.example&output=json" | jq '.[].name_value' | so
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Trusting a single CT log - check multiple.
+- Not checking for lookalike domain certificates.
+- Ignoring short-lived certificates - often malicious.
+- Not recording first-seen date.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

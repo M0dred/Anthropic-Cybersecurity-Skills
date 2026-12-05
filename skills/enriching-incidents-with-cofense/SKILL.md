@@ -39,27 +39,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Cofense Triage.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Search reports
+Find reports matching the incident indicators.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://<cofense>/api/v1/reports?query=evil.example" \
+  -H "Authorization: Bearer $COFENSE_TOKEN" | jq '.reports[] | {id, subject, status, receivedAt}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Get report details
+Pull full report with attachments and headers.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://<cofense>/api/v1/reports/<id>" \
+  -H "Authorization: Bearer $COFENSE_TOKEN" | jq '{from, to, subject, attachments, urls}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Extract IOCs
+Pull URLs, domains, and hashes from the report.
 
-### Step 4: Score confidence
+```bash
+curl -sS "https://<cofense>/api/v1/reports/<id>" \
+  -H "Authorization: Bearer $COFENSE_TOKEN" | jq -r '.urls[]'
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Correlate with other reports
+Check if other users received similar emails.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+curl -sS "https://<cofense>/api/v1/reports?query=$SUBJECT" \
+  -H "Authorization: Bearer $COFENSE_TOKEN" | jq '.reports | length'
+```
+Vendor Variants
 
 ### Message Quarantine - Cofense Vision
 
@@ -111,12 +124,10 @@ curl -sS "https://<cofense>/api/v1/reports/<id>" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not checking for campaign scope - only one report.
+- Not extracting IOCs from attachments.
+- Ignoring URL analysis - links may be malicious.
+- Not correlating with other reports.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

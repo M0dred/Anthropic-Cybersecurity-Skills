@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to CMDB and DHCP.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Resolve to asset
+Map IP to hostname and asset owner.
 
-### Step 2: Query the sources
+```bash
+dig +short -x 10.0.1.50
+cat /var/lib/dhcp/dhcpd.leases | grep -A2 '10.0.1.50'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Check CMDB
+Get asset details from inventory.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://cmdb.internal/api/v1/assets?ip=10.0.1.50" \
+  -H "Authorization: Bearer $CMDB_TOKEN" | jq '.assets[] | {name, owner, criticality}'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check recent activity
+Look for recent authentication and network activity.
 
-### Step 4: Score confidence
+```bash
+index=* src_ip="10.0.1.50" OR dest_ip="10.0.1.50" earliest=-7d | stats count by action, user | sort -count
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Enrich with vulnerability data
+Check if the asset has known vulnerabilities.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+curl -sS "https://cloud.tenable.com/assets?ipv4=10.0.1.50" -H "X-ApiKeys: accessKey=$TIO_ACCESS;secretKey=$TIO_SECRET"
+```
+Platform Commands
 
 ```bash
 # Resolve internal IP to asset
@@ -79,12 +90,10 @@ curl -sS "https://cmdb.internal/api/v1/assets?ip=10.0.1.50" \
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not checking CMDB - asset owner unknown.
+- Ignoring DHCP history - IP may have changed hands.
+- Not checking for vulnerabilities on the asset.
+- Assuming internal IPs are trusted.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

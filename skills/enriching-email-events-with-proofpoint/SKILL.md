@@ -39,27 +39,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Proofpoint TAP.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Query message logs
+Pull email events for the time window.
 
-### Step 2: Query the sources
+```bash
+curl -sS "https://tap.proofpoint.com/v2/siem/messages?interval=2026-08-30T00:00:00Z/2026-08-31T00:00:00Z" \
+  -H "Authorization: Basic $PP_AUTH" | jq '.messages[] | {from, to, subject, verdict, score}'
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Filter by verdict
+Focus on malicious or suspicious messages.
 
-### Step 3: Normalize
+```bash
+curl -sS "https://tap.proofpoint.com/v2/siem/messages?interval=now-24h/now" \
+  -H "Authorization: Basic $PP_AUTH" | jq '.messages[] | select(.verdict=="malicious" or .verdict=="suspicious")'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Extract IOCs
+Pull URLs, attachments, and sender info.
 
-### Step 4: Score confidence
+```bash
+curl -sS "https://tap.proofpoint.com/v2/siem/messages?interval=now-24h/now" \
+  -H "Authorization: Basic $PP_AUTH" | jq -r '.messages[].urls[]'
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Correlate with campaign
+Check if other users received similar messages.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Vendor Variants
+```bash
+curl -sS "https://tap.proofpoint.com/v2/siem/messages?query=$SUBJECT" \
+  -H "Authorization: Basic $PP_AUTH" | jq '.messages | length'
+```
+Vendor Variants
 
 ### Proofpoint TAP - Event Enrichment
 
@@ -82,12 +95,10 @@ curl "https://tap.proofpoint.com/v2/siem/messages?interval=2026-08-30T00:00:00Z/
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not checking campaign scope - only one message.
+- Not extracting IOCs from URLs and attachments.
+- Ignoring message headers - spoofing indicators.
+- Not correlating with other messages.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

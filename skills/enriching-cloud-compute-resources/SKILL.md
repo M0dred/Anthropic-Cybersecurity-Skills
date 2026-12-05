@@ -39,27 +39,43 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to AWS / Azure / GCP.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Enumerate compute instances
+List all instances with public IPs and security groups.
 
-### Step 2: Query the sources
+```bash
+# AWS
+aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,PublicIpAddress,InstanceType,State.Name]' --output table
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+# Azure
+az vm list-ip-addresses --output table
 
-### Step 3: Normalize
+# GCP
+gcloud compute instances list --format='table(name,zone,networkInterfaces[0].accessConfigs[0].natIP)'
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 2: Check security groups
+Find overly permissive rules.
 
-### Step 4: Score confidence
+```bash
+aws ec2 describe-security-groups --query 'SecurityGroups[].[GroupId,GroupName,IpPermissions]' --output json | jq '.[] | select(.IpPermissions[].IpRanges[].CidrIp == "0.0.0.0/0")'
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 3: Check encryption
+Verify volumes are encrypted.
 
-### Step 5: Hand off
+```bash
+aws ec2 describe-volumes --query 'Volumes[].[VolumeId,Encrypted,State]' --output table
+```
 
-Attach the record to the incident and pass the decision to the containment or escalation skill.
+### Step 4: Tag and track
+Ensure all resources are tagged for ownership.
 
-## Platform Commands
+```bash
+aws resourcegroupstaggingapi get-resources --tag-filters 'Key=Environment,Values=Production'
+```
+Platform Commands
 
 ```bash
 # Enumerate EC2 instances with public IPs
@@ -78,12 +94,10 @@ aws lambda list-functions --query 'Functions[].[FunctionName,Role]' --output tab
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Only checking current state - missing historical exposure.
+- Not checking for untagged resources.
+- Ignoring cross-account access.
+- Not correlating with vulnerability scan results.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

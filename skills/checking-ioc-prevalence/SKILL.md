@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to SIEM platforms.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Query across all data sources
+Count how many hosts and users are affected.
 
-### Step 2: Query the sources
+```bash
+# Splunk
+index=* ("203.0.113.10" OR "evil.example") earliest=-30d
+| stats dc(host) as distinct_hosts, dc(user) as distinct_users, first(_time) as first_seen, last(_time) as last_seen
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Calculate prevalence
+Compare against total asset count.
 
-### Step 3: Normalize
+```bash
+# Get total assets
+eventtype=asset | stats dc(host) as total_hosts
+# Calculate percentage
+| eval prevalence_pct = round(distinct_hosts / total_hosts * 100, 1)
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Rank by criticality
+Prioritize hosts with critical assets.
 
-### Step 4: Score confidence
+```bash
+| join type=inner host [search eventtype=asset criticality="high"]
+| stats count by host, criticality
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+### Step 4: Document
+Record prevalence, affected assets, and recommended action.
+Platform Commands
 
 ```spl
 index=* ("203.0.113.10" OR "evil.example") earliest=-30d
@@ -75,12 +86,10 @@ index=* ("203.0.113.10" OR "evil.example") earliest=-30d
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Querying only one data source - blind spots.
+- Not comparing against total asset count.
+- Ignoring asset criticality - all hosts are not equal.
+- Not recording the query time window.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

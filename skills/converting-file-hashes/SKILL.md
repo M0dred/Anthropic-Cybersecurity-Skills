@@ -39,27 +39,33 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to Hash algorithms.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Compute all hash types
+Generate MD5, SHA-1, and SHA-256 for the file.
 
-### Step 2: Query the sources
+```bash
+sha256sum sample.bin
+md5sum sample.bin
+sha1sum sample.bin
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Verify against known hash
+Check if the file matches a known indicator.
 
-### Step 3: Normalize
+```bash
+expected="d41d8cd98f00b204e9800998ecf8427e"
+actual=$(md5sum sample.bin | cut -d' ' -f1)
+[ "$expected" = "$actual" ] && echo "MATCH" || echo "NO MATCH"
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Convert between formats
+Some platforms only accept one hash type.
 
-### Step 4: Score confidence
-
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
-
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+python3 -c "import hashlib; d=open('sample.bin','rb').read(); print(hashlib.md5(d).hexdigest()); print(hashlib.sha1(d).hexdigest()); print(hashlib.sha256(d).hexdigest())"
+```
+Platform Commands
 
 ```python
 # Convert between MD5, SHA-1, SHA-256
@@ -81,12 +87,9 @@ print('match' if hashlib.md5(data).hexdigest() == expected else 'mismatch')
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Using only one hash type - some platforms require specific formats.
+- Hashing the wrong file - verify path before hashing.
+- Not recording which file was hashed.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage
