@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Email parsing.
 
-Hash it before analysis and work on a copy.
+### Step 1: Parse the message
+Load headers and body.
 
-### Step 2: Parse
+```bash
+python3 scripts/agent.py parse --file report.eml --out report.json
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract attachments
+Pull and hash attachments.
 
-### Step 3: Extract
+```bash
+python3 scripts/agent.py attachments --file report.eml --out-dir ./att
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract indicators
+Pull URLs, domains, hashes.
 
-### Step 4: Normalize
+```bash
+python3 scripts/agent.py indicators --file report.eml --json
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Check authentication
+Verify SPF/DKIM/DMARC.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+python3 scripts/agent.py headers --file report.eml
+```
+Platform Commands
 
 ```python
 # Extract investigation fields from an email
@@ -82,12 +91,10 @@ print(json.dumps({'from': m.get('From'), 'subject': m.get('Subject'), 'attachmen
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not parsing the full MIME structure.
+- Not extracting nested attachments.
+- Ignoring encoding tricks.
+- Not checking authentication results.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

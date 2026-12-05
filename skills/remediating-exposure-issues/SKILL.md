@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to ASM/CSPM platform.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: List exposure findings
+Get open exposures.
 
-### Step 2: Plan the change
+```bash
+curl -sS "https://api.example-asm.com/v1/findings?status=open" -H "Authorization: Bearer $ASM_TOKEN" | jq '.findings[] | {id, severity, resource}'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Check resource state
+Verify current configuration.
 
-### Step 3: Apply
+```bash
+curl -sS "https://api.example-asm.com/v1/resources/$RESOURCE_ID" -H "Authorization: Bearer $ASM_TOKEN" | jq '.{name, type, configuration}'
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Apply fix
+Remediate per recommendation.
+
+```bash
+curl -sS "https://api.example-asm.com/v1/findings/$FINDING_ID/remediation" -H "Authorization: Bearer $ASM_TOKEN" | jq '.recommendations[]'
+```
 
 ### Step 4: Verify
+Confirm finding is resolved.
 
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+curl -sS "https://api.example-asm.com/v1/findings/$FINDING_ID" -H "Authorization: Bearer $ASM_TOKEN" | jq '.status'
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +85,9 @@ aws securityhub get-findings --filters '{"ProductFields":[{"Key":"aws/securityhu
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Fixing one finding while others remain.
+- Not checking for auto-remediation.
+- Ignoring drift detection.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

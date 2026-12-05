@@ -39,27 +39,33 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Vectra AI.
 
-Verify the facts that justify this phase.
+### Step 1: Get detection details
+Pull detection info.
 
-### Step 2: Plan
+```bash
+curl -sS "https://<vectra>/api/v2/detections/$DETECTION_ID" -H "Authorization: Token $VECTRA_TOKEN" | jq '{title, severity, src_ip, dst_ip, model}'
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Enrich entities
+Check source and destination.
 
-### Step 3: Execute
+```bash
+python3 scripts/agent.py --type ip --value $SRC_IP
+python3 scripts/agent.py --type ip --value $DST_IP
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Add notes
+Document investigation.
 
-### Step 4: Verify
+```bash
+curl -X PATCH "https://<vectra>/api/v2/detections/$DETECTION_ID/notes" -H "Authorization: Token $VECTRA_TOKEN" -H "Content-Type: application/json" -d '{"note":"INC-1234: confirmed"}'
+```
 
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Vendor Variants
+### Step 4: Resolve or escalate
+Mark resolved or escalate to IR.
+Vendor Variants
 
 ### Dispatch Incident - Vectra Detect
 
@@ -121,12 +127,10 @@ curl -sS -X PATCH "https://<vectra>/api/v2/detections/<id>/notes" \
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not enriching entities before deciding.
+- Not documenting the investigation.
+- Ignoring detection context - model name matters.
+- Not checking for related detections.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

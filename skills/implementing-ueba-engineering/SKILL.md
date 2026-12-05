@@ -40,38 +40,48 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to UEBA platform.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Define baseline features
+Select behavioral features.
 
-### Step 2: Execute the procedure
+```python
+features = ["login_hour", "source_asn", "device", "resource_access", "peer_group"]
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Build baseline
+Establish normal behavior.
 
-### Step 3: Verify
+```python
+from sklearn.ensemble import IsolationForest
+import numpy as np
+X = np.load("features.npy")
+model = IsolationForest(contamination=0.01, random_state=42).fit(X)
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Tune sensitivity
+Adjust contamination parameter.
 
-### Step 4: Record
+```python
+for c in [0.005, 0.01, 0.02, 0.05]:
+    m = IsolationForest(contamination=c, random_state=42).fit(X)
+    alerts = (m.predict(X) == -1).sum()
+    print(f"contamination={c} alerts={alerts}")
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
+### Step 4: Integrate with SIEM
+Feed alerts to SOC workflow.
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not defining the right features.
+- Too few or too many baselines.
+- Not tuning contamination.
+- Not feeding alerts to SOC workflow.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

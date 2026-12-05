@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to OSXCollector.
 
-Hash it before analysis and work on a copy.
+### Step 1: Run collection
+Execute OSXCollector on target.
 
-### Step 2: Parse
+```bash
+python osxcollector.py -output_dir ./osx_output
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Parse output
+Extract findings from JSON.
 
-### Step 3: Extract
+```bash
+python3 -c "import json; d=json.load(open('osx_output/osxcollector.json')); [print(s,i) for s in ['Keychain','Browser','LaunchItems'] for i in d.get(s,[])[:5]]"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Check for persistence
+Review launch agents and daemons.
 
-### Step 4: Normalize
+```bash
+python3 -c "import json; d=json.load(open('osx_output/osxcollector.json')); [print(i) for i in d.get('LaunchItems',[]) if 'agent' in str(i).lower()]" 
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Check for credentials
+Review keychain items.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+python3 -c "import json; d=json.load(open('osx_output/osxcollector.json')); [print(i) for i in d.get('Keychain',[])]"
+```
+Platform Commands
 
 ```bash
 # Run OSXCollector
@@ -83,12 +92,10 @@ for section in ['Keychain','Browser','LaunchItems']:
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not running as root - missing system artifacts.
+- Not checking launch items - persistence lives there.
+- Ignoring keychain - credentials are there.
+- Not correlating with network activity.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

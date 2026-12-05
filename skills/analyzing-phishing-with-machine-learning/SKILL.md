@@ -39,27 +39,37 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to ML classifiers.
 
-Hash it before analysis and work on a copy.
+### Step 1: Extract features
+Build feature vector from email.
 
-### Step 2: Parse
+```python
+features = {
+  "reply_to_mismatch": 1 if msg.get("Reply-To") != msg.get("From") else 0,
+  "urgency_words": sum(1 for w in ["urgent","immediate","act now"] if w in body.lower()),
+  "has_attachment": 1 if any(p.get_filename() for p in msg.walk()) else 0,
+  "external_sender": 1 if "example.com" not in msg.get("From","") else 0,
+}
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Score with model
+Apply classifier.
 
-### Step 3: Extract
+```python
+score = sum(features.values()) / len(features)
+print(f"phishing_score: {score:.2f}")
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Compare with known samples
+Benchmark against known phishing/benign.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```python
+# Load labeled dataset, compute precision/recall
+from sklearn.metrics import precision_recall_fscore_support
+```
+```
+Platform Commands
 
 ```python
 # Score phishing likelihood using header features
@@ -81,12 +91,10 @@ print(f'phishing_score: {score:.2f} features={features}')
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not extracting the right features.
+- Over-relying on single feature.
+- Not benchmarking against labeled data.
+- Ignoring adversarial inputs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

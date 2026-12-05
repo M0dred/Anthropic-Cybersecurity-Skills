@@ -35,27 +35,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Intezer.
 
-Hash it before analysis and work on a copy.
+### Step 1: Submit file
+Upload for analysis.
 
-### Step 2: Parse
+```bash
+curl -X POST "https://api.intezer.com/v2/files/analysis" -H "Authorization: Api-Key $INTEZER_KEY" -H "Content-Type: application/json" -d '{"sha256":"<hash>"}'
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Poll for results
+Wait for analysis.
 
-### Step 3: Extract
+```bash
+curl "https://api.intezer.com/v2/files/analysis/results/<token>" -H "Authorization: Api-Key $INTEZER_KEY" | jq '.verdict'
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract IOCs
+Pull families and indicators.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
+```bash
+curl "https://api.intezer.com/v2/files/analysis/results/<token>" -H "Authorization: Api-Key $INTEZER_KEY" | jq '.families'
+```
+Vendor Variants
 
 ### Intezer - Analyze by hash
 
@@ -102,12 +104,9 @@ curl "https://api.intezer.com/v2/files/analysis/results/<token>" \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not waiting for full analysis.
+- Not extracting IOCs.
+- Ignoring verdict confidence.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

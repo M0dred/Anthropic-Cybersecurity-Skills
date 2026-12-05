@@ -39,27 +39,49 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to SANS framework.
 
-Verify the facts that justify this phase.
+### Step 1: Preparation
+Confirm tools, access, escalation contacts.
 
-### Step 2: Plan
+```text
+[ ] IR plan current
+[ ] Contact list verified
+[ ] Tools available
+[ ] Evidence storage ready
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Identification
+Classify the alert, determine scope.
 
-### Step 3: Execute
+```text
+[ ] Alert received and acknowledged
+[ ] Scope determined (hosts, users, data)
+[ ] Severity assigned
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Containment, Eradication, Recovery
+Contain, remove, restore.
 
-### Step 4: Verify
+```text
+[ ] Affected hosts isolated
+[ ] Indicators blocked
+[ ] Persistence removed
+[ ] Credentials reset
+[ ] Clean backup restored
+[ ] Monitoring in place
+```
 
-Confirm the phase objective is met.
+### Step 4: Lessons learned
+Document timeline, root cause, fixes.
 
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Platform Commands
+```text
+[ ] Timeline documented
+[ ] Root cause identified
+[ ] Fixes implemented
+[ ] Report published
+```
+Platform Commands
 
 ```text
 1. Preparation: confirm tools, access, and escalation contacts
@@ -78,12 +100,10 @@ Write the decision log and the exit criteria.
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Skipping lessons learned.
+- Not documenting the timeline.
+- Forgetting to update the IR plan.
+- Not testing the plan after changes.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

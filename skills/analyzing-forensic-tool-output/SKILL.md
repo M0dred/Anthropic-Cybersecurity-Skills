@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to KAPE/Hayabusa/Plaso.
 
-Hash it before analysis and work on a copy.
+### Step 1: Parse KAPE
+Extract findings from CSV.
 
-### Step 2: Parse
+```bash
+python3 -c "import csv; [print(r['TargetFilename']) for r in csv.DictReader(open('kape.csv')) if 'evil' in r.get('TargetFilename','').lower() ]"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Parse Hayabusa
+Extract from JSON.
 
-### Step 3: Extract
+```bash
+python3 -c "import json; [print(e['timestamp'],e['title']) for e in json.load(open('hayabusa.json')) if e.get('level') in ('high','critical')] "
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Parse Plaso
+Extract timeline.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+psort.py -o json -w timeline.json super_timeline.plaso
+```
+Platform Commands
 
 ```bash
 # Parse KAPE output
@@ -81,12 +83,10 @@ with open('kape_output.csv') as f:
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not using right parser.
+- Not filtering by severity.
+- Ignoring timestamps.
+- Not correlating evidence.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

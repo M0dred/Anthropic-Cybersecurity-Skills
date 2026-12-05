@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Azure.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Find exposed resources
+Public IPs, open NSGs, unencrypted disks.
 
-### Step 2: Plan the change
+```bash
+az vm list-ip-addresses --output table
+az network nsg list --query '[].{name:name, rules:securityRules}' --output table
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Remove public access
+Delete public IPs, tighten NSGs.
 
-### Step 3: Apply
+```bash
+az network public-ip delete -g rg -n public-ip-1
+az network nsg rule update -g rg --nsg-name nsg-web -n allow-ssh --source-address-prefixes 10.0.0.0/8
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Enable encryption
+Encrypt disks.
+
+```bash
+az disk update -g rg -n disk-1 --encryption-type EncryptionAtRestWithPlatformKey
+```
 
 ### Step 4: Verify
+No public IPs, encrypted.
 
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+az vm list-ip-addresses --output table | grep -v None || echo "clean"
+```
+Platform Commands
 
 ```bash
 # Remove public IP, restrict NSG
@@ -78,12 +89,9 @@ az vm list-ip-addresses -g rg-prod --output table
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Fixing one resource while others exposed.
+- Not checking Storage accounts.
+- Ignoring disk encryption.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

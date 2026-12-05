@@ -39,27 +39,37 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Prisma Cloud.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: List compliance alerts
+Get open alerts.
 
-### Step 2: Plan the change
+```bash
+curl -sS "https://api.prismacloud.io/v2/alert?policy.type=compliance" -H "x-redlock-auth: $PC_TOKEN" | jq '.[].{id, policy, status}'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Check resource state
+Verify what is non-compliant.
 
-### Step 3: Apply
+```bash
+curl -sS "https://api.prismacloud.io/v2/inventory?resourceType=aws_s3" -H "x-redlock-auth: $PC_TOKEN" | jq '.[].{name, complianceStatus}'
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Apply remediation
+Fix the configuration.
 
-### Step 4: Verify
+```bash
+# AWS example
+aws s3api put-public-access-block --bucket $BUCKET --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+```
 
-Re-read the resource state and confirm it matches the expected secure state.
+### Step 4: Verify compliance
+Confirm alert is resolved.
 
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+curl -sS "https://api.prismacloud.io/v2/alert?id=$ALERT_ID" -H "x-redlock-auth: $PC_TOKEN" | jq '.status'
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -80,12 +90,9 @@ curl "https://api.prismacloud.io/v2/inventory?resourceType=aws_cloudtrail" \
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Fixing one resource while others remain non-compliant.
+- Not checking for auto-remediation options.
+- Ignoring drift detection - config may revert.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

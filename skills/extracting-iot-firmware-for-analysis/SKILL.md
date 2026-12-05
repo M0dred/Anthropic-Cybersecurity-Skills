@@ -40,38 +40,50 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to UART/JTAG/SPI.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Identify debug ports
+Find UART/JTAG headers on PCB.
 
-### Step 2: Execute the procedure
+```bash
+# Visual inspection, continuity test
+# UART: TX/RX/GND/VCC pads
+# JTAG: TCK/TMS/TDI/TDO/TRST
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Connect and read flash
+Read SPI flash.
 
-### Step 3: Verify
+```bash
+flashrom -p ch341a_spi -r firmware.bin
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Unpack firmware
+Extract filesystem and binaries.
 
-### Step 4: Record
+```bash
+binwalk -e firmware.bin
+unsquashfs squashfs-root.sqfs
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Analyze for backdoors
+Check for suspicious binaries.
 
-## Verification
+```bash
+yara rules.yar firmware_root/
+strings -n 8 suspicious_binary | grep -iE "telnet|backdoor|root|admin"
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not identifying debug ports first.
+- Using wrong voltage level - 5V can damage 3.3V boards.
+- Not checking for anti-debugging in firmware.
+- Ignoring compressed or encrypted partitions.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

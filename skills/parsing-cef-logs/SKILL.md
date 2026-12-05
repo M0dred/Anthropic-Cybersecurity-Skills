@@ -39,27 +39,31 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to CEF format.
 
-Hash it before analysis and work on a copy.
+### Step 1: Parse CEF fields
+Extract key-value pairs.
 
-### Step 2: Parse
+```bash
+python3 -c "line='CEF:0|Vendor|Product|1.0|100|Test|5|src=203.0.113.10 dst=198.51.100.7'; head,*kv=line.split('|')[-1].split(' '); print(dict(p.split('=',1) for p in kv if '=' in p))"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract indicators
+Pull IPs, domains, hashes.
 
-### Step 3: Extract
+```bash
+grep -oE "src=[0-9.]+" cef.log | sort -u
+grep -oE "dst=[0-9.]+" cef.log | sort -u
+grep -oE "[a-f0-9]{32,64}" cef.log | sort -u
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Correlate with other logs
+Cross-reference with SIEM.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+index=* src_ip="203.0.113.10" | stats count by host, action | sort -count
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -80,12 +84,10 @@ EOF
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not parsing CEF header - extension fields are lost.
+- Not extracting indicators for blocking.
+- Ignoring severity field - prioritize by it.
+- Not correlating with network logs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

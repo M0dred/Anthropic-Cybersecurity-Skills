@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to tshark.
 
-Hash it before analysis and work on a copy.
+### Step 1: List streams
+Identify streams.
 
-### Step 2: Parse
+```bash
+tshark -r capture.pcapng -q -z conv,tcp
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Follow stream
+Extract conversation.
 
-### Step 3: Extract
+```bash
+tshark -r capture.pcapng -z "follow,tcp,ascii,0" > stream_0.txt
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract multiple
+Pull all streams.
 
-### Step 4: Normalize
+```bash
+for i in $(seq 0 20); do tshark -r capture.pcapng -z "follow,tcp,ascii,$i" > stream_$i.txt; done
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Search for IOCs
+Look for malicious content.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+grep -iE "evil|admin|password" stream_*.txt
+```
+Platform Commands
 
 ```bash
 # Reassemble TCP streams
@@ -77,12 +86,10 @@ tshark -r capture.pcapng -q -z conv,tcp
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not identifying relevant streams first.
+- Not checking retransmissions.
+- Ignoring encrypted streams.
+- Not extracting all relevant streams.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

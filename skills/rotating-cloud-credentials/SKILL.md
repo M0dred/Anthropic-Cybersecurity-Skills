@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to AWS/Azure/GCP IAM.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Find old credentials
+Identify stale access keys.
 
-### Step 2: Plan the change
+```bash
+aws iam list-access-keys --user-name $USERNAME --query 'AccessKeys[].[AccessKeyId,Status,CreateDate]' --output table
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Create new key
+Generate replacement.
 
-### Step 3: Apply
+```bash
+aws iam create-access-key --user-name $USERNAME
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Deactivate old key
+Disable the old key.
 
-### Step 4: Verify
+```bash
+aws iam update-access-key --access-key-id $OLD_KEY --user-name $USERNAME --status Inactive
+```
 
-Re-read the resource state and confirm it matches the expected secure state.
+### Step 4: Rotate secrets
+Update in Secrets Manager.
 
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+aws secretsmanager rotate-secret --secret-id $SECRET_ARN
+```
+Platform Commands
 
 ```bash
 # List all access keys
@@ -80,12 +89,10 @@ aws secretsmanager rotate-secret --secret-id $SECRET_ARN
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Not deactivating old key - both work simultaneously.
+- Not updating dependent services.
+- Forgetting to notify service owners.
+- Not verifying new credentials work.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

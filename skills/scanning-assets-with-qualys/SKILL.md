@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Qualys.
 
-Hash it before analysis and work on a copy.
+### Step 1: Launch scan
+Start vulnerability scan.
 
-### Step 2: Parse
+```bash
+curl -sS -X POST "https://qualysapi.qualys.com/api/2.0/fo/scan/" -H "X-Requested-With: curl" -u "$QUALYS_USER:$QUALYS_PASS" -d "action=launch&scan_title=INC-1234&ip=203.0.113.10&option_title=Initial+Options"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Poll for completion
+Wait for scan to finish.
 
-### Step 3: Extract
+```bash
+curl -sS "https://qualysapi.qualys.com/api/2.0/fo/scan/?action=status&scan_ref=scan/12345678.12345" -H "X-Requested-With: curl" -u "$QUALYS_USER:$QUALYS_PASS"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Fetch results
+Download scan report.
 
-### Step 4: Normalize
+```bash
+curl -sS "https://qualysapi.qualys.com/api/2.0/fo/scan/?action=fetch&scan_ref=scan/12345678.12345" -H "X-Requested-With: curl" -u "$QUALYS_USER:$QUALYS_PASS" -o scan_result.xml
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Parse and prioritize
+Extract critical findings.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
+```bash
+python3 -c "import xml.etree.ElementTree as ET; tree=ET.parse('scan_result.xml'); [print(i.get('pluginName')) for i in tree.findall('.//ReportItem') if int(i.get('severity',0))>=4]"
+```
+Vendor Variants
 
 ### Cortex ASM - Qualys Enrichment
 
@@ -126,12 +135,10 @@ curl -sS "https://qualysapi.qualys.com/api/2.0/fo/scan/?action=fetch&scan_ref=sc
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not polling for completion - results take time.
+- Not checking scan coverage.
+- Ignoring scan credentials security.
+- Not correlating with asset inventory.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

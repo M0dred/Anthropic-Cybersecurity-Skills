@@ -39,27 +39,31 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Collect inputs
+The steps below are specific to Indicator scoring.
 
-Gather each factor from its authoritative source.
+### Step 1: Score each indicator
+Map reputation to numeric score.
 
-### Step 2: Normalize
+```python
+scores = {"malicious": 30, "suspicious": 15, "unknown": 5, "benign": 0}
+total = sum(scores.get(i["reputation"], 0) for i in indicators)
+```
 
-Map raw values to the model's scale.
+### Step 2: Normalize by count
+Scale by number of indicators.
 
-### Step 3: Weight and sum
+```python
+normalized = min(total / (len(indicators) * 30), 1.0)
+```
 
-Apply the weights and compute the total.
+### Step 3: Map to severity band
+Determine final severity.
 
-### Step 4: Apply modifiers
-
-Adjust for active status, data class, repeat, and confidence.
-
-### Step 5: Explain
-
-Write the per-factor breakdown and the final band.
-
-## Platform Commands
+```python
+rating = "Critical" if normalized >= 0.8 else "High" if normalized >= 0.6 else "Medium" if normalized >= 0.4 else "Low"
+print(f"score={total} normalized={normalized:.2f} rating={rating}")
+```
+Platform Commands
 
 ```python
 # Score severity from indicator reputation
@@ -80,12 +84,9 @@ print(f'indicator_score={score} rating={rating}')
 - The rationale is attached to the record.
 
 ## Common Pitfalls
-
-- Scoring without a model.
-- Letting confidence inflate the score.
-- Never recalculating after facts change.
-- Hiding the rationale behind a single number.
-
+- Not normalizing by count.
+- Ignoring indicator types - some matter more.
+- Not recording the scoring model.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

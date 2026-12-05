@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to tshark.
 
-Hash it before analysis and work on a copy.
+### Step 1: Extract HTTP requests
+Pull method, host, URI.
 
-### Step 2: Parse
+```bash
+tshark -r capture.pcapng -Y "http.request" -T fields -e frame.time -e ip.src -e http.host -e http.request.method -e http.request.uri
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract HTTP bodies
+Pull content.
 
-### Step 3: Extract
+```bash
+tshark -r capture.pcapng -Y "http.response" -T fields -e http.file_data | head -50
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract headers
+Pull User-Agent, Referer.
 
-### Step 4: Normalize
+```bash
+tshark -r capture.pcapng -Y "http.request" -T fields -e http.user_agent -e http.referer
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Search for IOCs
+Look for malicious content.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+tshark -r capture.pcapng -Y "http.request" -T fields -e http.uri | grep -iE "admin|login|password|cmd"
+```
+Platform Commands
 
 ```bash
 # Extract HTTP requests and responses
@@ -77,12 +86,10 @@ tshark -r capture.pcapng -Y "http.response" -T fields -e http.file_data | head -
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking HTTP bodies - payloads are there.
+- Not extracting User-Agent for fingerprinting.
+- Ignoring POST bodies - exfiltration data.
+- Not searching for IOCs in URIs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

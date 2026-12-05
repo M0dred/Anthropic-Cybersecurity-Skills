@@ -39,27 +39,31 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to GCP.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Find exposed resources
+External IPs, open firewall rules.
 
-### Step 2: Plan the change
+```bash
+gcloud compute instances list --format='table(name,zone,networkInterfaces[0].accessConfigs[0].natIP)'
+gcloud compute firewall-rules list --format='table(name,sourceRanges,allowed)' | grep '0.0.0.0/0'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Remove public access
+Delete external IPs, tighten rules.
 
-### Step 3: Apply
+```bash
+gcloud compute instances delete-access-config INSTANCE_NAME --zone us-central1-a
+gcloud compute firewall-rules update allow-ssh --source-ranges 10.0.0.0/8
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Verify
+No public IPs, no open rules.
 
-### Step 4: Verify
-
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+gcloud compute instances list --format='table(name,networkInterfaces[0].accessConfigs[0].natIP)' | grep -v None || echo "clean"
+```
+Platform Commands
 
 ```bash
 # Remove external IPs
@@ -78,12 +82,9 @@ gcloud compute instances list --format='table(name,zone,networkInterfaces[0].acc
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Fixing one resource while others exposed.
+- Not checking Storage buckets.
+- Ignoring firewall rule order.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

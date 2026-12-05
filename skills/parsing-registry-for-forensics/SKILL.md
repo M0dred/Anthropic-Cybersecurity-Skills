@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to regipy.
 
-Hash it before analysis and work on a copy.
+### Step 1: Export hives
+Export SYSTEM, SOFTWARE, SAM.
 
-### Step 2: Parse
+```powershell
+reg export HKLM\SYSTEM C:\evidence\SYSTEM.reg /y
+reg export HKLM\SOFTWARE C:\evidence\SOFTWARE.reg /y
+reg export HKLM\SAM C:\evidence\SAM.reg /y
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Parse and extract
+Extract Run keys, services, installed programs.
 
-### Step 3: Extract
+```bash
+regipy-dump -f SYSTEM --json > system.json
+python3 -c "import json; [print(k['path']) for k in json.load(open('system.json')) if 'Run' in k.get('path','')]"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Build timeline
+Order artifacts by last write time.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+python3 -c "import json; [print(k['last_written'], k['path']) for k in json.load(open('system.json')) if k.get('last_written')]" | sort
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -92,12 +97,10 @@ sudo tar czf /evidence/etc.tar.gz /etc
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all hives.
+- Not parsing with the right tool.
+- Ignoring last-write timestamps.
+- Not correlating with event logs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

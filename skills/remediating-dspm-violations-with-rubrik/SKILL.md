@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Rubrik DSPM.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: List violations
+Get open DSPM violations.
 
-### Step 2: Plan the change
+```bash
+curl -sS "https://<rubrik>/api/v1/dspm/violations?status=OPEN" -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.violations[] | {id, policyName, resourceType}'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Check resource state
+Verify what is non-compliant.
 
-### Step 3: Apply
+```bash
+curl -sS "https://<rubrik>/api/v1/dspm/resources/$RESOURCE_ID" -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.{name, classification, exposure}'
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Apply remediation
+Fix per recommendation.
 
-### Step 4: Verify
-
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+curl -X PATCH "https://<rubrik>/api/v1/dspm/violations/$VIOLATION_ID" -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" -d '{"status":"REMEDIATED"}'
+```
+Platform Commands
 
 ```bash
 # Rubrik: list DSPM violations
@@ -79,12 +81,9 @@ curl -X PATCH "https://<rubrik>/api/v1/dspm/violations/<id>" \
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Fixing one violation while others remain.
+- Not checking for data exposure impact.
+- Ignoring classification accuracy.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Windows events.
 
-Hash it before analysis and work on a copy.
+### Step 1: Extract commands
+Pull from Sysmon.
 
-### Step 2: Parse
+```powershell
+Get-WinEvent -FilterHashtable @{LogName="Microsoft-Windows-Sysmon/Operational"; Id=4104} -MaxEvents 200 | ForEach-Object { $_.Properties[2].Value }
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Check encoded
+Look for Base64.
 
-### Step 3: Extract
+```powershell
+Get-WinEvent -FilterHashtable @{LogName="Microsoft-Windows-Sysmon/Operational"; Id=4104} -MaxEvents 200 | ForEach-Object { $_.Properties[2].Value } | Where-Object { $_ -match "Invoke-|IEX|FromBase64" }
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Decode Base64
+Decode obfuscated.
 
-### Step 4: Normalize
+```powershell
+[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encoded))
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Correlate parent
+Check parent.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```powershell
+Get-WinEvent -FilterHashtable @{LogName="Security"; Id=4688} -MaxEvents 100 | Select-Object @{n="Parent";e={$_.Properties[13].Value}}, @{n="Child";e={$_.Properties[5].Value}}
+```
+Platform Commands
 
 ```powershell
 # Extract PowerShell command lines from Sysmon Event ID 4104
@@ -77,12 +86,10 @@ Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; 
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not decoding Base64.
+- Not checking parent.
+- Ignoring LOLBINS.
+- Not correlating network.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

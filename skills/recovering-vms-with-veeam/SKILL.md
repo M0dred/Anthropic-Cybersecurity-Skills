@@ -39,27 +39,37 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Veeam.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Select restore point
+Choose the latest clean point.
 
-### Step 2: Plan the change
+```powershell
+Connect-VBRServer -Server vbr.example.com
+$rp = Get-VBRRestorePoint -Name "VM-01" | Sort-Object CreationTime -Descending | Select-Object -First 1
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Start instant recovery
+Launch the restore.
 
-### Step 3: Apply
+```powershell
+Start-VBRInstantRecovery -RestorePoint $rp -VMName "VM-01-restored"
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Verify restore
+Confirm VM is running.
 
-### Step 4: Verify
+```powershell
+Get-VM -Name "VM-01-restored" | Select Name, State, CPUUsage
+```
 
-Re-read the resource state and confirm it matches the expected secure state.
+### Step 4: Migrate to production
+Move from instant recovery to permanent storage.
 
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```powershell
+Start-VBRMigrateInstantRecovery -InstantRecoveryTask $task
+```
+Platform Commands
 
 ```powershell
 Connect-VBRServer -Server vbr.example.com
@@ -75,12 +85,10 @@ Start-VBRInstantRecovery -RestorePoint $rp -VMName "VM-01-restored"
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Not checking restore point integrity.
+- Not verifying after restore.
+- Migrating before validation.
+- Forgetting to re-enable backup jobs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

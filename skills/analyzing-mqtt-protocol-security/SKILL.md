@@ -40,38 +40,46 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to MQTT protocol.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Discover brokers
+Find MQTT brokers on the network.
 
-### Step 2: Execute the procedure
+```bash
+nmap -p 1883,8883 --open 10.0.0.0/24
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Test authentication
+Check if anonymous connections are allowed.
 
-### Step 3: Verify
+```bash
+mosquitto_sub -h broker.example.com -t "#" -v -C 5
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Capture and inspect
+Monitor topic subscriptions.
 
-### Step 4: Record
+```bash
+tshark -i eth0 -f "tcp port 1883" -Y mqtt -T fields -e mqtt.topic -e mqtt.msg
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Check TLS
+Verify encrypted transport.
 
-## Verification
+```bash
+openssl s_client -connect broker.example.com:8883 -showcerts </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Not testing for anonymous access.
+- Ignoring unencrypted topics.
+- Not checking for command injection in payloads.
+- Not verifying TLS is required.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

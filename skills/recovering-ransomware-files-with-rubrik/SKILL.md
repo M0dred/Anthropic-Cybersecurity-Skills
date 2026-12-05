@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Rubrik Polaris.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Identify affected filesets
+Find filesets with ransomware indicators.
 
-### Step 2: Plan the change
+```bash
+curl -sS "https://<rubrik>/api/v1/fileset?anomaly=RANSOMWARE" -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.data[] | {name, snapshotTime}'
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Scan for IOC
+Verify clean state.
 
-### Step 3: Apply
+```bash
+curl -X POST "https://<rubrik>/api/v1/fileset/request" -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" -d '{"filesetId":"<id>","iocs":["<sha256>"]}'
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Restore from clean point
+Recover data.
 
-### Step 4: Verify
+```bash
+curl -X POST "https://<rubrik>/api/v1/fileset/restore" -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" -d '{"filesetId":"<id>","snapshotTime":"<ts>","path":"/data"}'
+```
 
-Re-read the resource state and confirm it matches the expected secure state.
+### Step 4: Verify restore
+Confirm data integrity.
 
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+curl -sS "https://<rubrik>/api/v1/fileset/request/<id>" -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.result.status'
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -96,12 +105,10 @@ curl "https://api.securitycenter.microsoft.com/api/machines?\$filter=computerDns
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Restoring without scanning - may restore ransomware.
+- Not verifying restore integrity.
+- Ignoring root cause - ransomware still active.
+- Not rotating credentials after restore.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

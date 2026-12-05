@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Authorize and scope
+The steps below are specific to Windows WinRM.
 
-Record who approved the acquisition and what is in scope.
+### Step 1: Connect and start capture
+Start netsh trace.
 
-### Step 2: Capture volatile data first
+```powershell
+$s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
+Invoke-Command -Session $s -ScriptBlock { netsh trace start capture=yes file=C:\evidence\network.etl }
+```
 
-Memory, processes, sockets, and logged-on users before anything changes.
+### Step 2: Wait and stop
+Capture for defined period.
 
-### Step 3: Capture persistent data
+```powershell
+Invoke-Command -Session $s -ScriptBlock { Start-Sleep -Seconds 300; netsh trace stop }
+```
 
-Registry, MFT, event logs, and file system metadata.
+### Step 3: Copy and hash
+Transfer evidence.
 
-### Step 4: Hash and record
-
-SHA-256 every artifact and record the tool, version, and time.
-
-### Step 5: Transfer and store
-
-Move to evidence storage, verify the hash after transfer, and restrict access.
-
-## Platform Commands
+```powershell
+Copy-Item -FromSession $s -Path C:\evidence\network.etl -Destination .\evidence\
+Get-FileHash .\evidence\network.etl -Algorithm SHA256
+Remove-PSSession $s
+```
+Platform Commands
 
 ```powershell
 $s = New-PSSession -ComputerName WEB-01 -Credential (Get-Credential)
@@ -80,12 +85,9 @@ Remove-PSSession $s
 - The evidence is stored with access controls.
 
 ## Common Pitfalls
-
-- Rebooting before memory capture.
-- Writing to the evidence disk.
-- Missing the hash after transfer.
-- Acquiring beyond the authorized scope.
-
+- Not waiting long enough for capture.
+- Not hashing after transfer.
+- Using default buffer size - may miss packets.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

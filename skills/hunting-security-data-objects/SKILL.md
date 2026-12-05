@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to ASM platform.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Query assets by risk
+Find high-risk.
 
-### Step 2: Translate to queries
+```bash
+curl -sS "https://api.example-asm.com/v1/assets?risk_score:>70" -H "Authorization: Bearer $ASM_TOKEN"
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Get asset details
+Pull exposure data.
 
-### Step 3: Run and triage
+```bash
+curl -sS "https://api.example-asm.com/v1/assets/$ASSET_ID" -H "Authorization: Bearer $ASM_TOKEN"
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Check remediation path
+Find fix.
 
-### Step 4: Pivot
-
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+```bash
+curl -sS "https://api.example-asm.com/v1/assets/$ASSET_ID/remediation" -H "Authorization: Bearer $ASM_TOKEN"
+```
+Platform Commands
 
 ```bash
 # Query entity relationships
@@ -76,12 +78,9 @@ curl -X POST "https://api.example-asm.com/v1/assets/search" \
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Only checking current exposure.
+- Not checking shadow IT.
+- Ignoring owner attribution.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

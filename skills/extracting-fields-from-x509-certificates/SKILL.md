@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to OpenSSL.
 
-Hash it before analysis and work on a copy.
+### Step 1: Extract basic fields
+Get subject, issuer, dates, SAN.
 
-### Step 2: Parse
+```bash
+openssl x509 -in cert.pem -noout -subject -issuer -dates -ext subjectAltName
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract fingerprint
+Get hash.
 
-### Step 3: Extract
+```bash
+openssl x509 -in cert.pem -noout -fingerprint -sha256
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Check validity
+Verify not expired.
 
-### Step 4: Normalize
+```bash
+openssl x509 -in cert.pem -noout -checkend 0 || echo "EXPIRED"
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Parse SAN
+Extract SAN entries.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+openssl x509 -in cert.pem -noout -ext subjectAltName | grep -oE "[a-z0-9.-]+\.[a-z]{2,}"
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +85,10 @@ openssl x509 -in cert.pem -noout -fingerprint -sha256
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking expiration.
+- Not checking revocation.
+- Ignoring SAN entries.
+- Not recording hash.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Email headers.
 
-Hash it before analysis and work on a copy.
+### Step 1: Extract SCL/BCL/PCL
+Read anti-spam scores.
 
-### Step 2: Parse
+```bash
+grep -iE "X-MS-Exchange-Organization-SCL|X-MS-Exchange-Organization-BCL|X-MS-Exchange-Organization-PCL" message.eml
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract Authentication-Results
+Read SPF/DKIM/DMARC.
 
-### Step 3: Extract
+```bash
+grep -i "Authentication-Results" message.eml
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract Received chain
+Trace the delivery path.
 
-### Step 4: Normalize
+```bash
+grep -i "^Received:" message.eml
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Analyze scores
+Interpret the combined scores.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+python3 -c "import re; t=open('message.eml').read(); [print(m) for m in re.findall(r'X-MS-Exchange-Organization-([A-Z]+):\s*(\d+)', t)]"
+```
+Platform Commands
 
 ```powershell
 # Extract anti-spam headers from Exchange
@@ -79,12 +88,9 @@ Get-MessageTrace -RecipientAddress user@example.com -StartDate (Get-Date).AddDay
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all headers - some are critical.
+- Ignoring the Received chain - it reveals the true source.
+- Not correlating with gateway logs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

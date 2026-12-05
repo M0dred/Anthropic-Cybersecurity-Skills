@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to xMatters.
 
-Verify the facts that justify this phase.
+### Step 1: Create incident event
+Notify the team.
 
-### Step 2: Plan
+```bash
+curl -X POST "https://<org>.xmatters.com/api/xm/1/events" -H "Authorization: Bearer $XMATTERS_TOKEN" -H "Content-Type: application/json" -d '{"eventType":"incident","priority":"high","description":"INC-1234","recipients":[{"targetName":"soc-team"}]}'
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Check delivery
+Verify notification was received.
 
-### Step 3: Execute
+```bash
+curl -sS "https://<org>.xmatters.com/api/xm/1/events?status=ACTIVE" -H "Authorization: Bearer $XMATTERS_TOKEN" | jq '.data[] | {priority, recipients}'
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Acknowledge and close
+Close the notification.
 
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Vendor Variants
+```bash
+curl -X POST "https://<org>.xmatters.com/api/xm/1/events/$EVENT_ID/terminate" -H "Authorization: Bearer $XMATTERS_TOKEN" -H "Content-Type: application/json" -d '{"result":"INC-1234 resolved"}'
+```
+Vendor Variants
 
 ### xMatters - Wait for Response
 
@@ -95,12 +97,9 @@ curl -sS "https://<org>.xmatters.com/api/xm/1/events?status=ACTIVE" \
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not checking delivery - notifications may fail.
+- Not escalating if no acknowledgment.
+- Ignoring quiet hours - urgent may need phone call.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

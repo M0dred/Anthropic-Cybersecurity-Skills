@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to CloudTrail/GCP logs.
 
-Hash it before analysis and work on a copy.
+### Step 1: Parse CloudTrail JSON
+Extract indicators.
 
-### Step 2: Parse
+```bash
+cat cloudtrail.json | jq -r '.Events[].CloudTrailEvent' | grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}" | sort -u
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract from GuardDuty
+Pull finding indicators.
 
-### Step 3: Extract
+```bash
+aws guardduty list-findings --detector-id $DET --query 'FindingIds' --output text
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract from GCP audit
+Parse GCP logs.
 
-### Step 4: Normalize
+```bash
+gcloud logging read "protoPayload.authenticationInfo.principalEmail:user@example.com" --limit=50 --format=json | jq -r '.[].protoPayload.authenticationInfo.principalEmail'
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Normalize and deduplicate
+Clean and dedupe.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}" cloudtrail.json | sort -u > ips.txt
+```
+Platform Commands
 
 ```bash
 # Extract IPs from CloudTrail JSON
@@ -75,12 +84,10 @@ cat cloudtrail.json | jq -r '.Events[].CloudTrailEvent' | \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all log sources.
+- Ignoring API call patterns.
+- Not extracting user identity from logs.
+- Not normalizing case.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

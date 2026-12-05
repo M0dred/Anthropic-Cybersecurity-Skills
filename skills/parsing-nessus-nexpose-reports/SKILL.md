@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Nessus/Nexpose.
 
-Hash it before analysis and work on a copy.
+### Step 1: Parse Nessus XML
+Extract findings from XML.
 
-### Step 2: Parse
+```bash
+python3 -c "import xml.etree.ElementTree as ET; tree=ET.parse('scan.nessus'); [print(r.get('name'),i.get('pluginName')) for r in tree.findall('.//ReportHost') for i in r.findall('.//ReportItem') if int(i.get('severity',0))>=3]"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Filter by severity
+Focus on critical and high.
 
-### Step 3: Extract
+```bash
+python3 -c "import xml.etree.ElementTree as ET; tree=ET.parse('scan.nessus'); [print(i.get('pluginName')) for i in tree.findall('.//ReportItem') if int(i.get('severity',0))>=4]"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract host details
+Get affected hosts.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+python3 -c "import xml.etree.ElementTree as ET; tree=ET.parse('scan.nessus'); [print(r.get('name')) for r in tree.findall('.//ReportHost')]"
+```
+Platform Commands
 
 ```bash
 # Parse Nessus XML export
@@ -81,12 +83,9 @@ for report_host in tree.findall('.//ReportHost'):
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all severity levels.
+- Not extracting host details.
+- Ignoring plugin IDs - they link to vulnerability databases.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

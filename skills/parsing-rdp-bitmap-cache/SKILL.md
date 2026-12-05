@@ -39,27 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to RDP cache.
 
-Hash it before analysis and work on a copy.
+### Step 1: Locate cache files
+Find bcache files on disk.
 
-### Step 2: Parse
+```bash
+find / -name "bcache*" -o -name "*.bmc" 2>/dev/null
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Parse with BMCTool
+Extract bitmap cache images.
 
-### Step 3: Extract
+```bash
+python3 -c "import bmc; bmc.parse('bcache.bmc')"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Analyze extracted images
+Look for sensitive content in cached bitmaps.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+for f in extracted/*.bmp; do echo "=== $f"; strings "$f" | head -5; done
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -76,12 +78,9 @@ python3 -c "import bmc; bmc.parse('bcache.bmc')"
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all cache files.
+- Ignoring user activity in cached bitmaps.
+- Not correlating with event logs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

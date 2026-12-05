@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Text parsing.
 
-Hash it before analysis and work on a copy.
+### Step 1: Extract IPs
+Pull IPv4 addresses.
 
-### Step 2: Parse
+```bash
+grep -oE "([0-9]{1,3}\.){3}[0-9]{1,3}" file.txt | sort -u
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract domains
+Pull domain names.
 
-### Step 3: Extract
+```bash
+grep -oE "[a-z0-9.-]+\.[a-z]{2,}" file.txt | sort -u
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract hashes
+Pull MD5/SHA1/SHA256.
 
-### Step 4: Normalize
+```bash
+grep -oE "[a-f0-9]{32}|[a-f0-9]{40}|[a-f0-9]{64}" file.txt | sort -u
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Extract CVEs
+Pull CVE identifiers.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+grep -oE "CVE-[0-9]{4}-[0-9]{4,7}" file.txt | sort -u
+```
+Platform Commands
 
 ```python
 # Extract IOC from plain text
@@ -79,12 +88,10 @@ print(f'ips={len(ips)} domains={len(domains)} hashes={len(hashes)}')
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not normalizing case.
+- Not filtering legitimate indicators.
+- Ignoring defanged indicators.
+- Not recording source file.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

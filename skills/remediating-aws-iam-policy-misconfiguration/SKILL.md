@@ -39,27 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to AWS IAM.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
+### Step 1: Find wildcard policies
+Identify overly permissive policies.
 
-### Step 2: Plan the change
+```bash
+aws iam list-policies --scope Local --query 'Policies[].[PolicyName,Arn]' --output table
+for p in $(aws iam list-user-policies --user-name $USERNAME --query "PolicyNames[]" --output text); do aws iam get-user-policy --user-name $USERNAME --policy-name "$p" | grep -i '"Action":"*"' && echo "WILDCARD: $p"; done
+```
 
-Generate the exact command or template diff, and review it before applying.
+### Step 2: Create least-privilege policy
+Replace with scoped policy.
 
-### Step 3: Apply
+```bash
+aws iam create-policy --policy-name least-privilege --policy-document file://policy.json
+```
 
-Execute with the least privilege that accomplishes the fix, and capture the response.
+### Step 3: Attach and detach
+Attach new, detach old.
+
+```bash
+aws iam attach-user-policy --user-name $USERNAME --policy-arn $NEW_ARN
+aws iam detach-user-policy --user-name $USERNAME --policy-arn $OLD_ARN
+```
 
 ### Step 4: Verify
+Confirm no wildcards remain.
 
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+```bash
+aws iam list-attached-user-policies --user-name $USERNAME | grep -c wildcard || echo "clean"
+```
+Platform Commands
 
 ```bash
 # Find wildcard policies
@@ -79,12 +90,10 @@ aws iam create-policy --policy-name least-privilege --policy-document file://pol
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Fixing one policy while others remain.
+- Not checking for permission boundary bypass.
+- Ignoring inline policies.
+- Not verifying after change.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

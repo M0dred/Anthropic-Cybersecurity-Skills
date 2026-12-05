@@ -39,27 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Microsoft Defender.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
+### Step 1: Build KQL query
+Search fleet.
 
-### Step 2: Translate to queries
+```kql
+DeviceProcessEvents | where Timestamp > ago(24h) | where FileName has_any ("powershell.exe","cmd.exe") | summarize Count=count() by DeviceName, FileName, AccountName | where Count > 10
+```
 
-Write one query per telemetry source, with the fields and time window explicit.
+### Step 2: Get device details
+For each hit.
 
-### Step 3: Run and triage
+```kql
+DeviceInfo | where DeviceName == "WEB-01" | project DeviceName, OSVersion, HealthStatus, LastSeen
+```
 
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
+### Step 3: Check detections
+Related alerts.
 
-### Step 4: Pivot
+```kql
+DeviceAlertInfo | where DeviceName == "WEB-01" | project Timestamp, AlertTitle, Severity
+```
 
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
+### Step 4: Contain if malicious
+Isolate confirmed devices.
+Platform Commands
 
 ```kql
 DeviceProcessEvents
@@ -77,12 +82,9 @@ DeviceProcessEvents
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Searching only one KQL source.
+- Ignoring offline devices.
+- Not checking false positives.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

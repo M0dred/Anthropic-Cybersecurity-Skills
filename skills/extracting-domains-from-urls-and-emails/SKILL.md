@@ -39,38 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Text parsing.
 
-Hash it before analysis and work on a copy.
+### Step 1: Extract from URLs
+Parse domain from URL.
 
-### Step 2: Parse
-
-Use the artifact-specific parser; record the tool and version.
-
-### Step 3: Extract
-
-Pull the fields that matter for the investigation, keeping context for each.
-
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
-
-```python
-import re
-text = open('sample.txt').read()
-urls = re.findall(r'https?://([^/\s]+)', text)
-emails = re.findall(r'[^@\s]+@([^\s]+)', text)
-domains = set(u.split('/')[0] for u in urls) | set(emails)
-for d in sorted(domains): print(d)
+```bash
+grep -oE "https?://[^/\s]+" data.txt | cut -d/ -f3 | sort -u
 ```
 
-## Verification
+### Step 2: Extract from emails
+Parse from email.
+
+```bash
+grep -oE "[^@\s]+@[^\s]+" message.txt | cut -d@ -f2 | sort -u
+```
+
+### Step 3: Normalize
+Lowercase, deduplicate.
+
+```bash
+grep -oE "[a-z0-9.-]+\.[a-z]{2,}" data.txt | tr "[:upper:]" "[:lower:]" | sort -u
+```
+
+### Step 4: Filter
+Remove legitimate.
+
+```bash
+grep -v -f allowlist.txt domains.txt > filtered.txt
+```
+Verification
 
 - The artifact hash in the report matches the source.
 - A second run produces the same findings.
@@ -78,12 +76,10 @@ for d in sorted(domains): print(d)
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not normalizing case.
+- Not filtering legitimate domains.
+- Ignoring subdomains.
+- Not recording source.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

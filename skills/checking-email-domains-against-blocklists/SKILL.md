@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the value
+The steps below are specific to DNSBL.
 
-Reject private, reserved, malformed, or out-of-scope entries before any API call.
+### Step 1: Check Spamhaus ZEN
+Query IP.
 
-### Step 2: Query the sources
+```bash
+dig +short 10.0.0.1.zen.spamhaus.org
+```
 
-Run the enabled sources in parallel where possible, and record failures as failures rather than as clean results.
+### Step 2: Check Spamhaus DBL
+Query domain.
 
-### Step 3: Normalize
+```bash
+dig +short evil.example.dbl.spamhaus.org
+```
 
-Map each source's fields into one schema with the source name attached to every value.
+### Step 3: Check MX records
+Verify email infra.
 
-### Step 4: Score confidence
+```bash
+dig +short evil.example MX
+```
 
-Combine independent signals with explicit weights; cap the score when fewer than two sources respond.
+### Step 4: Check SPF
+Verify sender auth.
 
-### Step 5: Hand off
-
-Attach the record to the incident and pass the decision to the containment or escalation skill.
-
-## Platform Commands
+```bash
+dig +short evil.example TXT | grep spf
+```
+Platform Commands
 
 ```bash
 dig +short 10.0.0.1.zen.spamhaus.org
@@ -75,12 +84,9 @@ dig +short evil.example MX
 - No credentials appear in the output.
 
 ## Common Pitfalls
-
-- Treating no reports as clean.
-- Ignoring shared infrastructure.
-- Burning the daily quota on a /24.
-- Using stale reputation without recording the lookup time.
-
+- Not checking multiple blocklists.
+- Ignoring DNS records.
+- Not recording lookup time.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

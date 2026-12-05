@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to STIX 2.1.
 
-Hash it before analysis and work on a copy.
+### Step 1: Parse the bundle
+Load STIX JSON.
 
-### Step 2: Parse
+```bash
+python3 -c "import json; b=json.load(open('bundle.json')); print(len(b.get('objects',[])), 'objects')"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract indicators
+Pull indicator objects.
 
-### Step 3: Extract
+```bash
+python3 -c "import json; b=json.load(open('bundle.json')); [print(o['pattern']) for o in b.get('objects',[]) if o.get('type')=='indicator']"
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Check relationships
+Map indicator to malware/actor.
 
-### Step 4: Normalize
+```bash
+python3 -c "import json; b=json.load(open('bundle.json')); [print(o['source_ref'],'->',o['relationship_type'],'->',o['target_ref']) for o in b.get('objects',[]) if o.get('type')=='relationship']"
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Validate syntax
+Check STIX version and required fields.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+python3 -c "import json; b=json.load(open('bundle.json')); print(b.get('type'), b.get('spec_version'))"
+```
+Platform Commands
 
 The commands below are the platform-native equivalents for this procedure.
 
@@ -79,12 +88,10 @@ for obj in bundle.get("objects", []):
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking STIX version - 1.x and 2.x differ.
+- Ignoring relationship objects - they reveal attribution.
+- Not validating pattern syntax.
+- Not checking for expired indicators.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

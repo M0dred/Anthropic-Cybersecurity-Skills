@@ -40,38 +40,48 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to SIEM platforms.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Measure FP rate
+Count false positives per rule.
 
-### Step 2: Execute the procedure
+```spl
+index=alerts | eval outcome=coalesce(disposition, "unknown") | stats count by rule_name, outcome | eventstats sum(count) as total by rule_name | eval fp_rate=round(count/total*100,1) | where outcome="false_positive" and fp_rate > 20
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Identify root cause
+Find the top benign patterns.
 
-### Step 3: Verify
+```spl
+index=alerts disposition="false_positive" | stats count by rule_name, signature | sort -count | head -20
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Tune the rule
+Add narrow exclusions.
 
-### Step 4: Record
+```python
+# Add specific field exclusions, not broad allowlists
+if event.get("process_name") in KNOWN_BENIGN_TOOLS:
+    return False  # suppress
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Verify improvement
+Re-run against 30 days of history.
 
-## Verification
+```spl
+index=alerts rule_name="RULE_X" earliest=-30d | stats count | head -1
+```
+Verification
 
 - The procedure completed without errors and produced the expected output.
 - The output contains the expected fields and indicators.
 - The change is recorded with the tool, version, timestamp, and operator.
 
 ## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+- Adding broad allowlists - hides real alerts.
+- Not measuring before and after.
+- Tuning one rule and breaking another.
+- Not documenting the change.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

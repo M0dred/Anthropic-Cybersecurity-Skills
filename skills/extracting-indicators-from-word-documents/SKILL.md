@@ -39,27 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to DOCX parser.
 
-Hash it before analysis and work on a copy.
+### Step 1: Extract text
+Unzip and parse XML.
 
-### Step 2: Parse
+```bash
+python3 -c "import zipfile,re; z=zipfile.ZipFile('doc.docx'); xml=z.read('word/document.xml').decode(); print(re.findall(r'https?://[^<\s]+', xml))"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Extract macros
+Check for VBA macros.
 
-### Step 3: Extract
+```bash
+olevba doc.docm
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract URLs
+Pull hyperlinks.
 
-### Step 4: Normalize
+```bash
+python3 -c "import zipfile,re; z=zipfile.ZipFile('doc.docx'); xml=z.read('word/document.xml").decode(); [print(m) for m in re.findall(r'https?://[^<\s]+', xml)]"
+```
 
-Map to the shared schema, de-duplicate, and mark confidence.
+### Step 4: Hash the document
+Record the file hash.
 
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+sha256sum doc.docx
+```
+Platform Commands
 
 ```python
 # Extract IOC from DOCX
@@ -79,12 +88,10 @@ print(f'urls={len(urls)} domains={len(domains)}')
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking for macros - they can be malicious.
+- Not extracting embedded objects.
+- Ignoring document metadata - author and timestamps matter.
+- Not hashing the document.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

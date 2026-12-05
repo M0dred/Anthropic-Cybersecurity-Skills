@@ -39,27 +39,30 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to regipy.
 
-Hash it before analysis and work on a copy.
+### Step 1: Dump hive
+Export from target.
 
-### Step 2: Parse
+```powershell
+reg export HKLM\SYSTEM C:\evidence\SYSTEM.reg /y
+reg export HKLM\SOFTWARE C:\evidence\SOFTWARE.reg /y
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Parse with regipy
+Extract structured data.
 
-### Step 3: Extract
+```bash
+regipy-dump -f SYSTEM --json > system.json
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Extract key artifacts
+Pull Run keys and services.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+```bash
+python3 -c "import json; data=json.load(open('system.json')); [print(k['path']) for k in data if 'Run' in k.get('path','') ]"
+```
+Platform Commands
 
 ```bash
 # Parse registry hive with regipy
@@ -83,12 +86,10 @@ for k in data:
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all hives.
+- Not parsing with right tool.
+- Ignoring time-based artifacts.
+- Not correlating event logs.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage
