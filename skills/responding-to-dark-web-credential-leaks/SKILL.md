@@ -39,44 +39,30 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Breach data.
 
-Verify the facts that justify this phase.
+### Step 1: Check breach DBs
+Query for exposed credentials.
 
-### Step 2: Plan
+```bash
+curl -sS "https://haveibeenpwned.com/api/v3/breachedaccount/user@example.com" -H "hibp-api-key: $HIBP_KEY" | jq '.[] | {Name, BreachDate}'
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Check paste sites
+Look for pasted credentials.
 
-### Step 3: Execute
+```bash
+curl -sS "https://haveibeenpwned.com/api/v3/pasteaccount/user@example.com" -H "hibp-api-key: $HIBP_KEY"
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Force reset
+Reset exposed credentials.
 
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Vendor Variants
-
-### DarkWebScan Block AD User Human-in-the-loop
-
-Source pack: Bechtle Dark Web Scan
-
-Gets the affected username of a Bechtle Dark Web Scan issue, then sends an email for human confirmation if the affected user should be blocked.
-
-Inputs:
-
-- `IssueID`: Issue ID
-- `Severity`: Issue Severity
-- `Details`: Issue Details
-- `IssueUsername`: Username as reported from the Dark Web Scan Integration Evidence
-- `UsernameWithoutDomain`: The username but with the mail domain removed (e.g. @example.org)
-- `SendMailsTo`: Send all email notifications from this playbook to this email address
-
-## Platform Commands
+```bash
+az ad user update --id user@example.com --password $TEMP --force-change-password-next-sign-in true
+az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
+```
+Platform Commands
 
 ```bash
 # Check HaveIBeenPwned for leaked credentials
@@ -96,12 +82,9 @@ curl -sS "https://haveibeenpwned.com/api/v3/pasteaccount/user@example.com" \
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not checking paste sites.
+- Not revoking sessions after reset.
+- Ignoring password reuse.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

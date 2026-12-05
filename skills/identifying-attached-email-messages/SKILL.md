@@ -39,43 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Email parsing.
 
-Hash it before analysis and work on a copy.
+### Step 1: Parse MIME
+Find attached messages.
 
-### Step 2: Parse
-
-Use the artifact-specific parser; record the tool and version.
-
-### Step 3: Extract
-
-Pull the fields that matter for the investigation, keeping context for each.
-
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
-
-```python
-# Extract and identify attached email messages
-import email, hashlib
-m = email.message_from_bytes(open('report.eml','rb').read())
-for part in m.walk():
-    if part.get_content_type() == 'message/rfc822':
-        inner = part.get_payload()[0]
-        print(f'Attached email: From={inner.get("From")} Subject={inner.get("Subject")}')
-    elif part.get_filename():
-        payload = part.get_payload(decode=True) or b''
-        ext = part.get_filename().lower().split('.')[-1]
-        print(f'Attachment: {part.get_filename()} sha256={hashlib.sha256(payload).hexdigest()[:16]}... ext={ext}')
+```bash
+python3 -c "import email; m=email.message_from_bytes(open('r.eml','rb').read()); [print(p.get_content_type()) for p in m.walk() if p.get_content_type()=='message/rfc822']"
 ```
 
-## Verification
+### Step 2: Extract attachments
+Pull and hash.
+
+```bash
+python3 scripts/agent.py attachments --file report.eml --out-dir ./att
+```
+
+### Step 3: Check nested
+Look for forwarded content.
+
+```bash
+python3 -c "import email; m=email.message_from_bytes(open('r.eml','rb').read()); [print(p.get_filename()) for p in m.walk() if p.get_content_type()=='message/rfc822']"
+```
+Verification
 
 - The artifact hash in the report matches the source.
 - A second run produces the same findings.
@@ -83,12 +69,9 @@ for part in m.walk():
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not parsing nested messages.
+- Ignoring attachment types.
+- Not hashing attachments.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

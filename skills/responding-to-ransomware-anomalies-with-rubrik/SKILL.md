@@ -39,38 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Rubrik Polaris.
 
-Verify the facts that justify this phase.
-
-### Step 2: Plan
-
-List the actions, the owner, and the expected effect.
-
-### Step 3: Execute
-
-Perform the actions, capturing output and timestamps.
-
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Platform Commands
+### Step 1: List anomalies
+Find detections.
 
 ```bash
-# Rubrik: list ransomware anomalies
-curl "https://<rubrik>/api/v1/anomaly?anomaly_type=RANSOMWARE" \
-  -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.data[] | {id, anomalyType, snapshotTime}'
-# Get affected filesets
-curl "https://<rubrik>/api/v1/fileset?snapshotTime=<ts>" \
-  -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.data[].name'
+curl -sS "https://<rubrik>/api/v1/anomaly?anomaly_type=RANSOMWARE" -H "Authorization: Bearer $RUBRIK_TOKEN"
 ```
 
-## Verification
+### Step 2: Get filesets
+Identify encrypted data.
+
+```bash
+curl -sS "https://<rubrik>/api/v1/fileset?snapshotTime=<ts>" -H "Authorization: Bearer $RUBRIK_TOKEN"
+```
+
+### Step 3: Isolate and restore
+Contain and recover.
+
+```text
+1. Isolate
+2. Find clean snapshot
+3. Restore
+4. Scan for IOC
+```
+Verification
 
 - The phase objective is met and evidenced.
 - Every action has an owner and a timestamp.
@@ -78,12 +72,9 @@ curl "https://<rubrik>/api/v1/fileset?snapshotTime=<ts>" \
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not identifying root cause.
+- Not rotating credentials.
+- Ignoring initial access vector.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

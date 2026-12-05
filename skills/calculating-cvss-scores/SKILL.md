@@ -39,39 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Collect inputs
+The steps below are specific to CVSS v3.1.
 
-Gather each factor from its authoritative source.
+### Step 1: Collect metrics
+Gather vector.
 
-### Step 2: Normalize
-
-Map raw values to the model's scale.
-
-### Step 3: Weight and sum
-
-Apply the weights and compute the total.
-
-### Step 4: Apply modifiers
-
-Adjust for active status, data class, repeat, and confidence.
-
-### Step 5: Explain
-
-Write the per-factor breakdown and the final band.
-
-## Platform Commands
-
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# CVSS v3.1 base score from a vector
-python3 - <<'EOF'
-from cvss import CVSS3
-print(CVSS3("CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H").scores())
-EOF
+```python
+# AV, AC, PR, UI, S, C, I, A
 ```
 
-## Verification
+### Step 2: Calculate
+Apply formula.
+
+```bash
+python3 scripts/agent.py --model cvss --input vector.json
+```
+
+### Step 3: Map to severity
+Determine band.
+
+```python
+severity = "Critical" if score >= 9 else "High" if score >= 7 else "Medium" if score >= 4 else "Low"
+```
+Verification
 
 - The contributions sum to the total.
 - The band matches the threshold table.
@@ -79,12 +69,9 @@ EOF
 - The rationale is attached to the record.
 
 ## Common Pitfalls
-
-- Scoring without a model.
-- Letting confidence inflate the score.
-- Never recalculating after facts change.
-- Hiding the rationale behind a single number.
-
+- Not using correct version.
+- Not checking temporal metrics.
+- Ignoring EPSS and KEV.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

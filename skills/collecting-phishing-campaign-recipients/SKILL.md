@@ -39,38 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Mail gateway.
 
-Hash it before analysis and work on a copy.
-
-### Step 2: Parse
-
-Use the artifact-specific parser; record the tool and version.
-
-### Step 3: Extract
-
-Pull the fields that matter for the investigation, keeping context for each.
-
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+### Step 1: Find campaign
+Search similar messages.
 
 ```powershell
-# Find all recipients of a campaign
-Get-MessageTrace -StartDate (Get-Date).AddDays(-30) -PageSize 5000 |
-  Where-Object {$_.Subject -like "*invoice*"} |
-  Select-Object RecipientAddress, Subject |
-  Group-Object RecipientAddress | Sort-Object Count -Descending |
-  Select-Object Count, Name -First 20
+Get-MessageTrace -StartDate (Get-Date).AddDays(-30) | Where-Object {$_.Subject -like "*$SUBJECT*"} | Select-Object RecipientAddress
 ```
 
-## Verification
+### Step 2: Group by recipient
+Identify affected users.
+
+```powershell
+Get-MessageTrace -StartDate (Get-Date).AddDays(-30) | Group-Object RecipientAddress | Sort-Object Count -Descending
+```
+
+### Step 3: Check actions
+Did users click?
+
+```bash
+index=email user="recipient@example.com" | stats count by action
+```
+Verification
 
 - The artifact hash in the report matches the source.
 - A second run produces the same findings.
@@ -78,12 +69,9 @@ Get-MessageTrace -StartDate (Get-Date).AddDays(-30) -PageSize 5000 |
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all mailboxes.
+- Ignoring user actions.
+- Not checking attachment detonation.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

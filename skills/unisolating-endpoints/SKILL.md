@@ -41,37 +41,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the target
+The steps below are specific to EDR platforms.
 
-Normalize the value, reject malformed or out-of-scope entries, and confirm the direction and blast radius. A containment action against shared infrastructure needs a narrower scope.
-
-### Step 2: Choose the enforcement point
-
-Prefer the point closest to the threat that is still reversible: host, then cloud control plane, then perimeter, then edge.
-
-### Step 3: Apply the change
-
-Use the platform-native command or API. Capture the exact request and response.
-
-### Step 4: Verify the effect
-
-Confirm the object is contained from the platform's own state, then test the path from an independent vantage point.
-
-### Step 5: Record and schedule review
-
-Write the change, operator, ticket, timestamp, rollback, and expiry into the incident.
-
-## Platform Commands
-
-The commands below are the platform-native equivalents for this procedure.
+### Step 1: Confirm remediation
+Verify threat removed.
 
 ```bash
-# CrowdStrike: lift containment after remediation is verified
-curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=lift_containment" \
-  -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" -d '{"ids":["<device_id>"]}'
+curl "https://api.crowdstrike.com/devices/queries/devices/v1?filter=sha256:'<hash>'" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources | length'
 ```
 
-## Verification
+### Step 2: Lift containment
+Remove isolation.
+
+```bash
+curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=lift_containment" -H "Authorization: Bearer $CS_TOKEN" -H "Content-Type: application/json" -d '{"ids":["<device_id>"]}'
+```
+
+### Step 3: Verify connectivity
+Confirm access restored.
+
+```bash
+curl -sS "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<device_id>" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[0].status'
+```
+Verification
 
 - The platform reports the object in the contained state.
 - An independent test confirms the blocked path fails while a control path succeeds.
@@ -79,12 +71,9 @@ curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?ac
 - The change is recorded with an owner and an expiry date.
 
 ## Common Pitfalls
-
-- Containing shared infrastructure and breaking legitimate users.
-- Applying the change at a layer that does not see the traffic.
-- No rollback, so a false positive becomes an outage.
-- No expiry, so tactical blocks become permanent debt.
-
+- Unisolating before remediation verified.
+- Not checking re-compromise.
+- Forgetting to notify owner.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

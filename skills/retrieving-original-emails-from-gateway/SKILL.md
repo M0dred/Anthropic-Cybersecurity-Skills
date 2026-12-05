@@ -39,36 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Authorize and scope
+The steps below are specific to Mail gateway.
 
-Record who approved the acquisition and what is in scope.
-
-### Step 2: Capture volatile data first
-
-Memory, processes, sockets, and logged-on users before anything changes.
-
-### Step 3: Capture persistent data
-
-Registry, MFT, event logs, and file system metadata.
-
-### Step 4: Hash and record
-
-SHA-256 every artifact and record the tool, version, and time.
-
-### Step 5: Transfer and store
-
-Move to evidence storage, verify the hash after transfer, and restrict access.
-
-## Platform Commands
+### Step 1: Trace message
+Find original.
 
 ```powershell
-# Retrieve original message from Exchange Online
-Get-MessageTrace -RecipientAddress user@example.com -StartDate (Get-Date).AddDays(-7) |
-  Select-Object Received, SenderAddress, Subject, MessageId |
-  Export-Csv gateway_trace.csv -NoTypeInformation
+Get-MessageTrace -RecipientAddress user@example.com -StartDate (Get-Date).AddDays(-7) | Select-Object Received, SenderAddress, Subject
 ```
 
-## Verification
+### Step 2: Get details
+Pull headers.
+
+```powershell
+Get-MessageTraceDetail -MessageId $MessageId -RecipientAddress user@example.com
+```
+
+### Step 3: Export
+Save for analysis.
+
+```powershell
+Get-MessageTrace -RecipientAddress user@example.com -PageSize 5000 | Export-Csv messages.csv
+```
+Verification
 
 - Every artifact has a hash that matches after transfer.
 - The chain-of-custody form is complete.
@@ -76,12 +69,9 @@ Get-MessageTrace -RecipientAddress user@example.com -StartDate (Get-Date).AddDay
 - The evidence is stored with access controls.
 
 ## Common Pitfalls
-
-- Rebooting before memory capture.
-- Writing to the evidence disk.
-- Missing the hash after transfer.
-- Acquiring beyond the authorized scope.
-
+- Not checking all mailboxes.
+- Ignoring gateway retention.
+- Not correlating with user report.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,41 +39,38 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Collect inputs
+The steps below are specific to Email scoring.
 
-Gather each factor from its authoritative source.
-
-### Step 2: Normalize
-
-Map raw values to the model's scale.
-
-### Step 3: Weight and sum
-
-Apply the weights and compute the total.
-
-### Step 4: Apply modifiers
-
-Adjust for active status, data class, repeat, and confidence.
-
-### Step 5: Explain
-
-Write the per-factor breakdown and the final band.
-
-## Platform Commands
+### Step 1: Check SPF
+Score result.
 
 ```python
-# Score severity based on SPF/DKIM/DMARC + content
-score = 0
-if spf == 'fail': score += 30
-if dkim == 'none': score += 20
-if dmarc == 'fail': score += 25
-if reply_to != from: score += 15
-if has_executable_attachment: score += 10
-rating = 'Critical' if score >= 70 else 'High' if score >= 50 else 'Medium' if score >= 30 else 'Low'
-print(f'score={score} rating={rating}')
+score = 30 if spf == "fail" else 0
 ```
 
-## Verification
+### Step 2: Check DKIM/DMARC
+Score alignment.
+
+```python
+if dkim == "none": score += 20
+if dmarc == "fail": score += 25
+```
+
+### Step 3: Check content
+Score urgency and attachments.
+
+```python
+if reply_to != from: score += 15
+if has_executable_attachment: score += 10
+```
+
+### Step 4: Map to severity
+Determine rating.
+
+```python
+rating = "Critical" if score >= 70 else "High" if score >= 50 else "Medium" if score >= 30 else "Low"
+```
+Verification
 
 - The contributions sum to the total.
 - The band matches the threshold table.
@@ -81,12 +78,9 @@ print(f'score={score} rating={rating}')
 - The rationale is attached to the record.
 
 ## Common Pitfalls
-
-- Scoring without a model.
-- Letting confidence inflate the score.
-- Never recalculating after facts change.
-- Hiding the rationale behind a single number.
-
+- Not checking all mechanisms.
+- Ignoring content indicators.
+- Not recording scoring model.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

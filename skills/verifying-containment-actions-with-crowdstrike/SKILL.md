@@ -39,38 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to CrowdStrike Falcon.
 
-Hash it before analysis and work on a copy.
-
-### Step 2: Parse
-
-Use the artifact-specific parser; record the tool and version.
-
-### Step 3: Extract
-
-Pull the fields that matter for the investigation, keeping context for each.
-
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+### Step 1: Check status
+Verify contained.
 
 ```bash
-# Verify containment status
-curl "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<device_id>" \
-  -H "Authorization: Bearer $CS_TOKEN" | jq '{status: .resources[0].status, last_seen: .resources[0].last_seen}'
-# Check telemetry is still flowing
-curl "https://api.crowdstrike.com/detect/queries/detects/v1?filter=device.device_id:'<id>'&limit=1" \
-  -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[0].timestamp'
+curl "https://api.crowdstrike.com/devices/entities/devices/v2?ids=<device_id>" -H "Authorization: Bearer $CS_TOKEN" | jq '{status: .resources[0].status}'
 ```
 
-## Verification
+### Step 2: Verify telemetry
+Confirm data flows.
+
+```bash
+curl "https://api.crowdstrike.com/detect/queries/detects/v1?filter=device.device_id:'<id>'&limit=1" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources[0].timestamp'
+```
+
+### Step 3: Check re-compromise
+Look for new indicators.
+
+```bash
+curl "https://api.crowdstrike.com/detect/queries/detects/v1?filter=device.device_id:'<id>'" -H "Authorization: Bearer $CS_TOKEN" | jq '.resources | length'
+```
+Verification
 
 - The artifact hash in the report matches the source.
 - A second run produces the same findings.
@@ -78,12 +69,9 @@ curl "https://api.crowdstrike.com/detect/queries/detects/v1?filter=device.device
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Only checking status.
+- Not verifying re-compromise.
+- Ignoring last_seen.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

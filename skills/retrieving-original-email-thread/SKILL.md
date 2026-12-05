@@ -39,37 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Authorize and scope
+The steps below are specific to Mail gateway.
 
-Record who approved the acquisition and what is in scope.
-
-### Step 2: Capture volatile data first
-
-Memory, processes, sockets, and logged-on users before anything changes.
-
-### Step 3: Capture persistent data
-
-Registry, MFT, event logs, and file system metadata.
-
-### Step 4: Hash and record
-
-SHA-256 every artifact and record the tool, version, and time.
-
-### Step 5: Transfer and store
-
-Move to evidence storage, verify the hash after transfer, and restrict access.
-
-## Platform Commands
+### Step 1: Find thread
+Search by ID or subject.
 
 ```powershell
-# Get the full email thread by Message-ID
-$mid = "<original@example.com>"
-Get-MessageTrace -StartDate (Get-Date).AddDays(-30) |
-  Where-Object { $_.MessageId -like "*$mid*" -or $_.Subject -like "*$($subject)*" } |
-  Sort-Object Received | Select-Object Received, SenderAddress, Subject
+Get-MessageTrace -StartDate (Get-Date).AddDays(-30) | Where-Object { $_.MessageId -like "*$mid*" } | Sort-Object Received
 ```
 
-## Verification
+### Step 2: Get full thread
+Retrieve all.
+
+```powershell
+$thread = Get-MessageTrace -StartDate (Get-Date).AddDays(-30) | Where-Object { $_.ConversationId -eq $convId } | Sort-Object Received
+```
+
+### Step 3: Export
+Save.
+
+```powershell
+$thread | Export-Csv thread.csv -NoTypeInformation
+```
+Verification
 
 - Every artifact has a hash that matches after transfer.
 - The chain-of-custody form is complete.
@@ -77,12 +69,9 @@ Get-MessageTrace -StartDate (Get-Date).AddDays(-30) |
 - The evidence is stored with access controls.
 
 ## Common Pitfalls
-
-- Rebooting before memory capture.
-- Writing to the evidence disk.
-- Missing the hash after transfer.
-- Acquiring beyond the authorized scope.
-
+- Not checking all mailboxes.
+- Ignoring forwarded messages.
+- Not correlating with report.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

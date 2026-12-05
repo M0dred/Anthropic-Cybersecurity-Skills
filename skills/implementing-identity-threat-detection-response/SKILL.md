@@ -40,38 +40,34 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to ITDR.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Detect anomalies
+Monitor IdP.
 
-### Step 2: Execute the procedure
+```kql
+AADSignInEventsBeta | where RiskLevelDuringSignIn in ("high","medium") | project Timestamp, AccountUpn, IPAddress
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Correlate sources
+Combine IdP with SaaS and endpoint.
 
-### Step 3: Verify
+```kql
+SigninLogs | join kind=inner DeviceNetworkEvents on IPAddress
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Respond
+Disable account, revoke sessions.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
-
-- The procedure completed without errors and produced the expected output.
-- The output contains the expected fields and indicators.
-- The change is recorded with the tool, version, timestamp, and operator.
-
-## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+```bash
+az ad user update --id user@example.com --account-enabled false
+az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
+```
+Common Pitfalls
+- Only checking IdP - misses SaaS activity.
+- Not correlating with endpoint data.
+- Ignoring service accounts.
+- Not monitoring for account creation abuse.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

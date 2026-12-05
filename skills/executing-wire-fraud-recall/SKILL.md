@@ -40,38 +40,39 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Bank fraud.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Contact bank
+Within 24 hours.
 
-### Step 2: Execute the procedure
+```text
+1. Call fraud line
+2. Provide SWIFT MT103
+3. Request recall
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: File IC3
+Report to FBI.
 
-### Step 3: Verify
+```text
+1. ic3.gov
+2. Attach SWIFT
+3. Attach email
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Preserve evidence
+Keep documentation.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
-
-- The procedure completed without errors and produced the expected output.
-- The output contains the expected fields and indicators.
-- The change is recorded with the tool, version, timestamp, and operator.
-
-## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+```bash
+mkdir -p evidence/INC-1234
+cp wire.pdf vendor.eml evidence/INC-1234/
+sha256sum evidence/INC-1234/* > manifest.sha256
+```
+Common Pitfalls
+- Delayed recall - first 24 hours critical.
+- Not preserving evidence.
+- Not notifying internal stakeholders.
+- Not updating payment verification process.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

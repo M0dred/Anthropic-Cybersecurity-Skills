@@ -39,36 +39,30 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Veeam.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
-
-### Step 2: Plan the change
-
-Generate the exact command or template diff, and review it before applying.
-
-### Step 3: Apply
-
-Execute with the least privilege that accomplishes the fix, and capture the response.
-
-### Step 4: Verify
-
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+### Step 1: Select backup
+Choose restore point.
 
 ```powershell
 Connect-VBRServer -Server vbr.example.com
 $rp = Get-VBRRestorePoint -Name "VM-01" | Sort-Object CreationTime -Descending | Select-Object -First 1
-Start-VBRScanBackup -RestorePoint $rp
-Get-VBRScanBackupTask | Select Status, Progress
 ```
 
-## Verification
+### Step 2: Start scan
+Run scan.
+
+```powershell
+Start-VBRScanBackup -RestorePoint $rp
+```
+
+### Step 3: Check results
+Review findings.
+
+```powershell
+Get-VBRScanBackupTask | Select Status, Progress
+```
+Verification
 
 - The resource state matches the expected secure state.
 - The change did not break dependent services.
@@ -76,12 +70,9 @@ Get-VBRScanBackupTask | Select Status, Progress
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Not selecting right restore point.
+- Not waiting for completion.
+- Ignoring findings.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

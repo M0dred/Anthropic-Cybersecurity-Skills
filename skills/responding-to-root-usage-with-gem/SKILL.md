@@ -39,35 +39,31 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Linux host.
 
-Verify the facts that justify this phase.
+### Step 1: Identify processes
+Find suspicious root.
 
-### Step 2: Plan
+```bash
+ps -eo pid,ppid,user,comm,args --sort=-%cpu | head -20
+```
 
-List the actions, the owner, and the expected effect.
+### Step 2: Check logins
+Review root access.
 
-### Step 3: Execute
+```bash
+last -i | head -20
+sudo grep "COMMAND" /var/log/sudo.log | tail -50
+```
 
-Perform the actions, capturing output and timestamps.
+### Step 3: Check persistence
+Look for root-owned persistence.
 
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Vendor Variants
-
-### Gem Handle Alert for Root Usage
-
-Source pack: Gem
-
-Find all the users who might’ve performed the actions using root (via the source IP), validate it with them using Slack and resolve the alert in case these actions were planned.
-
-## Platform Commands
+```bash
+ls -la /etc/cron.* /etc/systemd/system/
+cat /root/.bash_history | tail -30
+```
+Platform Commands
 
 ```bash
 # Identify root-usage processes
@@ -86,12 +82,9 @@ sudo grep "COMMAND" /var/log/sudo.log | tail -50
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not checking sudo log.
+- Ignoring root-owned persistence.
+- Not correlating network.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -40,38 +40,34 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Payroll security.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Detect changes
+Find direct deposit changes.
 
-### Step 2: Execute the procedure
+```sql
+SELECT employee_id, old_account, new_account, changed_at FROM direct_deposit_changes WHERE changed_at > NOW() - INTERVAL '24 hours'
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Correlate email
+Check phishing vector.
 
-### Step 3: Verify
+```kql
+EmailEvents | where RecipientEmailAddress has "payroll" | project Timestamp, SenderFromAddress, Subject
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Verify out-of-band
+Call employee.
 
-### Step 4: Record
-
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
-
-## Verification
-
-- The procedure completed without errors and produced the expected output.
-- The output contains the expected fields and indicators.
-- The change is recorded with the tool, version, timestamp, and operator.
-
-## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+```text
+1. Call at HR number
+2. Confirm request
+3. If fraudulent, revert
+```
+Common Pitfalls
+- Trusting email - attacker controls it.
+- Not checking for email phishing vector.
+- Not verifying through known channel.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

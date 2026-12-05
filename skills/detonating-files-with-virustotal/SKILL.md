@@ -35,39 +35,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to VirusTotal.
 
-Hash it before analysis and work on a copy.
+### Step 1: Submit
+Upload.
 
-### Step 2: Parse
+```bash
+curl -X POST "https://www.virustotal.com/api/v3/files" -H "x-apikey: $VT_KEY" -F "file=@sample.bin"
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Get report
+Fetch results.
 
-### Step 3: Extract
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>" -H "x-apikey: $VT_KEY" | jq '.data.attributes.last_analysis_stats'
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Get behavior
+Pull analysis.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
-
-### Detonate Private File - VirusTotal Private Scanning
-
-Source pack: VirusTotal
-
-Detonate a private file through VirusTotal Private Scanning service See files through the eyes of VirusTotal without uploading them to the main threat corpus, keeping them entirely private. Static, dynamic, network and similarity analysis included, as well as automated threat intel enrichment, but NOT multi-antivirus analysis. More information: Get Private Scanning.
-
-Inputs:
-
-- `File`: Private file to be uploaded to VirusTotal
-
-## Platform Commands
+```bash
+curl "https://www.virustotal.com/api/v3/files/<sha256>/behaviour_summary" -H "x-apikey: $VT_KEY" | jq '.data.attributes'
+```
+Platform Commands
 
 ```bash
 # VirusTotal: upload and scan
@@ -86,12 +76,9 @@ curl "https://www.virustotal.com/api/v3/files/<sha256>" \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not waiting for multi-engine.
+- Not extracting IOCs.
+- Ignoring detection ratio.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

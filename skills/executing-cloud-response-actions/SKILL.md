@@ -39,38 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Cloud provider.
 
-Verify the facts that justify this phase.
-
-### Step 2: Plan
-
-List the actions, the owner, and the expected effect.
-
-### Step 3: Execute
-
-Perform the actions, capturing output and timestamps.
-
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Platform Commands
+### Step 1: Isolate
+Detach from SG.
 
 ```bash
-# Isolate: detach from security group
 aws ec2 modify-instance-attribute --instance-id $INSTANCE_ID --groups sg-quarantine
-# Snapshot before forensics
-aws ec2 create-snapshot --volume-id $VOLUME_ID --description "INC-1234 forensic"
-# Terminate as last resort
-aws ec2 terminate-instances --instance-ids $INSTANCE_ID
 ```
 
-## Verification
+### Step 2: Snapshot
+Preserve state.
+
+```bash
+aws ec2 create-snapshot --volume-id $VOLUME_ID --description "INC-1234 forensic"
+```
+
+### Step 3: Terminate
+Last resort.
+
+```bash
+aws ec2 terminate-instances --instance-ids $INSTANCE_ID
+```
+Verification
 
 - The phase objective is met and evidenced.
 - Every action has an owner and a timestamp.
@@ -78,12 +69,9 @@ aws ec2 terminate-instances --instance-ids $INSTANCE_ID
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Isolating without snapshot.
+- Not checking dependencies.
+- Ignoring blast radius.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

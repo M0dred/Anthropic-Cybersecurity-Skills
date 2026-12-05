@@ -35,40 +35,31 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to YARA.
 
-Hash it before analysis and work on a copy.
+### Step 1: Run scan
+Scan files.
 
-### Step 2: Parse
+```bash
+yara rules.yar /path/to/files/
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Review matches
+Examine results.
 
-### Step 3: Extract
+```bash
+yara -r rules.yar /path/ --print-string-lengths
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Analyze matches
+Deep dive.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
-
-### YARA - File Scan
-
-Source pack: Yara
-
-A playbook to run YARA scan against uploaded file. To run the playbook, provide the YARA rule content and the entry ID of the file you intend to scan.
-
-Inputs:
-
-- `EntryID`: The entry ID of a file to scan
-- `YARA`: The YARA rule content
-
-## Platform Commands
+```bash
+file matched_file
+strings matched_file | head -50
+sha256sum matched_file
+```
+Platform Commands
 
 ```bash
 # CrowdStrike Falcon
@@ -96,12 +87,9 @@ curl "https://api.securitycenter.microsoft.com/api/machines?\$filter=computerDns
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not running with correct rules.
+- Ignoring rule version.
+- Not analyzing matched files.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

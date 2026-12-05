@@ -39,36 +39,33 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: State the hypothesis
+The steps below are specific to Network analysis.
 
-Write what you expect to see if the activity is present, and what would prove it absent.
-
-### Step 2: Translate to queries
-
-Write one query per telemetry source, with the fields and time window explicit.
-
-### Step 3: Run and triage
-
-Execute, de-duplicate, and rank hits by confidence and asset criticality.
-
-### Step 4: Pivot
-
-For each confirmed hit, pivot on the entity, the technique, and the infrastructure.
-
-### Step 5: Document
-
-Record the queries, the hit counts, the false positives, and the coverage gaps.
-
-## Platform Commands
-
-The commands below are the platform-native equivalents for this procedure.
+### Step 1: Extract timestamps
+Pull SYN times.
 
 ```bash
-# Inter-arrival times and coefficient of variation
-python3 scripts/agent.py --file capture.pcapng --min-connections 5
+tshark -r capture.pcapng -Y "tcp.flags.syn==1 && tcp.flags.ack==0" -T fields -e frame.time_epoch -e ip.src -e ip.dst | sort -k2
 ```
 
-## Verification
+### Step 2: Calculate intervals
+Compute inter-arrival.
+
+```python
+intervals = [b - a for a, b in zip(times, times[1:])]
+mean = sum(intervals) / len(intervals)
+cv = (sum((x - mean)**2 for x in intervals) / (len(intervals)-1)) ** 0.5 / mean
+```
+
+### Step 3: Classify
+CV < 0.2 = beacon.
+
+```python
+if cv < 0.2: print("beacon")
+elif cv < 0.5: print("scheduled")
+else: print("human")
+```
+Verification
 
 - The queries are saved and rerunnable.
 - Hit counts reconcile with a manual spot check.
@@ -76,12 +73,9 @@ python3 scripts/agent.py --file capture.pcapng --min-connections 5
 - Coverage gaps are stated explicitly.
 
 ## Common Pitfalls
-
-- Hunting without a hypothesis.
-- Querying only one telemetry source.
-- Ignoring retention limits.
-- Reporting hits without triage.
-
+- Not extracting timestamps correctly.
+- Ignoring jitter.
+- Not classifying CV properly.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

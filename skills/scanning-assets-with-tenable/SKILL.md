@@ -39,74 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Tenable.io.
 
-Hash it before analysis and work on a copy.
+### Step 1: Launch scan
+Start scan.
 
-### Step 2: Parse
+```bash
+curl -X POST "https://cloud.tenable.com/scans" -H "X-ApiKeys: accessKey=$TIO_ACCESS;secretKey=$TIO_SECRET" -H "Content-Type: application/json" -d '{"uuid":"<template>","settings":{"name":"INC-1234","text_targets":"203.0.113.10"}}'
+```
 
-Use the artifact-specific parser; record the tool and version.
+### Step 2: Poll
+Wait for completion.
 
-### Step 3: Extract
+```bash
+curl -sS "https://cloud.tenable.com/scans/<scan_id>" -H "X-ApiKeys: accessKey=$TIO_ACCESS;secretKey=$TIO_SECRET" | jq '.status'
+```
 
-Pull the fields that matter for the investigation, keeping context for each.
+### Step 3: Fetch
+Download results.
 
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Vendor Variants
-
-### Cortex ASM - Tenable.io Enrichment
-
-Source pack: Cortex Attack Surface Management
-
-Given the IP address this playbook enriches Tenable.io information relevant to ASM alerts.
-
-Inputs:
-
-- `Indicator Query`: Indicators matching the indicator query will be used as playbook input
-- `IPAddress`: IP addresses to enrich.
-
-### Launch Scan - Tenable.sc
-
-Source pack: Tenable.sc
-
-Launches an existing Tenable.sc scan by scan ID and waits for the scan to finish by polling its status in pre-defined intervals.
-
-Inputs:
-
-- `ScanID`: The scan ID to launch.
-- `diagnosticTarget`: The valid IP address/hostname of a specific target to scan. Must be provided with diagnosticPassword.
-- `diagnosticPassword`: The non-empty string password.
-
-### Tenable.io Scan
-
-Source pack: Tenable Vulnerability Management (formerly Tenable.io)
-
-Runs a Tenable.io scan.
-
-Inputs:
-
-- `scan-id`: The ID of the tenable scan to run.
-- `targets`: The alternative targets list to the scan's configured targets.
-
-### Vulnerability Scan - RiskIQ Digital Footprint - Tenable.io
-
-Source pack: RiskIQ Digital Footprint
-
-Performs a vulnerability scan for an asset of type "Host" and "IP Address" using Tenable.io integration. Supported integration.
-
-Inputs:
-
-- `asset_name`: Name of the asset.
-- `asset_type`: Type of the asset. Possible values: Domain, Host, IP Address, IP Block, ASN, Page, SSL Cert, Contact.
-
-## Platform Commands
+```bash
+curl -sS "https://cloud.tenable.com/scans/<scan_id>/export" -H "X-ApiKeys: accessKey=$TIO_ACCESS;secretKey=$TIO_SECRET" -o export.csv
+```
+Platform Commands
 
 ```bash
 # Tenable.io: launch a scan
@@ -128,12 +83,9 @@ curl -sS "https://cloud.tenable.com/scans/<scan_id>" \
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not polling for completion.
+- Not checking coverage.
+- Ignoring scan credentials.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

@@ -39,37 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Enumerate
+The steps below are specific to MDM and IdP.
 
-Query each source for the identifier.
-
-### Step 2: Normalize
-
-Map to a common record with source, owner, and last-seen.
-
-### Step 3: Reconcile
-
-Collapse duplicates and flag conflicts between sources.
-
-### Step 4: Report
-
-Produce the inventory with provenance and gaps.
-
-## Platform Commands
+### Step 1: Enumerate MDM
+List devices.
 
 ```bash
-# Intune: list devices for a user
-az rest --method GET --url "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices?\$filter=userPrincipalName eq 'user@example.com'" \
-  | jq '.value[] | {deviceName, operatingSystem, complianceState, lastSyncDateTime}'
-# Entra: registered devices
-az ad user registered-devices list --id user@example.com \
-  --query '[].{name:displayName,os:deviceId}' -o table
-# Okta
-curl "https://<org>.okta.com/api/v1/users/<id>/devices" \
-  -H "Authorization: SSWS $OKTA_TOKEN" | jq '.data[] | {deviceType, platform}'
+az rest --method GET --url "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices?$filter=userPrincipalName eq 'user@example.com'"
 ```
 
-## Verification
+### Step 2: Enumerate IdP
+List registered.
+
+```bash
+az ad user registered-devices list --id user@example.com -o table
+```
+
+### Step 3: Cross-reference
+Compare lists.
+
+```bash
+comm -23 <(sort mdm.txt) <(sort idp.txt)
+```
+Verification
 
 - Every record names its source.
 - Duplicates are collapsed with a documented rule.
@@ -77,12 +69,9 @@ curl "https://<org>.okta.com/api/v1/users/<id>/devices" \
 - The inventory is reproducible from the saved queries.
 
 ## Common Pitfalls
-
-- Trusting one source as complete.
-- Collapsing records that are genuinely different.
-- No last-seen timestamp.
-- Ignoring stale records.
-
+- Not checking all sources.
+- Ignoring unmanaged devices.
+- Not recording compliance state.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

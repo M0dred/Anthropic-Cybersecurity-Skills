@@ -39,39 +39,42 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to IR framework.
 
-Verify the facts that justify this phase.
+### Step 1: Confirm scope
+Identify affected assets.
 
-### Step 2: Plan
-
-List the actions, the owner, and the expected effect.
-
-### Step 3: Execute
-
-Perform the actions, capturing output and timestamps.
-
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Platform Commands
-
-```bash
-# Track the containment phase
-python3 scripts/agent.py --incident INC-1234 --phase contain
-# Isolate endpoint
-curl -X POST "https://api.crowdstrike.com/devices/entities/devices-actions/v2?action_name=contain" \
-  -H "Authorization: Bearer $CS_TOKEN" -d '{"ids":["<id>"]}'
-# Block indicator
-python3 scripts/agent.py --action block --target iptables --value 203.0.113.10 --dry-run
+```text
+[ ] Hosts identified
+[ ] Accounts identified
+[ ] Blast radius assessed
 ```
 
-## Verification
+### Step 2: Capture volatile evidence
+Before containment.
+
+```bash
+ps auxf > evidence/processes.txt
+ss -tunap > evidence/sockets.txt
+```
+
+### Step 3: Isolate or block
+Apply containment.
+
+```bash
+# Isolate endpoint
+# Block indicators
+```
+
+### Step 4: Verify
+Confirm worked.
+
+```text
+[ ] Threat stopped
+[ ] Evidence preserved
+[ ] Responder channel intact
+```
+Verification
 
 - The phase objective is met and evidenced.
 - Every action has an owner and a timestamp.
@@ -79,12 +82,10 @@ python3 scripts/agent.py --action block --target iptables --value 203.0.113.10 -
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Capturing evidence after containment.
+- Not verifying.
+- Forgetting responder channel.
+- No rollback plan.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

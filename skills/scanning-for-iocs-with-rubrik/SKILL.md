@@ -39,39 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm the finding
+The steps below are specific to Rubrik.
 
-Reproduce the misconfiguration from the platform's own API or CLI.
-
-### Step 2: Plan the change
-
-Generate the exact command or template diff, and review it before applying.
-
-### Step 3: Apply
-
-Execute with the least privilege that accomplishes the fix, and capture the response.
-
-### Step 4: Verify
-
-Re-read the resource state and confirm it matches the expected secure state.
-
-### Step 5: Record
-
-Write the change, the approver, the verification, and the rollback.
-
-## Platform Commands
+### Step 1: Scan fileset
+Check for IOC.
 
 ```bash
-# Rubrik: scan fileset for IOC
-curl -X POST "https://<rubrik>/api/v1/fileset/request" \
-  -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" \
-  -d '{"filesetId":"<id>","paths":["/data"],"iocs":["<sha256>"]}'
-# Get results
-curl "https://<rubrik>/api/v1/fileset/request/<request_id>" \
-  -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.result.matches'
+curl -X POST "https://<rubrik>/api/v1/fileset/request" -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" -d '{"filesetId":"<id>","iocs":["<sha256>"]}'
 ```
 
-## Verification
+### Step 2: Get results
+Fetch findings.
+
+```bash
+curl -sS "https://<rubrik>/api/v1/fileset/request/<id>" -H "Authorization: Bearer $RUBRIK_TOKEN" | jq '.result.matches'
+```
+
+### Step 3: Restore
+Recover from clean copy.
+
+```bash
+curl -X POST "https://<rubrik>/api/v1/fileset/restore" -H "Authorization: Bearer $RUBRIK_TOKEN" -H "Content-Type: application/json" -d '{"filesetId":"<id>","snapshotTime":"<ts>"}'
+```
+Verification
 
 - The resource state matches the expected secure state.
 - The change did not break dependent services.
@@ -79,12 +69,9 @@ curl "https://<rubrik>/api/v1/fileset/request/<request_id>" \
 - The finding is closed with the evidence attached.
 
 ## Common Pitfalls
-
-- Applying a fix without a dry run.
-- Breaking a dependent service.
-- Fixing one resource and leaving the pattern elsewhere.
-- No rollback for a change that cannot be reversed.
-
+- Not scanning all filesets.
+- Not verifying restore.
+- Ignoring root cause.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

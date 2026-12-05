@@ -39,39 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Cloud IAM.
 
-Hash it before analysis and work on a copy.
-
-### Step 2: Parse
-
-Use the artifact-specific parser; record the tool and version.
-
-### Step 3: Extract
-
-Pull the fields that matter for the investigation, keeping context for each.
-
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
+### Step 1: Find AWS owner
+Get master email.
 
 ```bash
-# AWS: find account owner
 aws organizations describe-organization | jq '.Organization.MasterAccountEmail'
-aws iam list-users --query 'Users[].[UserName,CreateDate]' --output table
-# Azure: find subscription owner
-az account list --query '[].{name:name, owner:owner}' -o table
-# GCP: find project owner
-gcloud projects get-iam-policy $PROJECT_ID --flatten='bindings[].members[]' --format='table(bindings.role,bindings.member)'
 ```
 
-## Verification
+### Step 2: Find Azure owner
+Get subscription owner.
+
+```bash
+az account list --query '[].{name:name, owner:owner}' -o table
+```
+
+### Step 3: Find GCP owner
+Get project IAM.
+
+```bash
+gcloud projects get-iam-policy $PROJECT_ID --flatten='bindings[].members[]' --format='table(bindings.role,bindings.member)'
+```
+Verification
 
 - The artifact hash in the report matches the source.
 - A second run produces the same findings.
@@ -79,12 +69,9 @@ gcloud projects get-iam-policy $PROJECT_ID --flatten='bindings[].members[]' --fo
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking service accounts.
+- Ignoring cross-account access.
+- Not recording ownership history.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

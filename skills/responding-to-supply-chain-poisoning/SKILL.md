@@ -40,38 +40,45 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to Supply chain IR.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Identify packages
+Find poisoned versions.
 
-### Step 2: Execute the procedure
+```bash
+pip show <package>
+npm ls <package>
+npm audit signatures
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Assess blast radius
+Determine impact.
 
-### Step 3: Verify
+```bash
+git log --oneline --since="2026-08-01" -- package.json
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Quarantine and rebuild
+Remove and rebuild.
 
-### Step 4: Record
+```bash
+rm -rf node_modules && npm ci
+pip install --require-hashes -r requirements.txt
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Notify downstream
+Alert consumers.
 
-## Verification
-
-- The procedure completed without errors and produced the expected output.
-- The output contains the expected fields and indicators.
-- The change is recorded with the tool, version, timestamp, and operator.
-
-## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+```text
+1. Identify consumers
+2. Notify with remediation
+3. Publish advisory
+```
+Common Pitfalls
+- Not identifying all affected versions.
+- Not rebuilding from trusted sources.
+- Ignoring downstream consumers.
+- Not rotating secrets that may be exposed.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

@@ -40,38 +40,40 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Validate the scope
+The steps below are specific to GitOps.
 
-Confirm the target, the authorization, and the expected outcome. Record the
-starting state so the change can be verified and rolled back.
+### Step 1: Create branch
+Isolate changes.
 
-### Step 2: Execute the procedure
+```bash
+git checkout -b detection/rule-t1059
+```
 
-Run the commands or API calls for this procedure. Capture the exact request
-and response for the evidence record.
+### Step 2: Add rule and test
+Commit with test.
 
-### Step 3: Verify
+```bash
+git add detections/sigma/rule.yml tests/test_rule.py
+git commit -m "detect: encoded PowerShell"
+```
 
-Confirm the outcome matches the expected state. Run an independent check
-from a second vantage point where possible.
+### Step 3: Tag release
+Mark deployment.
 
-### Step 4: Record
+```bash
+git tag -a det-2026.08 -m "Detection release"
+```
 
-Document the change, the operator, the ticket, the timestamp, and the
-rollback command in the incident or change record.
+### Step 4: Rollback
+Revert bad rule.
 
-## Verification
-
-- The procedure completed without errors and produced the expected output.
-- The output contains the expected fields and indicators.
-- The change is recorded with the tool, version, timestamp, and operator.
-
-## Common Pitfalls
-
-- Skipping the dry run or plan phase before making changes.
-- Not recording the starting state, making rollback impossible.
-- No independent verification of the outcome.
-
+```bash
+git revert <bad-commit>
+```
+Common Pitfalls
+- Not writing tests with the rule.
+- Not tagging releases - rollback is hard.
+- Not documenting changes in changelog.
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

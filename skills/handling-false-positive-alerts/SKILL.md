@@ -39,36 +39,32 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to SIEM platforms.
 
-Verify the facts that justify this phase.
+### Step 1: Classify FP
+Determine cause.
 
-### Step 2: Plan
-
-List the actions, the owner, and the expected effect.
-
-### Step 3: Execute
-
-Perform the actions, capturing output and timestamps.
-
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Platform Commands
-
-The commands below are the platform-native equivalents for this procedure.
-
-```bash
-# Document the exclusion, not a silent suppression
-python3 scripts/agent.py --incident INC-1234 --phase contain
+```spl
+index=alerts disposition="false_positive" | stats count by rule_name, signature | sort -count
 ```
 
-## Verification
+### Step 2: Document reason
+Record why.
+
+```text
+[ ] Rule matched legitimate activity
+[ ] Expected behavior documented
+[ ] Exclusion added with rationale
+```
+
+### Step 3: Add narrow exclusion
+Suppress without hiding.
+
+```python
+if event.get("process_name") in KNOWN_BENIGN:
+    return False
+```
+Verification
 
 - The phase objective is met and evidenced.
 - Every action has an owner and a timestamp.
@@ -76,12 +72,9 @@ python3 scripts/agent.py --incident INC-1234 --phase contain
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Adding broad allowlists.
+- Not documenting reason.
+- Not verifying exclusion works.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

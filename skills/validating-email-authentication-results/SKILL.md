@@ -39,40 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Email auth.
 
-Hash it before analysis and work on a copy.
+### Step 1: Parse SPF
+Verify sender.
 
-### Step 2: Parse
-
-Use the artifact-specific parser; record the tool and version.
-
-### Step 3: Extract
-
-Pull the fields that matter for the investigation, keeping context for each.
-
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
-
-```python
-# Parse SPF/DKIM/DMARC from raw headers
-import email
-m = email.message_from_bytes(open('msg.eml','rb').read())
-ar = m.get('Authentication-Results','')
-for mech in ['spf','dkim','dmarc']:
-    import re
-    match = re.search(rf'{mech}\s*=\s*(\w+)', ar)
-    print(f'{mech}: {match.group(1) if match else "none"}')
+```bash
+grep -i "spf" message.eml | head -3
 ```
 
-## Verification
+### Step 2: Parse DKIM
+Verify signature.
+
+```bash
+grep -i "dkim" message.eml | head -3
+```
+
+### Step 3: Parse DMARC
+Verify alignment.
+
+```bash
+grep -i "dmarc" message.eml | head -3
+```
+
+### Step 4: Cross-check DNS
+Verify records.
+
+```bash
+dig +short evil.example TXT | grep spf
+```
+Verification
 
 - The artifact hash in the report matches the source.
 - A second run produces the same findings.
@@ -80,12 +76,10 @@ for mech in ['spf','dkim','dmarc']:
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not checking all three mechanisms.
+- Ignoring alignment.
+- Not checking DKIM selector.
+- Not verifying DNS.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

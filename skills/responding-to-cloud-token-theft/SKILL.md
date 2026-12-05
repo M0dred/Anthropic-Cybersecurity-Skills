@@ -39,39 +39,29 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Confirm entry criteria
+The steps below are specific to Cloud IAM.
 
-Verify the facts that justify this phase.
-
-### Step 2: Plan
-
-List the actions, the owner, and the expected effect.
-
-### Step 3: Execute
-
-Perform the actions, capturing output and timestamps.
-
-### Step 4: Verify
-
-Confirm the phase objective is met.
-
-### Step 5: Record
-
-Write the decision log and the exit criteria.
-
-## Platform Commands
+### Step 1: Revoke sessions
+Kill live tokens.
 
 ```bash
-# Revoke all sessions for a user
-aws sts get-caller-identity
-aws iam list-mfa-devices --user-name $USERNAME
-# Delete access keys immediately
-aws iam delete-access-key --access-key-id $STOLEN_KEY --user-name $USERNAME
-# Rotate the password
-aws iam change-password --old-password $OLD --new-password $NEW
+az rest --method POST --url "https://graph.microsoft.com/v1.0/users/user@example.com/revokeSignInSessions"
 ```
 
-## Verification
+### Step 2: Rotate credentials
+Delete stolen keys.
+
+```bash
+aws iam delete-access-key --access-key-id $STOLEN_KEY --user-name $USERNAME
+```
+
+### Step 3: Check abuse
+Look for unauthorized calls.
+
+```bash
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=$USERNAME --max-results 50
+```
+Verification
 
 - The phase objective is met and evidenced.
 - Every action has an owner and a timestamp.
@@ -79,12 +69,9 @@ aws iam change-password --old-password $OLD --new-password $NEW
 - The next phase's entry criteria are stated.
 
 ## Common Pitfalls
-
-- Skipping the evidence capture.
-- Moving phases without exit criteria.
-- No decision log.
-- Losing the incident timeline.
-
+- Not revoking sessions.
+- Not checking abuse before rotating.
+- Ignoring service accounts.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

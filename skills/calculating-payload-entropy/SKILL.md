@@ -39,39 +39,36 @@ mitre_attack:
 
 ## Workflow
 
-### Step 1: Preserve the artifact
+The steps below are specific to Entropy.
 
-Hash it before analysis and work on a copy.
-
-### Step 2: Parse
-
-Use the artifact-specific parser; record the tool and version.
-
-### Step 3: Extract
-
-Pull the fields that matter for the investigation, keeping context for each.
-
-### Step 4: Normalize
-
-Map to the shared schema, de-duplicate, and mark confidence.
-
-### Step 5: Report
-
-Write findings with the evidence path, the commands used, and the limits of the analysis.
-
-## Platform Commands
-
-The commands below are the platform-native equivalents for this procedure.
+### Step 1: Calculate
+Shannon entropy.
 
 ```python
 import math, collections
-def shannon(data):
-    c = collections.Counter(data)
-    return -sum((n/len(data))*math.log2(n/len(data)) for n in c.values())
-print(round(shannon(open("sample.bin","rb").read()), 2))
+def shannon(d):
+    c = collections.Counter(d)
+    return -sum((n/len(d))*math.log2(n/len(d)) for n in c.values())
+print(round(shannon(open("s.bin","rb").read()), 2))
 ```
 
-## Verification
+### Step 2: Compare thresholds
+Packed = high entropy.
+
+```python
+e = shannon(data)
+if e > 7.0: print("packed/encrypted")
+elif e > 5.0: print("compressed")
+else: print("plaintext")
+```
+
+### Step 3: Analyze sections
+Per-section entropy.
+
+```python
+# .text ~6.5, packers ~7.5+
+```
+Verification
 
 - The artifact hash in the report matches the source.
 - A second run produces the same findings.
@@ -79,12 +76,9 @@ print(round(shannon(open("sample.bin","rb").read()), 2))
 - The report states what the analysis could not see.
 
 ## Common Pitfalls
-
-- Analyzing the original instead of a copy.
-- Claiming content that is encrypted or truncated.
-- Dropping context when de-duplicating.
-- No tool version, so the result is not reproducible.
-
+- Not comparing against thresholds.
+- Ignoring section-level entropy.
+- Not considering compression.
 ## References
 
 - `references/api-reference.md` - platform commands and script usage
