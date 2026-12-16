@@ -41,3 +41,10 @@ c2_health_report_*.txt
 *_test/
 */output/
 engagement_output/
+*.json
+*.tf
+evidence/
+gdpr_output/
+iso27001_output/
+nist_csf_output/
+docker_hardening_report.json
