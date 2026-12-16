@@ -68,6 +68,13 @@ Common Pitfalls
 - Trusting email - attacker controls it.
 - Not checking for email phishing vector.
 - Not verifying through known channel.
+
+## Verification
+
+- The procedure completed without errors and produced the expected output.
+- The output contains the expected fields and indicators.
+- The result is recorded with the tool, version, timestamp, and operator.
+
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

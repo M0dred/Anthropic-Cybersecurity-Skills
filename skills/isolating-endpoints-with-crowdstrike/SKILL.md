@@ -85,6 +85,13 @@ Verification
 - Not capturing evidence before isolation.
 - Not scheduling unisolation.
 - Isolating an offline device.
+
+## Verification
+
+- The procedure completed without errors and produced the expected output.
+- The output contains the expected fields and indicators.
+- The result is recorded with the tool, version, timestamp, and operator.
+
 ## References
 
 - `references/api-reference.md` - platform commands and script usage

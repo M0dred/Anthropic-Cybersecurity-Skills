@@ -94,6 +94,13 @@ Verification
 - Ignoring asset criticality.
 - Never recalculating.
 - Hidden rationale.
+
+## Verification
+
+- The procedure completed without errors and produced the expected output.
+- The output contains the expected fields and indicators.
+- The result is recorded with the tool, version, timestamp, and operator.
+
 ## References
 
 - `references/api-reference.md` - input schema, weights, technique table

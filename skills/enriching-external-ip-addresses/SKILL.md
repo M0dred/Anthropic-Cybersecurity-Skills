@@ -100,6 +100,13 @@ Verification
 - Blocking cloud egress.
 - Burning API quota.
 - Not recording lookup time.
+
+## Verification
+
+- The procedure completed without errors and produced the expected output.
+- The output contains the expected fields and indicators.
+- The result is recorded with the tool, version, timestamp, and operator.
+
 ## References
 
 - `references/api-reference.md` - API endpoints, fields, rate limits

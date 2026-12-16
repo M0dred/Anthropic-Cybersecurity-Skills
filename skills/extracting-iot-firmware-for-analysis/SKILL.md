@@ -84,6 +84,13 @@ Verification
 - Using wrong voltage level - 5V can damage 3.3V boards.
 - Not checking for anti-debugging in firmware.
 - Ignoring compressed or encrypted partitions.
+
+## Verification
+
+- The procedure completed without errors and produced the expected output.
+- The output contains the expected fields and indicators.
+- The result is recorded with the tool, version, timestamp, and operator.
+
 ## References
 
 - `references/api-reference.md` - commands and usage for this procedure

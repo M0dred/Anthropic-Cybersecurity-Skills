@@ -127,7 +127,7 @@ rules:
           regex: (?i)(password|secret|api_key|token|aws_secret)
       - pattern-not: $VAR = ""
       - pattern-not: $VAR = "changeme"
-      - pattern-not: $VAR = "PLACEHOLDER"
+      - pattern-not: $VAR = "TODO_REPLACE_ME"
     metadata:
       cwe: ["CWE-798"]
       category: security
